@@ -1,7 +1,7 @@
 import json
 import statistics
 from datetime import datetime, timedelta, timezone
-from urllib.request import urlopen
+from urllib.request import urlopen, Request
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -10,7 +10,15 @@ API_URL = "https://api.porssisahko.net/v2/latest-prices.json"
 
 
 def fetch_prices():
-    with urlopen(API_URL, timeout=30) as response:
+    request = Request(
+        API_URL,
+        headers={
+            "User-Agent": "Sahkoennuste/0.2",
+            "Accept": "application/json"
+        }
+    )
+
+    with urlopen(request, timeout=30) as response:
         data = json.load(response)
 
     return sorted([
@@ -66,7 +74,7 @@ def main():
         "country": "FI",
         "unit": "snt/kWh",
         "source": API_URL,
-        "model": "baseline_v0.1",
+        "model": "baseline_v0.2",
         "validated": False,
         "published": prices,
         "forecast": forecast
