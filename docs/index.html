@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#101820">
+<title>Sähköennuste</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #101820;
+  color: #f1f5f9;
+  font-family: -apple-system, sans-serif;
+}
+main {
+  max-width: 700px;
+  margin: auto;
+  padding: 22px;
+}
+h1 { font-size: 28px; }
+h2 { font-size: 19px; }
+.muted {
+  color: #94a3b8;
+  font-size: 13px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.card {
+  background: #1c2834;
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+.price {
+  font-size: 32px;
+  font-weight: bold;
+  color: #4ade80;
+  margin: 10px 0;
+}
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+button {
+  flex: 1;
+  background: #293747;
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 4px;
+  font-size: 13px;
+}
+button.active {
+  background: #4ade80;
+  color: #101820;
+}
+svg { width: 100%; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+td {
+  padding: 12px 4px;
+  border-bottom: 1px solid #334155;
+}
+td:last-child { text-align: right; }
+.notice {
+  font-size: 13px;
+  color: #fbbf24;
+  line-height: 1.5;
+}
+</style>
+</head>
+<body>
+<main>
+<h1>⚡ Sähköennuste</h1>
+<p class="muted" id="updated">Ladataan hintatietoja...</p>
+
+<div class="cards">
+  <div class="card">
+    <div class="muted">Hinta nyt</div>
+    <div class="price" id="current">–</div>
+    <div class="muted">snt/kWh</div>
+  </div>
+  <div class="card">
+    <div class="muted">Huomisen keskihinta</div>
+    <div class="price" id="tomorrow">–</div>
+    <div class="muted">snt/kWh</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Hintakehitys</h2>
+  <div class="tabs">
+    <button onclick="show(1,this)" class="active">24 h</button>
+    <button onclick="show(5,this)">5 vrk</button>
+    <button onclick="show(14,this)">14 vrk</button>
+    <button onclick="show(180,this)">6 kk</button>
+  </div>
+  <svg id="chart" viewBox="0 0 340 210"></svg>
+  <p class="muted" id="chartinfo"></p>
+</div>
+
+<div class="card">
+  <h2>Hintatiedot</h2>
+  <table id="prices"></table>
+</div>
+
+<div class="card">
+  <h2>Ennustemalli</h2>
+  <p class="notice">
+    Kehitysversio 0.1. Ennuste perustuu
+    viimeaikaisten hintojen keskiarvoon.
+    Mallia ei ole vielä validoitu.
+    Sää- ja tuotantotiedot lisätään myöhemmin.
+  </p>
+  <p class="muted">Hintalähde: Porssisahko.net</p>
+</div>
+</main>
+
+<script>
+let data;
+const fmt = n => Number(n).toLocaleString(
+  "fi-FI", {maximumFractionDigits:2,
+  minimumFractionDigits:2}
+);
+const dateKey = d => new Intl.DateTimeFormat(
+  "sv-SE", {timeZone:"Europe/Helsinki",
+  year:"numeric", month:"2-digit", day:"2-digit"}
+).format(new Date(d));
+
+const mean = rows =>
+  rows.reduce((s,r)=>s+r.price,0)/rows.length;
+
+async function load() {
+  try {
+    const response = await fetch(
+      "data.json?t="+Date.now(),
+      {cache:"no-store"}
+    );
+    if (!response.ok) throw Error(response.status);
+    data = await response.json();
+
+    const now = Date.now();
+    const current = data.published.find(r =>
+      Date.parse(r.start)<=now &&
+      Date.parse(r.end)>=now
+    );
+
+    document.getElementById("current").textContent =
+      current ? fmt(current.price) : "–";
+
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate()+1);
+    const key = dateKey(tomorrow);
+    const rows = data.published.filter(r =>
+      dateKey(r.start)===key
+    );
+
+    document.getElementById("tomorrow").textContent =
+      rows.length>=92 ? fmt(mean(rows)) : "–";
+
+    document.getElementById("updated").textContent =
+      "Päivitetty: "+new Date(data.updated)
+      .toLocaleString("fi-FI",{
+        timeZone:"Europe/Helsinki"
+      });
+
+    if (now-Date.parse(data.updated)>7200000) {
+      document.getElementById("updated").textContent +=
+        " · Tiedot voivat olla vanhentuneita";
+    }
+    show(1,document.querySelector("button"));
+  } catch(e) {
+    document.getElementById("updated").textContent =
+      "Hintatietojen lataaminen epäonnistui: "+e.message;
+  }
+}
+
+function show(days,button) {
+  if (!data) return;
+  document.querySelectorAll("button").forEach(
+    b=>b.classList.remove("active")
+  );
+  button.classList.add("active");
+
+  let rows = [];
+  if (days===1) {
+    const now = Date.now();
+    rows = data.published.filter(r =>
+      Date.parse(r.end)>=now &&
+      Date.parse(r.start)<now+86400000
+    ).map(r=>({
+      label:new Date(r.start).toLocaleTimeString(
+        "fi-FI",{hour:"2-digit",minute:"2-digit",
+        timeZone:"Europe/Helsinki"}
+      ),
+      price:r.price,
+      known:true
+    }));
+  } else {
+    rows = data.forecast.slice(0,days).map(r=>{
+      const actual = data.published.filter(p=>
+        dateKey(p.start)===r.date
+      );
+      const known = actual.length>=92;
+      return {
+        label:r.date,
+        price:known?mean(actual):r.price,
+        known:known
+      };
+    });
+  }
+
+  document.getElementById("chartinfo").textContent =
+    days===1 ? "Julkaistut 15 minuutin hinnat" :
+    "Päiväkeskiarvot · Vihreä: julkaistu · Keltainen: ennuste";
+
+  document.getElementById("prices").innerHTML =
+    rows.slice(0,days===1?96:days).map(r=>
+      "<tr><td>"+r.label+"</td><td>"+
+      (r.known?"Julkaistu":"Ennuste")+
+      "</td><td>"+fmt(r.price)+"</td></tr>"
+    ).join("");
+
+  draw(rows);
+}
+
+function draw(rows) {
+  const svg = document.getElementById("chart");
+  if (!rows.length) {
+    svg.innerHTML =
+      '<text x="20" y="100" fill="white">Ei hintatietoja</text>';
+    return;
+  }
+  const values = rows.map(r=>r.price);
+  const low = Math.min(0,...values);
+  const high = Math.max(1,...values);
+  const y = v => 180-(v-low)/(high-low)*160;
+  const x = i => 42+i*285/Math.max(1,rows.length-1);
+  let html = "";
+  for(let i=0;i<=4;i++) {
+    const v=low+(high-low)*i/4;
+    html += `<line x1="42" x2="330" y1="${y(v)}"
+      y2="${y(v)}" stroke="#334155"/>
+      <text x="35" y="${y(v)+4}" fill="#94a3b8"
+      font-size="10" text-anchor="end">${fmt(v)}</text>`;
+  }
+  rows.forEach((r,i)=>{
+    const color=r.known?"#4ade80":"#fbbf24";
+    if(i>0) html+=`<line x1="${x(i-1)}"
+      y1="${y(rows[i-1].price)}" x2="${x(i)}"
+      y2="${y(r.price)}" stroke="${color}"
+      stroke-width="2.5"/>`;
+    html+=`<circle cx="${x(i)}" cy="${y(r.price)}"
+      r="1.8" fill="${color}"/>`;
+  });
+  svg.innerHTML=html;
+}
+load();
+setInterval(load,300000);
+</script>
+</body>
+</html>
