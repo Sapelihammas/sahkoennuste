@@ -1,0 +1,61 @@
+name: Test Fingrid API
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Test Fingrid connection
+        env:
+          FINGRID_API_KEY: ${{ secrets.FINGRID_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os
+          import json
+          import time
+          from urllib.request import Request, urlopen
+
+          key = os.environ.get("FINGRID_API_KEY")
+          if not key:
+              raise RuntimeError("API key missing")
+
+          datasets = {
+              124: "Electricity consumption",
+              75: "Wind power production"
+          }
+
+          for dataset_id, name in datasets.items():
+              url = (
+                  "https://data.fingrid.fi/api/datasets/"
+                  f"{dataset_id}/data"
+                  "?pageSize=5&sortOrder=desc"
+              )
+
+              request = Request(
+                  url,
+                  headers={
+                      "x-api-key": key,
+                      "Accept": "application/json"
+                  }
+              )
+
+              with urlopen(request, timeout=30) as response:
+                  result = json.load(response)
+
+              rows = result.get("data", []) if isinstance(
+                  result, dict
+              ) else result
+
+              if not rows:
+                  raise RuntimeError("No data returned")
+
+              print(name)
+              print(json.dumps(rows, indent=2))
+              print("SUCCESS")
+              time.sleep(3)
+
+          print("Fingrid API test successful")
+          PY
