@@ -8,13 +8,16 @@ permissions:
 jobs:
   forecast:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: pip install pandas numpy joblib holidays xgboost scikit-learn requests
+      - run: python refresh_recent_v2.py
+        env:
+          FINGRID_API_KEY: ${{ secrets.FINGRID_API_KEY }}
       - run: python forecast_v2.py
       - run: |
           python -c "import json; d=json.load(open('docs/data_v2_test.json')); assert len(d['forecast'])==120; print('120 hourly predictions verified')"
