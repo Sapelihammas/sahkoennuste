@@ -67,12 +67,16 @@ def load_weather(filename):
         columns=[time_column]
     ) if time_column != "timestamp" else df
 
+    numeric_columns = df.select_dtypes(
+        include="number"
+    ).columns.tolist()
+
     df = df.pivot_table(
         index="timestamp",
         columns="city",
+        values=numeric_columns,
         aggfunc="mean"
     )
-
     df.columns = [
         f"{variable}_{city}"
         for variable, city in df.columns
