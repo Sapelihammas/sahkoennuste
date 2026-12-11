@@ -1,0 +1,41 @@
+name: Collect historical weather forecasts
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install pandas requests
+
+      - name: Collect weather forecasts
+        run: python -u collect_weather_forecasts.py
+
+      - name: Save weather forecast history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add history/weather_forecasts.csv
+
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update historical weather forecasts"
+            git pull --rebase origin main
+            git push origin main
+          fi
