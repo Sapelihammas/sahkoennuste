@@ -313,15 +313,30 @@ for day in range(1, 6):
     model.fit(X_train, y_train)
     reference_mae = mean_absolute_error(y_test, model.predict(X_test))
     reference_rmse = np.sqrt(mean_squared_error(y_test, model.predict(X_test)))
+    # Select on a separate chronological validation period, not the final test.
+    validation_start = train_end - pd.Timedelta(days=60)
+    selection_train = train_index[train_index < validation_start - pd.Timedelta(days=6)]
+    validation = train_index[train_index >= validation_start]
+    if len(selection_train)<1000 or len(validation)<500:
+        raise ValueError("Insufficient independent validation data")
+    scores = []
+    for half_life in (None, 90, 180, 365, 730):
+        trial = new_model()
+        weights = None if half_life is None else np.exp2(-(selection_train.max()-selection_train).total_seconds()/86400/half_life)
+        trial.fit(features.loc[selection_train], data.loc[selection_train,"price"], sample_weight=weights)
+        score = mean_absolute_error(data.loc[validation,"price"], trial.predict(features.loc[validation]))
+        scores.append((score, half_life))
+        print(f"Day {day}: half-life={half_life}, validation MAE={score:.4f}")
+    selected = min(scores,key=lambda x:x[0])[1]
     challenger = new_model()
-    weights = np.exp2(-(train_index.max()-train_index).total_seconds()/86400/180)
+    weights = None if selected is None else np.exp2(-(train_index.max()-train_index).total_seconds()/86400/selected)
     challenger.fit(X_train, y_train, sample_weight=weights)
     candidate_mae = mean_absolute_error(y_test, challenger.predict(X_test))
     candidate_rmse = np.sqrt(mean_squared_error(y_test, challenger.predict(X_test)))
-    accepted = candidate_mae < reference_mae and candidate_rmse <= reference_rmse
+    accepted = selected is not None and candidate_mae < reference_mae and candidate_rmse <= reference_rmse
     if accepted:
         model = challenger
-    print(f"Day {day}: reference MAE={reference_mae:.4f}, candidate MAE={candidate_mae:.4f}, accepted={accepted}")
+    print(f"Day {day}: selected={selected}, reference MAE={reference_mae:.4f}, candidate MAE={candidate_mae:.4f}, accepted={accepted}")
 
     predictions = model.predict(X_test)
 
@@ -367,6 +382,7 @@ for day in range(1, 6):
         "reference_rmse": reference_rmse,
         "candidate_rmse": candidate_rmse,
         "weighted_selected": accepted,
+        "selected_half_life_days": selected,
         "horizon_hours": horizon,
         "mae": mae,
         "rmse": rmse,
@@ -393,7 +409,7 @@ for day in range(1, 6):
     y_all = data.loc[valid, "price"]
 
     if accepted:
-        model.fit(X_all, y_all, sample_weight=np.exp2(-(valid.max()-valid).total_seconds()/86400/180))
+        model.fit(X_all, y_all, sample_weight=np.exp2(-(valid.max()-valid).total_seconds()/86400/selected))
     else:
         model.fit(X_all, y_all)
 
