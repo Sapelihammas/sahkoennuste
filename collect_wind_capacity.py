@@ -23,7 +23,16 @@ for start in pd.date_range("2021-01-01",now.tz_localize(None),freq="YS"):
 df=pd.DataFrame(rows)
 df["timestamp"]=pd.to_datetime(df.startTime,utc=True,format="mixed")
 df["capacity_mw"]=pd.to_numeric(df.value,errors="raise")
-assert df.capacity_mw.notna().all() and (df.capacity_mw>0).all()
+invalid=df.capacity_mw.isna() | (df.capacity_mw<=0)
+print("Invalid capacity records:",int(invalid.sum()),"of",len(df))
+print(df.loc[invalid,["timestamp","capacity_mw"]].head(30).to_string(index=False))
+Path("history").mkdir(exist_ok=True)
+df[["timestamp","capacity_mw"]].to_csv("history/wind_capacity_raw.csv",index=False)
+df=df.loc[~invalid].copy()
+assert not df.empty
+# Do not invent capacity values; downstream uses past observations only.
+print("Valid coverage:",df.timestamp.min(),df.timestamp.max())
+print("Largest observation gap:",df.timestamp.drop_duplicates().sort_values().diff().max())
 assert df.groupby("timestamp").capacity_mw.nunique().max()==1
 df=df[["timestamp","capacity_mw"]].drop_duplicates().sort_values("timestamp")
 assert len(df)>10
