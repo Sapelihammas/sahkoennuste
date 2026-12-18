@@ -18,21 +18,28 @@ POINTS = [
 VARIABLES = ["wind_speed_100m","wind_speed_10m","wind_direction_10m","temperature_2m"]
 def main():
     end = pd.Timestamp.now(tz="UTC").normalize()-pd.Timedelta(days=2)
-    start = end-pd.Timedelta(days=30)
+    start = end-pd.Timedelta(days=6)
     fields = [f"{v}_previous_day{d}" for d in range(1,6) for v in VARIABLES]
     frames=[]
     for name,lat,lon in POINTS:
         params=dict(latitude=lat,longitude=lon,hourly=",".join(fields),models="gfs_global",timezone="GMT",wind_speed_unit="ms",start_date=str(start.date()),end_date=str(end.date()))
+        print(f"Fetching {name}", flush=True)
         for attempt in range(4):
-            r=requests.get("https://previous-runs-api.open-meteo.com/v1/forecast",params=params,timeout=90)
-            if r.status_code not in (429,500,502,503,504): break
-            time.sleep(15*(attempt+1))
+            try:
+                r=requests.get("https://previous-runs-api.open-meteo.com/v1/forecast",params=params,timeout=(15,60))
+                if r.status_code not in (429,500,502,503,504): break
+                r.raise_for_status()
+            except (requests.Timeout, requests.ConnectionError, requests.HTTPError) as exc:
+                print(f"{name}: attempt {attempt+1}: {exc}", flush=True)
+                if attempt == 3: raise
+                time.sleep(10*(2**attempt))
         r.raise_for_status()
         df=pd.DataFrame(r.json()["hourly"])
         if not set(fields).issubset(df) or df[fields].isna().any().any():
             raise ValueError(f"Incomplete archived forecasts: {name}")
         df["city"]=name
         frames.append(df)
+        print(f"Completed {name}: {len(df)} rows", flush=True)
         time.sleep(1)
     result=pd.concat(frames,ignore_index=True)
     assert not result.duplicated(["city","time"]).any()
