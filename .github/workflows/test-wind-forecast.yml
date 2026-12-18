@@ -1,0 +1,45 @@
+name: Test wind forecast collector
+on:
+  push:
+    branches: [feature/live-forecast-v2]
+    paths:
+      - collect_wind_forecast.py
+      - .github/workflows/test-wind-forecast.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas requests
+      - run: python -m py_compile collect_wind_forecast.py
+      - run: python collect_wind_forecast.py
+        env:
+          FINGRID_API_KEY: ${{ secrets.FINGRID_API_KEY }}
+      - name: Validate snapshot
+        run: |
+          python - <<'PY'
+          import pandas as pd
+          from pathlib import Path
+          p = sorted(Path("history/wind_forecast_snapshots").glob("*.csv"))[-1]
+          d = pd.read_csv(p)
+          t = pd.to_datetime(d.target, utc=True)
+          r = pd.to_datetime(d.retrieved_at, utc=True)
+          assert len(d) > 0 and t.is_unique
+          assert (t >= r).all()
+          assert (d.wind_mw >= 0).all()
+          assert t.diff().dropna().eq(pd.Timedelta(minutes=15)).all()
+          print("Rows:", len(d), "First:", t.min(), "Last:", t.max())
+          print("Wind MW min/mean/max:", d.wind_mw.min(), d.wind_mw.mean(), d.wind_mw.max())
+          print("Eligible rows:", d.eligible_for_price_training.sum())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wind-forecast-test
+          path: history/wind_forecast_snapshots/*.csv
