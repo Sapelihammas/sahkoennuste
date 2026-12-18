@@ -1,0 +1,92 @@
+name: Collect regional two years
+on:
+  push:
+    branches: [feature/live-forecast-v2]
+    paths: [.github/workflows/collect-regional-two-years.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - start: '2024-12-01'
+            end: '2024-12-31'
+          - start: '2025-01-01'
+            end: '2025-01-31'
+          - start: '2025-02-01'
+            end: '2025-02-28'
+          - start: '2025-03-01'
+            end: '2025-03-31'
+          - start: '2025-04-01'
+            end: '2025-04-30'
+          - start: '2025-05-01'
+            end: '2025-05-31'
+          - start: '2025-06-01'
+            end: '2025-06-30'
+          - start: '2025-07-01'
+            end: '2025-07-31'
+          - start: '2025-08-01'
+            end: '2025-08-31'
+          - start: '2025-09-01'
+            end: '2025-09-30'
+          - start: '2025-10-01'
+            end: '2025-10-31'
+          - start: '2025-11-01'
+            end: '2025-11-30'
+          - start: '2025-12-01'
+            end: '2025-12-31'
+          - start: '2026-01-01'
+            end: '2026-01-31'
+          - start: '2026-02-01'
+            end: '2026-02-28'
+          - start: '2026-03-01'
+            end: '2026-03-31'
+          - start: '2026-04-01'
+            end: '2026-04-30'
+          - start: '2026-05-01'
+            end: '2026-05-31'
+          - start: '2026-06-01'
+            end: '2026-06-30'
+          - start: '2026-07-01'
+            end: '2026-07-31'
+          - start: '2026-08-01'
+            end: '2026-08-31'
+          - start: '2026-09-01'
+            end: '2026-09-30'
+          - start: '2026-10-01'
+            end: '2026-10-31'
+          - start: '2026-11-01'
+            end: '2026-11-30'
+    env:
+      START_DATE: ${{ matrix.start }}
+      END_DATE: ${{ matrix.end }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas requests
+      - uses: actions/cache/restore@v4
+        with:
+          path: history/regional_partitions
+          key: regional-v1-${{ env.START_DATE }}-${{ env.END_DATE }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            regional-v1-${{ env.START_DATE }}-${{ env.END_DATE }}-
+      - run: python collect_regional_history.py
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: history/regional_partitions
+          key: regional-v1-${{ env.START_DATE }}-${{ env.END_DATE }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regional-${{ env.START_DATE }}
+          path: history/regional_partitions/
+          retention-days: 90
