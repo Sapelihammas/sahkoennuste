@@ -54,5 +54,5 @@ jobs:
         with:
           name: wind-capacity-test
           path: |
-            history/wind_capacity.csv
+            history/wind_capacity*.csv
             models/wind_capacity/
