@@ -1,0 +1,57 @@
+name: Inspect wind spatial data
+on:
+  push:
+    branches: [feature/live-forecast-v2]
+    paths: [.github/workflows/inspect-wind-spatial.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: wind-capacity-test
+          run-id: 50376444127
+          github-token: ${{ github.token }}
+          path: capacity_download
+      - run: pip install requests pandas openpyxl
+      - run: |
+          python - <<'PY'
+          import requests, pandas as pd, io, pathlib
+          def get(url, **params):
+              r=requests.get(url,params=params,timeout=90)
+              r.raise_for_status()
+              j=r.json()
+              if 'error' in j: raise RuntimeError(j['error'])
+              return j
+          item=get('https://www.arcgis.com/sharing/rest/content/items/7d18cada2d0f422f933e434f9555670c',f='json')
+          print('LICENSE',item.get('licenseInfo'))
+          url=item['url'].rstrip('/')
+          svc=get(url,f='json')
+          for layer in svc.get('layers',[{'id':None}]):
+              u=url if layer['id'] is None else url+'/'+str(layer['id'])
+              meta=get(u,f='json')
+              print('LAYER',meta.get('name'),meta.get('geometryType'))
+              print('FIELDS',[(x['name'],x.get('alias')) for x in meta['fields']])
+              print('COUNT',get(u+'/query',f='json',where='1=1',returnCountOnly='true'))
+              sample=get(u+'/query',f='json',where='1=1',outFields='*',outSR=4326,resultRecordCount=3)
+              print('SAMPLE',sample.get('features'))
+          r=requests.get('https://suomenuusiutuvat.fi/media/tuotannossa-olevat-tuulivoimalat-30.6.2026.xlsx',timeout=90)
+          r.raise_for_status()
+          t=pd.read_excel(io.BytesIO(r.content),sheet_name='Tuulivoimalat',header=3)
+          t=t.iloc[:,[1,2,7,8,11,12,13,14,15]]
+          t.columns=['name','municipality','kw','year','hub','rotor','region','active','demolish']
+          t['kw']=pd.to_numeric(t.kw,errors='coerce')
+          t['year']=pd.to_numeric(t.year,errors='coerce')
+          t=t[t.kw.gt(0)&t.year.notna()&t.name.notna()]
+          print('REGISTER',len(t),'ACTIVE MW',t.loc[t.active.eq(1),'kw'].sum()/1000)
+          print(t.groupby('region').kw.sum().sort_values(ascending=False))
+          cap=pd.read_csv(next(pathlib.Path('capacity_download').rglob('wind_capacity.csv')))
+          print('FINGRID',cap.head(2).to_string(index=False),cap.tail(2).to_string(index=False))
+          PY
