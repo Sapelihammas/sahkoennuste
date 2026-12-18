@@ -1,0 +1,54 @@
+name: Test live wind H
+on:
+  push:
+    branches: [feature/live-forecast-v2]
+    paths: [.github/workflows/test-live-wind-h.yml, forecast_wind_h.py]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas numpy requests joblib xgboost scikit-learn
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50368569319
+          name: regional-wind-models
+          path: models
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50376444127
+          name: wind-capacity-test
+          path: capacity_download
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50387582695
+          name: wind-spatial-models
+          path: spatial_download
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50386149596
+          name: regional-capacity-joined
+          path: wind_join
+      - run: |
+          mkdir -p models/wind_capacity models/wind_spatial history
+          cp "$(find capacity_download -name wind_capacity.csv -print -quit)" history/wind_capacity.csv
+          cp "$(dirname "$(find capacity_download -name test_day1.csv -print -quit)")"/* models/wind_capacity/
+          cp "$(dirname "$(find spatial_download -name test_day1.csv -print -quit)")"/* models/wind_spatial/
+          python forecast_wind_h.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: live-wind-h-test
+          path: wind_h_forecasts/
+          retention-days: 90
