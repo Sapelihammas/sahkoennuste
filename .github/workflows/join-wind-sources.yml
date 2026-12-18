@@ -2,7 +2,7 @@ name: Join wind sources
 on:
   push:
     branches: [feature/live-forecast-v2]
-    paths: [.github/workflows/join-wind-sources.yml]
+    paths: [.github/workflows/join-wind-sources.yml, join_wind_sources.py]
   workflow_dispatch:
 permissions:
   contents: read
