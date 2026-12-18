@@ -1,0 +1,48 @@
+name: Collect regional history
+on:
+  push:
+    branches: [feature/live-forecast-v2]
+    paths: [.github/workflows/collect-regional-history.yml]
+  workflow_dispatch:
+    inputs:
+      start_date:
+        description: First UTC date
+        required: true
+        default: '2026-11-01'
+      end_date:
+        description: Last UTC date
+        required: true
+        default: '2026-11-30'
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      START_DATE: ${{ inputs.start_date || '2026-11-01' }}
+      END_DATE: ${{ inputs.end_date || '2026-11-30' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas requests
+      - uses: actions/cache/restore@v4
+        with:
+          path: history/regional_partitions
+          key: regional-v1-${{ env.START_DATE }}-${{ env.END_DATE }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            regional-v1-${{ env.START_DATE }}-${{ env.END_DATE }}-
+      - run: python collect_regional_history.py
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: history/regional_partitions
+          key: regional-v1-${{ env.START_DATE }}-${{ env.END_DATE }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regional-${{ env.START_DATE }}-${{ env.END_DATE }}
+          path: history/regional_partitions/
+          retention-days: 90
