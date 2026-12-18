@@ -1,0 +1,28 @@
+name: Inspect wind register
+on:
+  push:
+    branches: [feature/live-forecast-v2]
+    paths: [.github/workflows/inspect-wind-register.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests openpyxl
+      - run: |
+          python - <<'PY'
+          import requests, openpyxl, io
+          url="https://suomenuusiutuvat.fi/media/tuotannossa-olevat-tuulivoimalat-30.6.2026.xlsx"
+          r=requests.get(url,timeout=90)
+          r.raise_for_status()
+          w=openpyxl.load_workbook(io.BytesIO(r.content),read_only=True,data_only=True)
+          for s in w:
+              print("SHEET",s.title,s.max_row,s.max_column)
+              for row in s.iter_rows(max_row=8,values_only=True):
+                  print(repr(row))
+          PY
