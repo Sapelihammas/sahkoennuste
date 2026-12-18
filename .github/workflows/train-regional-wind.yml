@@ -1,0 +1,48 @@
+name: Train regional wind
+on:
+  push:
+    branches: [feature/live-forecast-v2]
+    paths: [.github/workflows/train-regional-wind.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas numpy requests joblib xgboost scikit-learn
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50342026367
+          pattern: regional-*
+          path: regional_download
+      - run: python assemble_regional_history.py
+      - run: python train_wind_regional.py
+      - run: python train_wind_model.py
+      - name: Compare identical test hours
+        run: |
+          python - <<'PY'
+          import pandas as pd
+          for d in range(1,6):
+              a=pd.read_csv(f"models/wind_regional/test_day{d}.csv",index_col=0)
+              b=pd.read_csv(f"models/wind/test_day{d}.csv",index_col=0)
+              c=a.join(b,lsuffix="_regional",rsuffix="_old",how="inner")
+              assert len(c)>=500
+              assert (c.actual_mw_regional-c.actual_mw_old).abs().max()<0.001
+              print(d,len(c), (c.actual_mw_regional-c.predicted_mw_regional).abs().mean(),(c.actual_mw_old-c.predicted_mw_old).abs().mean())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regional-wind-models
+          path: |
+            models/wind_regional/
+            models/wind/
+          retention-days: 90
