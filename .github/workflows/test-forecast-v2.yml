@@ -1,0 +1,37 @@
+name: Test forecast V2
+on:
+  push:
+    branches: [feature/live-forecast-v2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas numpy requests joblib holidays xgboost scikit-learn
+      - run: python -m py_compile collect_live_weather.py forecast_v2.py
+      - run: python forecast_v2.py
+      - name: Validate forecast output
+        run: |
+          python - <<'PY'
+          import json, math
+          from datetime import datetime, timedelta
+          d = json.load(open("forecast_v2_test.json"))
+          rows = d["forecast_hourly"]
+          assert len(rows) in (119, 120, 121)
+          times = [datetime.fromisoformat(r["start"]) for r in rows]
+          assert all(b-a == timedelta(hours=1) for a,b in zip(times,times[1:]))
+          assert all(math.isfinite(r["price"]) for r in rows)
+          assert all(abs(r["price"]-r["price_excl_vat"]*1.255)<0.001 for r in rows)
+          print("Forecast validation passed:", len(rows), "hours")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forecast-v2-test
+          path: forecast_v2_test.json
