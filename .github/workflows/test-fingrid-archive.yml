@@ -1,0 +1,29 @@
+name: Test Fingrid archive
+on:
+  push:
+    branches: [feature/live-forecast-v2]
+    paths: [.github/workflows/test-fingrid-archive.yml, evaluate_fingrid_archive.py]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main_archive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas numpy
+      - run: |
+          cp -r main_archive/history/wind_forecast_snapshots wind_archive
+          cp main_archive/history/fingrid.csv history/fingrid.csv
+          python evaluate_fingrid_archive.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fingrid-archive-evaluation
+          path: fingrid_archive_evaluation.csv
