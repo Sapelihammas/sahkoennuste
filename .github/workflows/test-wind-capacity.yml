@@ -1,0 +1,58 @@
+name: Test wind capacity
+on:
+  push:
+    branches: [feature/live-forecast-v2]
+    paths: [.github/workflows/test-wind-capacity.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas numpy requests joblib xgboost scikit-learn
+      - run: python collect_wind_capacity.py
+        env:
+          FINGRID_API_KEY: ${{ secrets.FINGRID_API_KEY }}
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50342026367
+          pattern: regional-*
+          path: regional_download
+      - run: python assemble_regional_history.py
+      - run: python train_wind_capacity.py
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50368569319
+          name: regional-wind-models
+          path: models
+      - name: Compare common hours
+        run: |
+          python - <<'PY'
+          import pandas as pd
+          import numpy as np
+          for d in range(1,6):
+              a=pd.read_csv(f"models/wind_capacity/test_day{d}.csv",index_col=0)
+              b=pd.read_csv(f"models/wind_regional/test_day{d}.csv",index_col=0)
+              c=a.join(b,lsuffix="_capacity",rsuffix="_raw",how="inner")
+              assert len(c)>=500
+              assert np.allclose(c.actual_mw_capacity,c.actual_mw_raw)
+              for m in ["capacity","raw"]:
+                  e=c[f"predicted_mw_{m}"]-c.actual_mw_capacity
+                  print(d,m,len(e),"MAE",e.abs().mean(),"bias",e.mean(),"RMSE",np.sqrt((e**2).mean()),"WAPE",e.abs().sum()/c.actual_mw_capacity.abs().sum())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wind-capacity-test
+          path: |
+            history/wind_capacity.csv
+            models/wind_capacity/
