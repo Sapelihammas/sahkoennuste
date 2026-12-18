@@ -1,0 +1,23 @@
+name: Train experimental wind models
+on:
+  push:
+    branches: [feature/live-forecast-v2]
+    paths: [train_wind_model.py, .github/workflows/test-wind-model.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas numpy joblib xgboost scikit-learn
+      - run: python train_wind_model.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wind-model-results
+          path: models/wind/
