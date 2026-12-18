@@ -1,0 +1,31 @@
+name: Join wind sources
+on:
+  push:
+    branches: [feature/live-forecast-v2]
+    paths: [.github/workflows/join-wind-sources.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: wind-capacity-test
+          run-id: 50376444127
+          github-token: ${{ github.token }}
+          path: capacity_download
+      - run: pip install requests pandas numpy openpyxl geopandas
+      - run: python join_wind_sources.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regional-capacity-joined
+          path: wind_join/
+          retention-days: 90
