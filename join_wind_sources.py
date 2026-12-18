@@ -17,7 +17,18 @@ p=gpd.GeoDataFrame([dict(id=f['attributes']['OBJECTID'],height=f['attributes']['
 p=gpd.GeoDataFrame(p,geometry=gpd.points_from_xy(p.lon,p.lat),crs=4326)
 # Statistics Finland municipality boundaries, 2025, generalized 1:100000.
 base='https://geo.stat.fi/geoserver/tilastointialueet/wfs'
-r=requests.get(base,params=dict(service='WFS',version='2.0.0',request='GetFeature',typeNames='tilastointialueet:kunta100k_2025',outputFormat='application/json',srsName='EPSG:4326'),timeout=120);r.raise_for_status()
+import xml.etree.ElementTree as ET
+r=requests.get(base,params=dict(service='WFS',request='GetCapabilities',version='2.0.0'),timeout=120);r.raise_for_status()
+root=ET.fromstring(r.content)
+names=[x.text for x in root.findall('.//{*}FeatureType/{*}Name')]
+print('AVAILABLE MUNICIPALITY LAYERS',[n for n in names if 'kunta' in n.lower()])
+candidates=[n for n in names if 'kunta' in n.lower() and '2025' in n and '100k' in n.lower()]
+assert candidates, 'No 2025 municipality layer found'
+for layer in candidates:
+    r=requests.get(base,params=dict(service='WFS',version='2.0.0',request='GetFeature',typeNames=layer,outputFormat='application/json',srsName='EPSG:4326'),timeout=120)
+    if r.ok: break
+    print('BOUNDARY REQUEST FAILED',layer,r.status_code,r.text[:500])
+r.raise_for_status()
 m=gpd.read_file(io.BytesIO(r.content)).to_crs(4326)
 print('BOUNDARY COLUMNS',list(m.columns))
 assert 'nimi' in m.columns
