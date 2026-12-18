@@ -15,14 +15,14 @@ for i in range(0,len(ids),200):
 assert len(features)==len(ids)
 p=gpd.GeoDataFrame([dict(id=f['attributes']['OBJECTID'],height=f['attributes']['AGL_M'],lon=f['geometry']['x'],lat=f['geometry']['y']) for f in features])
 p=gpd.GeoDataFrame(p,geometry=gpd.points_from_xy(p.lon,p.lat),crs=4326)
-# Statistics Finland municipality boundaries, 2025, generalized 1:100000.
+# Statistics Finland municipality boundaries, 2025, generalized 1:1000000.
 base='https://geo.stat.fi/geoserver/tilastointialueet/wfs'
 import xml.etree.ElementTree as ET
 r=requests.get(base,params=dict(service='WFS',request='GetCapabilities',version='2.0.0'),timeout=120);r.raise_for_status()
 root=ET.fromstring(r.content)
 names=[x.text for x in root.findall('.//{*}FeatureType/{*}Name')]
 print('AVAILABLE MUNICIPALITY LAYERS',[n for n in names if 'kunta' in n.lower()])
-candidates=[n for n in names if 'kunta' in n.lower() and '2025' in n and '100k' in n.lower()]
+candidates=[n for n in names if 'kunta' in n.lower() and '2025' in n and 'kunta1000k_' in n.lower()]
 assert candidates, 'No 2025 municipality layer found'
 for layer in candidates:
     r=requests.get(base,params=dict(service='WFS',version='2.0.0',request='GetFeature',typeNames=layer,outputFormat='application/json',srsName='EPSG:4326'),timeout=120)
