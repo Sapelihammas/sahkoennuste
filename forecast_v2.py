@@ -66,6 +66,9 @@ def run():
         if not forecast_cols or X[forecast_cols].isna().any().any():
             raise ValueError("Incomplete future weather")
         print(f"Day {day}: missing feature values {X.isna().mean().mean():.1%}")
+        missing_rates = X.isna().mean()
+        for name, rate in missing_rates[missing_rates > 0].sort_values(ascending=False).items():
+            print(f"Day {day} missing {name}: {rate:.1%}")
         predictions = bundle["model"].predict(X)
         if not np.isfinite(predictions).all():
             raise ValueError("Non-finite predictions")
