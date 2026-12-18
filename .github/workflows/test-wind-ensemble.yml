@@ -1,0 +1,38 @@
+name: Test wind ensemble
+on:
+  push:
+    branches: [feature/live-forecast-v2]
+    paths: [.github/workflows/test-wind-ensemble.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas numpy
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50368569319
+          name: regional-wind-models
+          path: models
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50376444127
+          name: wind-capacity-test
+          path: capacity_download
+      - run: |
+          mkdir -p models/wind_capacity
+          cp "$(find capacity_download -name test_day1.csv -print -quit | xargs dirname)"/test_day*.csv models/wind_capacity/
+          python compare_wind_ensemble.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wind-ensemble-metrics
+          path: wind_four_model_metrics.csv
