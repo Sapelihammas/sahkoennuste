@@ -1,4 +1,5 @@
 import os
+import time
 from pathlib import Path
 import pandas as pd
 import requests
@@ -8,7 +9,12 @@ rows=[]
 for start in pd.date_range("2021-01-01",now.tz_localize(None),freq="YS"):
     end=min(start.tz_localize("UTC")+pd.DateOffset(years=1),now)
     for page in range(1,101):
-        r=requests.get("https://data.fingrid.fi/api/datasets/268/data",headers={"x-api-key":os.environ["FINGRID_API_KEY"]},params={"startTime":start.tz_localize("UTC").isoformat(),"endTime":end.isoformat(),"pageSize":1000,"page":page},timeout=60)
+        time.sleep(12)
+        for attempt in range(5):
+            r=requests.get("https://data.fingrid.fi/api/datasets/268/data",headers={"x-api-key":os.environ["FINGRID_API_KEY"]},params={"startTime":start.tz_localize("UTC").isoformat(),"endTime":end.isoformat(),"pageSize":1000,"page":page},timeout=60)
+            if r.status_code != 429: break
+            delay=r.headers.get("Retry-After","60")
+            time.sleep(max(60,int(delay) if delay.isdigit() else 60,30*2**attempt))
         r.raise_for_status()
         data=r.json()["data"]
         rows.extend(data)
