@@ -6,16 +6,18 @@ from collect_regional_weather import POINTS, VARIABLES
 origin=pd.Timestamp.now(tz="UTC")
 frames=[]
 for name,lat,lon in POINTS:
-    for attempt in range(4):
+    for attempt in range(5):
+        print(f'Fetching {name}, attempt {attempt+1}',flush=True)
         try:
-            r=requests.get("https://api.open-meteo.com/v1/forecast",params=dict(latitude=lat,longitude=lon,hourly=",".join(VARIABLES),models="gfs_global",timezone="GMT",wind_speed_unit="ms",forecast_days=7),timeout=(15,60))
+            r=requests.get("https://api.open-meteo.com/v1/forecast",params=dict(latitude=lat,longitude=lon,hourly=",".join(VARIABLES),models="gfs_global",timezone="GMT",wind_speed_unit="ms",forecast_days=7),timeout=(45,90))
             r.raise_for_status()
             df=pd.DataFrame(r.json()["hourly"])
             assert df[VARIABLES].notna().all().all()
             break
-        except (requests.RequestException,AssertionError):
-            if attempt==3: raise
-            time.sleep(10*2**attempt)
+        except (requests.RequestException,AssertionError) as exc:
+            print(f'{name}: {exc}',flush=True)
+            if attempt==4: raise
+            time.sleep(min(60,10*2**attempt))
     df["city"]=name
     frames.append(df)
     time.sleep(1)
