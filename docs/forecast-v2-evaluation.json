@@ -1,0 +1,11 @@
+{
+  "updated": "2026-12-27T10:20:54.847120+00:00",
+  "model": "price_v2_experimental",
+  "unit": "snt/kWh",
+  "snapshot_count": 1,
+  "evaluated_hours": 0,
+  "target_days": 0,
+  "by_day": [],
+  "window_days": 90,
+  "note": "One forecast per issue date; target prices not published at issue; repeated target hours across horizons are distinct predictions."
+}
