@@ -20,7 +20,8 @@ p{margin:0;line-height:1.55}.muted{color:var(--muted);font-size:13px}.unit{font-
 .published{color:var(--green)}.estimated{color:var(--yellow)}.status{font-size:12px;margin-top:8px;color:var(--muted);min-height:18px}
 button{color:#e5edf5;background:#2c3b4c;font:inherit;border:0;border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
 button:focus-visible{outline:2px solid #fff;outline-offset:3px}button.active{background:var(--green);color:#0e1e16;font-weight:650}
-.refresh{font-size:13px;white-space:nowrap;min-height:38px;padding:8px 10px}
+.refresh{font-size:13px;white-space:nowrap;min-height:38px;padding:8px 10px}.refresh:disabled{opacity:.7;cursor:wait}
+.refresh-status{font-size:12px;color:var(--muted);margin:-8px 0 12px;min-height:18px}.refresh-status.error{color:var(--yellow)}
 .tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1;padding:10px 4px;white-space:nowrap;font-size:14px}
 .legend{display:flex;flex-wrap:wrap;gap:8px 15px;font-size:12px;color:var(--muted);margin:7px 0 13px}.legend span{display:flex;gap:5px;align-items:center}
 .dot{width:9px;height:9px;display:inline-block;border-radius:50%;background:var(--green)}.dot.yellow{background:var(--yellow)}.dot.blue{background:#7ec8f4}.long-price{color:#7ec8f4}.dot.seasonal{background:#b4a1e9}
@@ -44,8 +45,9 @@ footer{color:var(--muted);font-size:12px;line-height:1.6;padding:0 6px}
 <main>
 <header>
   <div><h1>⚡ Sähköennuste</h1><p class="muted">Suomi · snt/kWh, sis. ALV 25,5 %</p></div>
-  <button type="button" class="refresh" id="refresh" aria-label="Päivitä hintatiedot">Päivitä ↻</button>
+  <button type="button" class="refresh" id="refresh" aria-label="Päivitä sovellus ja hintatiedot">Päivitä ↻</button>
 </header>
+<p id="refresh-status" class="refresh-status" role="status" aria-live="polite">Tarkistetaan päivityksiä…</p>
 <div class="cards">
   <section class="card">
     <div class="muted">Pörssihinta nyt</div>
@@ -101,7 +103,7 @@ footer{color:var(--muted);font-size:12px;line-height:1.6;padding:0 6px}
 </section>
 <footer>Hintalähde: Pörssisähkö.net · V2: historialliset hinnat, Fingridin tuotanto- ja kulutustiedot sekä GFS-sääennusteet (Open-Meteo). Hintaan ei sisälly siirtoa, sähköveroa eikä myyjän marginaalia.</footer>
 </main>
-<script>
+<script id="app-script">
 "use strict";
 const $=id=>document.getElementById(id);
 const HOUR=3600000, QUARTER=HOUR/4, TZ="Europe/Helsinki";
@@ -129,7 +131,16 @@ function localHours(key){
 const finite=r=>Number.isFinite(r?.price)&&Number.isFinite(Date.parse(r?.start));
 function sourceName(r){return r.known?"Julkaistu":"V2-ennuste";}
 const mean=rows=>rows.reduce((s,r)=>s+r.price,0)/rows.length;
-let published=[],model=null,selected="5",busy=false,chartRows=[];
+// Capture the original UI before rendering mutates its markup. Comparing the
+// actual HTML, styles and script detects future releases without a manual version bump.
+function uiSignature(doc){
+  const main=doc.querySelector("main"),script=doc.getElementById("app-script");
+  if(!main||!script||!doc.head)throw new Error("Sovellusversiota ei voitu tunnistaa");
+  return JSON.stringify([doc.head.innerHTML,main.innerHTML,script.textContent]);
+}
+const loadedUI=uiSignature(document);
+const initialView=new URLSearchParams(location.search).get("view")||"5";
+let published=[],model=null,selected=/^(24|5|14|6m|\d{4}-\d{2}-\d{2})$/.test(initialView)?initialView:"5",busy=false,chartRows=[];
 let marketError=false,modelError=false,marketUpdated=null,extended=null,extendedError=false,liveEval=null;
 
 function normalize(pub, pred){
@@ -415,29 +426,91 @@ function draw(){
     labels.forEach((idx,i)=>{const t=chartRows[idx].t;ctx.textAlign=i===0?"left":i===labels.length-1?"right":"center";ctx.fillText(timeLabel(t),x(idx),bottom+10);});
   }
 }
-async function fetchJSON(path){
-  const r=await fetch(path+"?t="+Date.now(),{cache:"no-store"});
-  if(!r.ok)throw new Error("HTTP "+r.status);
-  return r.json();
+// A fresh URL avoids reusing the 10-minute static hosting/browser cache.
+// Keep the timeout active while reading the response body as well.
+async function fetchFresh(path,format){
+  const url=new URL(path,location.href);
+  url.searchParams.set("t",String(Date.now()));
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),15000);
+  try{
+    const r=await fetch(url.href,{cache:"no-store",signal:controller.signal});
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    return format==="text"?await r.text():await r.json();
+  }finally{clearTimeout(timeout);}
 }
-async function load(){
-  if(busy)return;busy=true;$("refresh").disabled=true;
-  const [pub,pred,long,evaluation]=await Promise.allSettled([fetchJSON("data.json"),fetchJSON("forecast-v2.json"),fetchJSON("forecast-extended.json"),fetchJSON("forecast-v2-evaluation.json")]);
-  extendedError=long.status!=="fulfilled";
-  if(long.status==="fulfilled"&&long.value?.model==="experimental_extended_v1"&&Array.isArray(long.value.days)&&Array.isArray(long.value.months)&&Number.isFinite(Date.parse(long.value.updated)))extended=long.value;
-  if(evaluation.status==="fulfilled")liveEval=evaluation.value;
-  marketError=pub.status!=="fulfilled";modelError=pred.status!=="fulfilled";
-  if(pub.status==="fulfilled")normalize(pub.value,model);
-  if(pred.status==="fulfilled")normalize({published,updated:marketUpdated},pred.value);
-  busy=false;$("refresh").disabled=false;render();
+function fetchJSON(path){return fetchFresh(path,"json");}
+async function checkUI(){
+  const html=await fetchFresh("index.html","text");
+  const remote=new DOMParser().parseFromString(html,"text/html");
+  return uiSignature(remote)!==loadedUI;
 }
-$("refresh").onclick=load;
+function replaceUI(){
+  const url=new URL("index.html",location.href);
+  url.searchParams.set("ui",String(Date.now()));
+  url.searchParams.set("view",selected);
+  // A unique navigation URL also bypasses cached HTML when the UI changes.
+  location.replace(url.href);
+}
+const dataStamp=()=>JSON.stringify([marketUpdated,model?.updated,extended?.updated]);
+const validMarket=v=>Array.isArray(v?.published)&&Number.isFinite(Date.parse(v.updated));
+const validModel=v=>v?.model==="price_v2_experimental"&&v.vat_included===true&&Array.isArray(v.forecast_hourly)&&Number.isFinite(Date.parse(v.updated));
+const validExtended=v=>v?.model==="experimental_extended_v1"&&Array.isArray(v.days)&&Array.isArray(v.months)&&Number.isFinite(Date.parse(v.updated));
+let lastCheckStarted=0,hasLoaded=false;
+async function load(manual=false){
+  if(busy||(!manual&&(document.hidden||Date.now()-lastCheckStarted<15000)))return;
+  busy=true;lastCheckStarted=Date.now();$("refresh").disabled=true;
+  $("refresh").textContent="Päivitetään…";
+  const status=$("refresh-status");
+  status.classList.remove("error");status.textContent="Tarkistetaan päivityksiä…";
+  const before=dataStamp();
+  let navigating=false;
+  try{
+    const [pub,pred,long,evaluation,ui]=await Promise.allSettled([fetchJSON("data.json"),fetchJSON("forecast-v2.json"),fetchJSON("forecast-extended.json"),fetchJSON("forecast-v2-evaluation.json"),checkUI()]);
+    if(ui.status==="fulfilled"&&ui.value){
+      const lastNavigation=Number(new URLSearchParams(location.search).get("ui"))||0;
+      if(Date.now()-lastNavigation>30000){
+        status.textContent="Uusi sovellusversio löytyi. Ladataan…";
+        replaceUI();navigating=true;return;
+      }
+    }
+    marketError=pub.status!=="fulfilled"||!validMarket(pub.value);
+    modelError=pred.status!=="fulfilled"||!validModel(pred.value);
+    extendedError=long.status!=="fulfilled"||!validExtended(long.value);
+    if(!marketError)normalize(pub.value,model);
+    if(!modelError)normalize({published,updated:marketUpdated},pred.value);
+    if(!extendedError)extended=long.value;
+    if(evaluation.status==="fulfilled")liveEval=evaluation.value;
+    render();
+    const stamp=timeLabel(Date.now());
+    const errors=[];
+    if(marketError||modelError||extendedError||evaluation.status!=="fulfilled")errors.push("Osa tiedoista ei päivittynyt");
+    if(ui.status!=="fulfilled"||ui.value)errors.push("Sovellusversion tarkistus ei valmistunut");
+    if(errors.length){
+      status.classList.add("error");
+      status.textContent="Tarkistettu klo "+stamp+" · "+errors.join(". ")+".";
+    }else{
+      status.textContent="Tarkistettu klo "+stamp+" · "+(!hasLoaded?"Hintatiedot ladattu":before!==dataStamp()?"Uusia hintatietoja":"Ei uusia julkaisuja");
+    }
+    hasLoaded=true;
+  }catch(error){
+    status.classList.add("error");status.textContent="Päivitys ei onnistunut. Yritä uudelleen.";
+    console.error(error);
+  }finally{
+    if(!navigating){busy=false;$("refresh").disabled=false;$("refresh").textContent="Päivitä ↻";}
+  }
+}
+$("refresh").onclick=()=>load(true);
 $("tab24").onclick=()=>{selected="24";render();};
 $("tab5").onclick=()=>{selected="5";render();};
 $("tab14").onclick=()=>{selected="14";render();};
 $("tab6m").onclick=()=>{selected="6m";render();};
 window.addEventListener("resize",draw);
-load();setInterval(load,300000);
+// Re-check on returning to an open/installed app and every five minutes.
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)load();});
+window.addEventListener("pageshow",event=>{if(event.persisted)load();});
+window.addEventListener("focus",()=>load());
+load(true);setInterval(()=>load(),300000);
 </script>
 </body>
 </html>
