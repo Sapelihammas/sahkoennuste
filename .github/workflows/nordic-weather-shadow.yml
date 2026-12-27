@@ -14,6 +14,11 @@ on:
       - publish_ensemble_shadow.py
       - evaluation/ensemble_shadow_config.json
       - tests/test_ensemble_shadow.py
+      - spike_price_research.py
+      - publish_spike_price_shadow.py
+      - evaluation/spike_price_shadow_config.json
+      - tests/test_spike_price_research.py
+      - tests/test_spike_price_shadow.py
       - .github/workflows/nordic-weather-shadow.yml
 permissions:
   contents: write
@@ -39,6 +44,7 @@ jobs:
           python -m unittest discover -s tests -p test_weather_challenger.py
           python -m unittest discover -s tests -p test_nordic_weather_shadow.py
           python -m unittest discover -s tests -p test_ensemble_shadow.py
+          python -m unittest discover -s tests -p 'test_spike_price*.py'
       - uses: actions/cache@v4
         with:
           path: weather_run_cache
@@ -96,6 +102,28 @@ jobs:
           git add evaluation/ensemble_shadow/snapshots
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Archive prospective ensemble and high-price risk forecasts"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+
+      - name: Track weather-only high-price correction prospectively
+        run: python publish_spike_price_shadow.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow-spike-price
+          path: |
+            docs/forecast-spike-price-shadow.json
+            docs/forecast-spike-price-shadow-evaluation.json
+      - name: Archive only the experimental price correction
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git add docs/forecast-spike-price-shadow.json docs/forecast-spike-price-shadow-evaluation.json
+          git add evaluation/spike_price_shadow/snapshots
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Archive prospective weather-only spike price correction"
           for attempt in 1 2 3; do
             git pull --rebase origin main
             if git push origin HEAD:main; then exit 0; fi

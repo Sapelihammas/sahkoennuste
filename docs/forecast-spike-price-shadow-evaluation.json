@@ -1,0 +1,12 @@
+{
+  "updated": "2026-12-27T20:49:43.255153+00:00",
+  "status": "shadow_only",
+  "snapshots": 1,
+  "hourly": {
+    "status": "collecting",
+    "n": 0,
+    "origins": 0,
+    "target_days": 0
+  },
+  "note": "Prospective, no production promotion and no alerts. Weather-only; restricted market outage source not used."
+}

@@ -1,0 +1,11 @@
+{
+  "version": "spike_price_weather_shadow_v1",
+  "rule": {
+    "method": "tail",
+    "cutoff": 0.2,
+    "strength": 1.0
+  },
+  "risk20_cutoff": 0.15,
+  "risk50_cutoff": 0.5,
+  "selection": "Earlier validation selected lowest-MAE weather rule; failed historical gate. Research comparison only; restricted outage model not used."
+}
