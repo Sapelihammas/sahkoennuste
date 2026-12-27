@@ -7,265 +7,284 @@
 <meta name="theme-color" content="#101820">
 <title>Sähköennuste</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #101820;
-  color: #f1f5f9;
-  font-family: -apple-system, sans-serif;
-}
-main {
-  max-width: 700px;
-  margin: auto;
-  padding: 22px;
-}
-h1 { font-size: 28px; }
-h2 { font-size: 19px; }
-.muted {
-  color: #94a3b8;
-  font-size: 13px;
-}
-.cards {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-.card {
-  background: #1c2834;
-  border-radius: 18px;
-  padding: 18px;
-  margin-bottom: 16px;
-}
-.price {
-  font-size: 32px;
-  font-weight: bold;
-  color: #4ade80;
-  margin: 10px 0;
-}
-.tabs {
-  display: flex;
-  gap: 6px;
-  margin-bottom: 18px;
-}
-button {
-  flex: 1;
-  background: #293747;
-  color: white;
-  border: 0;
-  border-radius: 10px;
-  padding: 12px 4px;
-  font-size: 13px;
-}
-button.active {
-  background: #4ade80;
-  color: #101820;
-}
-svg { width: 100%; }
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
-}
-td {
-  padding: 12px 4px;
-  border-bottom: 1px solid #334155;
-}
-td:last-child { text-align: right; }
-.notice {
-  font-size: 13px;
-  color: #fbbf24;
-  line-height: 1.5;
-}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#101820;--panel:#1b2733;--line:#354556;--muted:#a9bacb;--green:#4ade80;--yellow:#f9ca63}
+body{margin:0;background:var(--bg);color:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(100%,760px);margin:auto;padding:20px 16px 36px}
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:6px 0 18px}
+h1{font-size:28px;letter-spacing:-.8px;margin:0 0 4px}h2{font-size:19px;margin:0 0 12px}
+p{margin:0;line-height:1.55}.muted{color:var(--muted);font-size:13px}.unit{font-size:13px;color:var(--muted)}
+.card{background:var(--panel);border:1px solid #293847;border-radius:17px;padding:17px;margin-bottom:14px;min-width:0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cards .card{padding:14px}.price{font-size:clamp(25px,6.7vw,36px);font-weight:750;margin:7px 0 3px;letter-spacing:-1px}
+.published{color:var(--green)}.estimated{color:var(--yellow)}.status{font-size:12px;margin-top:8px;color:var(--muted);min-height:18px}
+button{color:#e5edf5;background:#2c3b4c;font:inherit;border:0;border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
+button:focus-visible{outline:2px solid #fff;outline-offset:3px}button.active{background:var(--green);color:#0e1e16;font-weight:650}
+.refresh{font-size:13px;white-space:nowrap;min-height:38px;padding:8px 10px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1}
+.legend{display:flex;flex-wrap:wrap;gap:8px 15px;font-size:12px;color:var(--muted);margin:7px 0 13px}.legend span{display:flex;gap:5px;align-items:center}
+.dot{width:9px;height:9px;display:inline-block;border-radius:50%;background:var(--green)}.dot.yellow{background:var(--yellow)}
+.band{width:14px;height:8px;background:#a88b4c;border-radius:2px;display:inline-block}
+canvas[hidden]{display:none}canvas{display:block;width:100%;height:220px}
+.chart-note{font-size:12px;color:var(--muted);margin:10px 0 0}
+#chart-empty{min-height:80px;text-align:center;padding:30px 8px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--muted);font-weight:500;font-size:12px}
+td,th{padding:11px 5px;border-bottom:1px solid var(--line);vertical-align:middle}td:last-child,th:last-child{text-align:right}
+.dayrow{cursor:pointer}.dayrow:hover,.dayrow.selected{background:#263747}.dayrow:last-child td{border-bottom:0}
+.daybutton{min-height:32px;padding:0;background:transparent;text-align:left;border-radius:3px;color:inherit;font-weight:650;white-space:nowrap}
+.daybutton:focus-visible{outline-offset:2px}
+.value{font-size:17px;font-weight:700;white-space:nowrap}.secondary{display:block;margin-top:3px;font-size:11px;color:var(--muted)}
+.small{font-size:12px}.warn{color:var(--yellow);font-size:13px;line-height:1.55;margin-top:8px}
+.details{max-height:360px;overflow:auto}#hours th{position:sticky;top:0;background:var(--panel)}
+footer{color:var(--muted);font-size:12px;line-height:1.6;padding:0 6px}
+@media(min-width:570px){main{padding:28px 22px 40px}.card{padding:20px}canvas{height:275px}table{font-size:14px}}
 </style>
 </head>
 <body>
 <main>
-<h1>⚡ Sähköennuste</h1>
-<p class="muted" id="updated">Ladataan hintatietoja...</p>
-
+<header>
+  <div><h1>⚡ Sähköennuste</h1><p class="muted">Suomi · snt/kWh, sis. ALV 25,5 %</p></div>
+  <button type="button" class="refresh" id="refresh" aria-label="Päivitä hintatiedot">Päivitä ↻</button>
+</header>
 <div class="cards">
-  <div class="card">
-    <div class="muted">Hinta nyt</div>
-    <div class="price" id="current">–</div>
-    <div class="muted">snt/kWh</div>
-  </div>
-  <div class="card">
+  <section class="card">
+    <div class="muted">Pörssihinta nyt</div>
+    <div class="price published" id="current">–</div>
+    <div class="unit">snt/kWh</div>
+    <div class="status" id="current-status">Ladataan</div>
+  </section>
+  <section class="card">
     <div class="muted">Huomisen keskihinta</div>
     <div class="price" id="tomorrow">–</div>
-    <div class="muted">snt/kWh</div>
-  </div>
+    <div class="unit">snt/kWh</div>
+    <div class="status" id="tomorrow-status">Ladataan</div>
+  </section>
 </div>
-
-<div class="card">
+<section class="card">
   <h2>Hintakehitys</h2>
-  <div class="tabs">
-    <button onclick="show(1,this)" class="active">24 h</button>
-    <button onclick="show(5,this)">5 vrk</button>
-    <button onclick="show(14,this)">14 vrk</button>
-    <button onclick="show(180,this)">6 kk</button>
+  <div class="tabs" aria-label="Hintakäyrän aikaväli">
+    <button id="tab24" type="button">24 h</button>
+    <button id="tab5" type="button" class="active">5 vrk</button>
   </div>
-  <svg id="chart" viewBox="0 0 340 210"></svg>
-  <p class="muted" id="chartinfo"></p>
-</div>
-
-<div class="card">
-  <h2>Hintatiedot</h2>
-  <table id="prices"></table>
-</div>
-
-<div class="card">
-  <h2>Ennustemalli</h2>
-  <p class="notice">
-    Kehitysversio 0.1. Ennuste perustuu
-    viimeaikaisten hintojen keskiarvoon.
-    Mallia ei ole vielä validoitu.
-    Sää- ja tuotantotiedot lisätään myöhemmin.
-  </p>
-  <p class="muted">Hintalähde: Porssisahko.net</p>
-</div>
+  <div class="legend"><span><i class="dot"></i>Julkaistu</span><span><i class="dot yellow"></i>V2-ennuste</span><span><i class="band"></i>Historiallinen virheväli</span></div>
+  <canvas id="chart" role="img" aria-label="Sähkön hintakäyrä" hidden></canvas>
+  <p id="chart-empty">Ladataan hintatietoja…</p>
+  <p class="chart-note" id="chartinfo"></p>
+</section>
+<section class="card">
+  <h2>Seuraavat viisi päivää</h2>
+  <p class="muted">Valitse päivä nähdäksesi tunnit ja hintakäyrän.</p>
+  <table id="days" aria-label="Päivittäiset keskihinnat ja halvin sekä kallein tunti">
+    <thead><tr><th>Päivä</th><th>Keskihinta</th><th>Halvin tunti</th><th>Kallein tunti</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</section>
+<section class="card" id="hour-card">
+  <h2 id="hour-title">Hintatiedot</h2>
+  <div class="details"><table id="hours"><thead><tr><th>Aika (Suomi)</th><th>Tieto</th><th>Hinta</th></tr></thead><tbody></tbody></table></div>
+</section>
+<section class="card">
+  <h2>Ennusteen tila</h2>
+  <p class="muted" id="updated">Ladataan päivitysaikoja…</p>
+  <p class="warn" id="model-status" role="status"></p>
+  <p class="muted" id="accuracy"></p>
+  <p class="muted" style="margin-top:8px">V2 on kokeellinen hintamalli. Virheväli perustuu historiallisen testin 10. ja 90. prosenttipisteen virheisiin, ei taattuun ennustetarkkuuteen. Julkaistut markkinahinnat korvaavat ennusteen sitä mukaa kuin ne ovat saatavilla.</p>
+</section>
+<footer>Hintalähde: Pörssisähkö.net · V2: historialliset hinnat, Fingridin tuotanto- ja kulutustiedot sekä GFS-sääennusteet (Open-Meteo). Hintaan ei sisälly siirtoa, sähköveroa eikä myyjän marginaalia.</footer>
 </main>
-
 <script>
-let data;
-const fmt = n => Number(n).toLocaleString(
-  "fi-FI", {maximumFractionDigits:2,
-  minimumFractionDigits:2}
-);
-const dateKey = d => new Intl.DateTimeFormat(
-  "sv-SE", {timeZone:"Europe/Helsinki",
-  year:"numeric", month:"2-digit", day:"2-digit"}
-).format(new Date(d));
+"use strict";
+const $=id=>document.getElementById(id);
+const HOUR=3600000, QUARTER=HOUR/4, TZ="Europe/Helsinki";
+const fmt=n=>Number.isFinite(n)?n.toLocaleString("fi-FI",{minimumFractionDigits:2,maximumFractionDigits:2}):"–";
+const timefmt=new Intl.DateTimeFormat("fi-FI",{timeZone:TZ,hour:"2-digit",minute:"2-digit"});
+const datefmt=new Intl.DateTimeFormat("sv-SE",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"});
+const shortdate=new Intl.DateTimeFormat("fi-FI",{timeZone:TZ,weekday:"short",day:"numeric",month:"numeric"});
+const stampfmt=new Intl.DateTimeFormat("fi-FI",{timeZone:TZ,dateStyle:"short",timeStyle:"short"});
+const dateKey=ts=>datefmt.format(new Date(ts));
+const timeLabel=ts=>timefmt.format(new Date(ts));
+const hourLabel=ts=>timeLabel(ts).replace(/[.:]00$/,"");
+function futureKey(day, now=Date.now()){
+  const [y,m,d]=dateKey(now).split("-").map(Number);
+  return new Date(Date.UTC(y,m-1,d+day)).toISOString().slice(0,10);
+}
+// Locate each Finnish midnight in UTC; handles 23 and 25 hour local days.
+function localHours(key){
+  const guess=Date.parse(key+"T00:00:00Z");
+  const out=[];
+  for(let t=guess-5*HOUR;t<guess+29*HOUR;t+=HOUR){
+    if(dateKey(t)===key)out.push(t);
+  }
+  return out;
+}
+const finite=r=>Number.isFinite(r?.price)&&Number.isFinite(Date.parse(r?.start));
+function sourceName(r){return r.known?"Julkaistu":"V2-ennuste";}
+const mean=rows=>rows.reduce((s,r)=>s+r.price,0)/rows.length;
+let published=[],model=null,selected="5",busy=false,chartRows=[];
+let marketError=false,modelError=false,marketUpdated=null;
 
-const mean = rows =>
-  rows.reduce((s,r)=>s+r.price,0)/rows.length;
-
-async function load() {
-  try {
-    const response = await fetch(
-      "data.json?t="+Date.now(),
-      {cache:"no-store"}
-    );
-    if (!response.ok) throw Error(response.status);
-    data = await response.json();
-
-    const now = Date.now();
-    const current = data.published.find(r =>
-      Date.parse(r.start)<=now &&
-      Date.parse(r.end)>=now
-    );
-
-    document.getElementById("current").textContent =
-      current ? fmt(current.price) : "–";
-
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate()+1);
-    const key = dateKey(tomorrow);
-    const rows = data.published.filter(r =>
-      dateKey(r.start)===key
-    );
-
-    document.getElementById("tomorrow").textContent =
-      rows.length>=92 ? fmt(mean(rows)) : "–";
-
-    document.getElementById("updated").textContent =
-      "Päivitetty: "+new Date(data.updated)
-      .toLocaleString("fi-FI",{
-        timeZone:"Europe/Helsinki"
-      });
-
-    if (now-Date.parse(data.updated)>7200000) {
-      document.getElementById("updated").textContent +=
-        " · Tiedot voivat olla vanhentuneita";
+function normalize(pub, pred){
+  published=Array.isArray(pub?.published)?pub.published.filter(finite).filter(r=>Date.parse(r.end)>Date.parse(r.start)).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start)):[];
+  marketUpdated=pub?.updated;
+  model=pred?.model==="price_v2_experimental"&&pred.vat_included===true&&Array.isArray(pred.forecast_hourly)&&Number.isFinite(Date.parse(pred.updated))?pred:null;
+}
+function makeHourly(){
+  const p=new Map(published.map(r=>[Date.parse(r.start),r.price]));
+  const out=new Map();
+  for(const entry of model?.forecast_hourly||[]){
+    if(finite(entry)&&Number.isFinite(entry.lower)&&Number.isFinite(entry.upper)&&entry.lower<=entry.upper){
+      const t=Date.parse(entry.start);
+      out.set(t,{t,price:entry.price,lower:entry.lower,upper:entry.upper,known:false});
     }
-    show(1,document.querySelector("button"));
-  } catch(e) {
-    document.getElementById("updated").textContent =
-      "Hintatietojen lataaminen epäonnistui: "+e.message;
   }
+  for(const t of p.keys()){
+    if(t%HOUR!==0)continue;
+    const values=[0,1,2,3].map(i=>p.get(t+i*QUARTER));
+    if(values.every(Number.isFinite))out.set(t,{t,price:values.reduce((a,b)=>a+b)/4,known:true});
+  }
+  return out;
 }
-
-function show(days,button) {
-  if (!data) return;
-  document.querySelectorAll("button").forEach(
-    b=>b.classList.remove("active")
-  );
-  button.classList.add("active");
-
-  let rows = [];
-  if (days===1) {
-    const now = Date.now();
-    rows = data.published.filter(r =>
-      Date.parse(r.end)>=now &&
-      Date.parse(r.start)<now+86400000
-    ).map(r=>({
-      label:new Date(r.start).toLocaleTimeString(
-        "fi-FI",{hour:"2-digit",minute:"2-digit",
-        timeZone:"Europe/Helsinki"}
-      ),
-      price:r.price,
-      known:true
-    }));
-  } else {
-    rows = data.forecast.slice(0,days).map(r=>{
-      const actual = data.published.filter(p=>
-        dateKey(p.start)===r.date
-      );
-      const known = actual.length>=92;
-      return {
-        label:r.date,
-        price:known?mean(actual):r.price,
-        known:known
-      };
-    });
-  }
-
-  document.getElementById("chartinfo").textContent =
-    days===1 ? "Julkaistut 15 minuutin hinnat" :
-    "Päiväkeskiarvot · Vihreä: julkaistu · Keltainen: ennuste";
-
-  document.getElementById("prices").innerHTML =
-    rows.slice(0,days===1?96:days).map(r=>
-      "<tr><td>"+r.label+"</td><td>"+
-      (r.known?"Julkaistu":"Ennuste")+
-      "</td><td>"+fmt(r.price)+"</td></tr>"
-    ).join("");
-
-  draw(rows);
-}
-
-function draw(rows) {
-  const svg = document.getElementById("chart");
-  if (!rows.length) {
-    svg.innerHTML =
-      '<text x="20" y="100" fill="white">Ei hintatietoja</text>';
-    return;
-  }
-  const values = rows.map(r=>r.price);
-  const low = Math.min(0,...values);
-  const high = Math.max(1,...values);
-  const y = v => 180-(v-low)/(high-low)*160;
-  const x = i => 42+i*285/Math.max(1,rows.length-1);
-  let html = "";
-  for(let i=0;i<=4;i++) {
-    const v=low+(high-low)*i/4;
-    html += `<line x1="42" x2="330" y1="${y(v)}"
-      y2="${y(v)}" stroke="#334155"/>
-      <text x="35" y="${y(v)+4}" fill="#94a3b8"
-      font-size="10" text-anchor="end">${fmt(v)}</text>`;
-  }
-  rows.forEach((r,i)=>{
-    const color=r.known?"#4ade80":"#fbbf24";
-    if(i>0) html+=`<line x1="${x(i-1)}"
-      y1="${y(rows[i-1].price)}" x2="${x(i)}"
-      y2="${y(r.price)}" stroke="${color}"
-      stroke-width="2.5"/>`;
-    html+=`<circle cx="${x(i)}" cy="${y(r.price)}"
-      r="1.8" fill="${color}"/>`;
+function dailySummaries(hourly,now=Date.now()){
+  return Array.from({length:5},(_,i)=>{
+    const key=futureKey(i+1,now);
+    const slots=localHours(key).map(t=>hourly.get(t)||{t,price:null});
+    const rows=slots.filter(r=>Number.isFinite(r.price));
+    const complete=rows.length===slots.length;
+    return {key,slots,rows,complete,known:complete&&rows.every(r=>r.known),
+      mixed:complete&&rows.some(r=>r.known)&&rows.some(r=>!r.known),
+      average:complete?mean(rows):null,
+      low:complete?rows.reduce((a,b)=>a.price<=b.price?a:b):null,
+      high:complete?rows.reduce((a,b)=>a.price>=b.price?a:b):null};
   });
-  svg.innerHTML=html;
 }
-load();
-setInterval(load,300000);
+function setPrice(el,n,known){el.textContent=fmt(n);el.className="price "+(Number.isFinite(n)?known?"published":"estimated":"");}
+function cells(row){
+  const tr=document.createElement("tr");
+  for(const value of row){const td=document.createElement("td");td.textContent=value;tr.append(td);}
+  return tr;
+}
+function detailRows(rows){
+  const body=$("hours").tBodies[0];body.replaceChildren();
+  for(const r of rows){
+    if(!Number.isFinite(r.price))continue;
+    const tr=cells([stampfmt.format(new Date(r.t)),sourceName(r),fmt(r.price)]);
+    tr.lastChild.className=r.known?"published":"estimated";body.append(tr);
+  }
+  if(!body.children.length)body.append(cells(["–","Ei hintatietoja","–"]));
+}
+function render(){
+  const now=Date.now(), hourly=makeHourly(), days=dailySummaries(hourly,now);
+  const stale=model&&now-Date.parse(model.updated)>18*HOUR;
+  const current=published.find(r=>Date.parse(r.start)<=now&&now<=Date.parse(r.end));
+  setPrice($("current"),current?.price,true);
+  $("current-status").textContent=current?"Julkaistu 15 min hinta":"Ei ajantasaista julkaistua hintaa";
+  const tomorrow=days[0];setPrice($("tomorrow"),tomorrow.average,tomorrow.known);
+  $("tomorrow-status").textContent=tomorrow.known?"Julkaistu":tomorrow.complete?(stale?"Vanha V2-ennuste":tomorrow.mixed?"Julkaistu + ennuste":"V2-ennuste"):"Ei koko päivän tietoa";
+  $("updated").textContent="Pörssihinnat: "+(marketUpdated?stampfmt.format(new Date(marketUpdated)):"ei saatavilla")+" · V2: "+(model?stampfmt.format(new Date(model.updated)):"ei saatavilla");
+  const alerts=[];
+  if(marketError||!marketUpdated)alerts.push("Julkaistujen hintojen lataus ei onnistunut.");
+  else if(now-Date.parse(marketUpdated)>8*HOUR)alerts.push("Julkaistujen hintojen päivitys on viivästynyt.");
+  if(modelError||!model)alerts.push("V2-ennustetta ei ole vielä julkaistu tai sen lataus ei onnistunut. Vanhaa keskihinta-arviota ei näytetä ennusteena.");
+  else if(stale)alerts.push("V2-ennuste on yli 18 tuntia vanha. Älä käytä sitä ajantasaisena ennusteena.");
+  else alerts.push("Kokeellinen V2-ennuste; tarkkuutta seurataan käytännössä.");
+  $("model-status").textContent=alerts.join(" ");
+  const metrics=(model?.historical_test||[]).filter(r=>Number.isFinite(r.mae)&&Number.isFinite(r.n));
+  $("accuracy").textContent=metrics.length?"Historiallinen tuntien MAE: "+metrics.map(r=>"vrk "+r.day+" "+fmt(r.mae)).join(" · ")+" snt/kWh. Ei reaaliaikainen virhemittaus.":"";
+  const body=$("days").tBodies[0];body.replaceChildren();
+  for(const day of days){
+    const tr=document.createElement("tr");tr.className="dayrow"+(selected===day.key?" selected":"");
+    const td=document.createElement("td"),button=document.createElement("button");
+    button.type="button";button.className="daybutton";button.textContent=shortdate.format(new Date(day.slots[0].t));button.setAttribute("aria-label","Näytä "+button.textContent+" tunnit");
+    button.onclick=()=>{selected=day.key;render();};td.append(button);tr.append(td);
+    const avg=document.createElement("td"),val=document.createElement("span"),sub=document.createElement("small");
+    val.className="value "+(day.known?"published":"estimated");val.textContent=fmt(day.average);
+    sub.className="secondary";sub.textContent=day.known?"Julkaistu":day.complete?(day.mixed?"Yhdistelmä":"Ennuste"):"Ei tietoa";avg.append(val,sub);tr.append(avg);
+    for(const r of [day.low,day.high]){
+      const cell=document.createElement("td"),num=document.createElement("span"),hour=document.createElement("small");
+      num.textContent=fmt(r?.price);num.className=r?.known?"published":"estimated";
+      hour.className="secondary";hour.textContent=r?timeLabel(r.t):"–";cell.append(num,hour);tr.append(cell);
+    }
+    tr.onclick=e=>{if(e.target!==button){selected=day.key;render();}};body.append(tr);
+  }
+  $("tab24").classList.toggle("active",selected==="24");
+  $("tab5").classList.toggle("active",selected==="5");
+  $("tab24").setAttribute("aria-pressed",selected==="24");
+  $("tab5").setAttribute("aria-pressed",selected==="5");
+  if(selected==="24"){
+    // Exact 15-minute published prices; do not imply quarter-hour V2 precision.
+    const first=Math.floor(now/QUARTER)*QUARTER,map=new Map(published.map(r=>[Date.parse(r.start),r.price]));
+    chartRows=Array.from({length:96},(_,i)=>{const t=first+i*QUARTER;return {t,price:map.get(t)??null,known:true};});
+    $("chartinfo").textContent="Seuraavat 24 tuntia · julkaistut 15 min hinnat";
+    $("hour-title").textContent="Seuraavat 24 tuntia";
+    detailRows(chartRows);
+  }else if(selected==="5"){
+    chartRows=days.flatMap(d=>d.slots);
+    $("chartinfo").textContent="Viisi seuraavaa kalenteripäivää · tuntikeskiarvot · snt/kWh";
+    $("hour-title").textContent="Huomisen tuntihinnat";
+    detailRows(tomorrow.slots);
+  }else{
+    const day=days.find(d=>d.key===selected);
+    if(!day){selected="5";render();return;}
+    chartRows=day.slots;
+    $("chartinfo").textContent=shortdate.format(new Date(day.slots[0].t))+" · tuntikeskiarvot · snt/kWh";
+    $("hour-title").textContent=shortdate.format(new Date(day.slots[0].t))+" · tuntihinnat";
+    detailRows(chartRows);
+  }
+  draw();
+}
+function draw(){
+  const chart=$("chart"),valid=chartRows.filter(r=>Number.isFinite(r.price));
+  chart.hidden=!valid.length;$("chart-empty").hidden=!!valid.length;
+  if(!valid.length){$("chart-empty").textContent="Ei hintatietoja valitulle ajalle.";return;}
+  const width=chart.clientWidth,height=chart.clientHeight;
+  if(width<1||height<1)return;
+  const dpr=window.devicePixelRatio||1;chart.width=Math.round(width*dpr);chart.height=Math.round(height*dpr);
+  const ctx=chart.getContext("2d");ctx.scale(dpr,dpr);
+  const left=45,right=width-9,top=12,bottom=height-28;
+  const extremes=valid.flatMap(r=>r.known?[r.price]:[r.price,r.lower,r.upper]).filter(Number.isFinite);
+  let min=Math.min(0,...extremes),max=Math.max(1,...extremes);
+  const padding=(max-min)*.07;min-=padding;max+=padding;
+  const y=v=>bottom-(v-min)/(max-min)*(bottom-top);
+  const x=i=>left+i*(right-left)/Math.max(1,chartRows.length-1);
+  ctx.font="11px -apple-system, sans-serif";ctx.textBaseline="middle";
+  for(let i=0;i<5;i++){
+    const v=min+(max-min)*i/4,yy=y(v);
+    ctx.strokeStyle="#354556";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(right,yy);ctx.stroke();
+    ctx.fillStyle="#a9bacb";ctx.textAlign="right";ctx.fillText(fmt(v),left-6,yy);
+  }
+  if(min<0&&max>0){ctx.strokeStyle="#718095";ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(left,y(0));ctx.lineTo(right,y(0));ctx.stroke();ctx.setLineDash([]);}
+  for(let i=1;i<chartRows.length;i++){
+    const a=chartRows[i-1],b=chartRows[i];
+    if(!a.known&&!b.known&&[a.lower,a.upper,b.lower,b.upper].every(Number.isFinite)){
+      ctx.fillStyle="rgba(249,202,99,.13)";ctx.beginPath();ctx.moveTo(x(i-1),y(a.lower));ctx.lineTo(x(i-1),y(a.upper));ctx.lineTo(x(i),y(b.upper));ctx.lineTo(x(i),y(b.lower));ctx.closePath();ctx.fill();
+    }
+    if(!Number.isFinite(a.price)||!Number.isFinite(b.price))continue;
+    ctx.strokeStyle=a.known&&b.known?"#4ade80":"#f9ca63";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x(i-1),y(a.price));ctx.lineTo(x(i),y(b.price));ctx.stroke();
+  }
+  chartRows.forEach((r,i)=>{if(Number.isFinite(r.price)){ctx.fillStyle=r.known?"#4ade80":"#f9ca63";ctx.beginPath();ctx.arc(x(i),y(r.price),1.5,0,Math.PI*2);ctx.fill();}});
+  const labels=selected==="5"?chartRows.map((r,i)=>i===0||dateKey(r.t)!==dateKey(chartRows[i-1].t)?i:-1).filter(i=>i>=0):
+    Array.from({length:5},(_,i)=>Math.round(i*(chartRows.length-1)/4));
+  ctx.fillStyle="#a9bacb";ctx.textBaseline="top";
+  labels.forEach((idx,i)=>{const t=chartRows[idx].t;ctx.textAlign=i===0?"left":i===labels.length-1?"right":"center";ctx.fillText(selected==="5"?shortdate.format(new Date(t)):timeLabel(t),x(idx),bottom+10);});
+}
+async function fetchJSON(path){
+  const r=await fetch(path+"?t="+Date.now(),{cache:"no-store"});
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  return r.json();
+}
+async function load(){
+  if(busy)return;busy=true;$("refresh").disabled=true;
+  const [pub,pred]=await Promise.allSettled([fetchJSON("data.json"),fetchJSON("forecast-v2.json")]);
+  marketError=pub.status!=="fulfilled";modelError=pred.status!=="fulfilled";
+  if(pub.status==="fulfilled")normalize(pub.value,model);
+  if(pred.status==="fulfilled")normalize({published,updated:marketUpdated},pred.value);
+  busy=false;$("refresh").disabled=false;render();
+}
+$("refresh").onclick=load;
+$("tab24").onclick=()=>{selected="24";render();};
+$("tab5").onclick=()=>{selected="5";render();};
+window.addEventListener("resize",draw);
+load();setInterval(load,300000);
 </script>
 </body>
 </html>
