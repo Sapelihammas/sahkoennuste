@@ -2,6 +2,9 @@
 
 The production V2 and the existing daily outlook remain in service. The new
 candidate is retrained daily by `.github/workflows/weather-challenger.yml`.
+The repository contains a compressed initial GFS archive (April–December 2026)
+and earlier conservative day-6/7 training inputs, so cache eviction does not
+require downloading all historical runs again. Future runs fetch incremental data.
 The dashboard's 14-day view shows the weather candidate as a separate
 experimental curve for days 6–14, never as published market prices.
 

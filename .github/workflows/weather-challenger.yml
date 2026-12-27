@@ -9,6 +9,7 @@ on:
     branches: [main]
     paths:
       - collect_gfs_runs.py
+      - history/weather_bootstrap/**
       - collect_gfs_prior.py
       - train_weather_challenger.py
       - evaluate_weather_challenger.py
@@ -20,7 +21,7 @@ permissions:
 
 concurrency:
   group: weather-price-challenger
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   learn:

@@ -9,6 +9,8 @@ import json
 from pathlib import Path
 import threading
 import time
+import re
+import zipfile
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 import numpy as np
@@ -24,6 +26,7 @@ VARIABLES = ["temperature_2m","wind_speed_100m","shortwave_radiation"]
 TZ = "Europe/Helsinki"
 FIRST_RUN = "2026-04-04"
 CACHE = Path("weather_run_cache")
+BOOTSTRAP = Path("history/weather_bootstrap")
 # Temperature proxy weighted towards population; not a measured demand estimate.
 TEMP_WEIGHTS = np.array([.36,.25,.13,.16,.10])
 WIND_WEIGHTS = np.array([.10,.10,.34,.32,.14])
@@ -126,7 +129,29 @@ def latest_issue(now=None):
     return (now-pd.Timedelta(hours=8)).date()
 
 
+def seed_cache(cache=CACHE,bootstrap=BOOTSTRAP):
+    """Populate missing cache entries from a reproducible repository bootstrap.
+    Validate names; never extract arbitrary paths or overwrite newer cache data.
+    """
+    cache=Path(cache);bootstrap=Path(bootstrap);loaded=0
+    for p in sorted(bootstrap.glob("*.zip")):
+        with zipfile.ZipFile(p) as z:
+            for info in z.infolist():
+                name=info.filename
+                if not re.fullmatch(r"(?:\d{4}-\d{2}-\d{2}\.csv\.gz|prior/prior-\d{4}-\d{2}-\d{2}-\d{4}-\d{2}-\d{2}\.csv\.gz)",name):
+                    raise ValueError(f"Unexpected seed cache name: {name}")
+                path=cache/name
+                if path.exists():continue
+                if info.file_size>2_000_000:raise ValueError("Oversized bootstrap entry")
+                path.parent.mkdir(parents=True,exist_ok=True)
+                temp=path.with_name(path.name+".tmp")
+                temp.write_bytes(z.read(info));temp.replace(path);loaded+=1
+    print(f"Seeded {loaded} cached GFS files from repository archive",flush=True)
+    return loaded
+
+
 def collect(start,end,cache=CACHE,workers=4):
+    seed_cache(cache)
     dates=pd.date_range(start,end,freq="D")
     missing=[str(x.date()) for x in dates if not (Path(cache)/f"{x.date()}.csv.gz").exists()]
     print(f"GFS: {len(dates)} origins; {len(missing)} new runs",flush=True)
