@@ -1,0 +1,360 @@
+{
+  "kind": "hourly",
+  "selection": "absolute_error",
+  "validation": {
+    "absolute_error": {
+      "mae": 3.251,
+      "rmse": 4.906,
+      "bias": -0.937,
+      "n": 6840
+    },
+    "squared_error": {
+      "mae": 3.286,
+      "rmse": 4.764,
+      "bias": 0.261,
+      "n": 6840
+    }
+  },
+  "test_origin_start": "2026-10-18",
+  "test_origin_end": "2026-12-25",
+  "distinct_test_origins": 69,
+  "distinct_test_target_days": 69,
+  "training_origins": 972,
+  "training_rows": 116395,
+  "exact_training_rows": 23160,
+  "weather_model": {
+    "mae": 5.236,
+    "rmse": 8.674,
+    "bias": -3.566,
+    "n": 8045
+  },
+  "price_only_model": {
+    "mae": 6.711,
+    "rmse": 9.326,
+    "bias": -0.626,
+    "n": 8045
+  },
+  "simple_baseline": {
+    "mae": 7.503,
+    "rmse": 10.368,
+    "bias": -0.246,
+    "n": 8045
+  },
+  "by_lead": [
+    {
+      "lead": 1,
+      "weather": {
+        "mae": 4.712,
+        "rmse": 8.207,
+        "bias": -3.737,
+        "n": 1657
+      },
+      "price_only": {
+        "mae": 6.484,
+        "rmse": 9.036,
+        "bias": -0.503,
+        "n": 1657
+      },
+      "baseline": {
+        "mae": 7.204,
+        "rmse": 10.133,
+        "bias": -0.072,
+        "n": 1657
+      }
+    },
+    {
+      "lead": 2,
+      "weather": {
+        "mae": 4.932,
+        "rmse": 8.345,
+        "bias": -3.804,
+        "n": 1633
+      },
+      "price_only": {
+        "mae": 6.675,
+        "rmse": 9.242,
+        "bias": -0.591,
+        "n": 1633
+      },
+      "baseline": {
+        "mae": 7.377,
+        "rmse": 10.189,
+        "bias": -0.17,
+        "n": 1633
+      }
+    },
+    {
+      "lead": 3,
+      "weather": {
+        "mae": 5.353,
+        "rmse": 8.718,
+        "bias": -3.674,
+        "n": 1609
+      },
+      "price_only": {
+        "mae": 6.772,
+        "rmse": 9.404,
+        "bias": -0.598,
+        "n": 1609
+      },
+      "baseline": {
+        "mae": 7.584,
+        "rmse": 10.413,
+        "bias": -0.216,
+        "n": 1609
+      }
+    },
+    {
+      "lead": 4,
+      "weather": {
+        "mae": 5.636,
+        "rmse": 9.096,
+        "bias": -3.428,
+        "n": 1585
+      },
+      "price_only": {
+        "mae": 6.87,
+        "rmse": 9.488,
+        "bias": -0.656,
+        "n": 1585
+      },
+      "baseline": {
+        "mae": 7.671,
+        "rmse": 10.518,
+        "bias": -0.327,
+        "n": 1585
+      }
+    },
+    {
+      "lead": 5,
+      "weather": {
+        "mae": 5.582,
+        "rmse": 9.003,
+        "bias": -3.163,
+        "n": 1561
+      },
+      "price_only": {
+        "mae": 6.763,
+        "rmse": 9.467,
+        "bias": -0.793,
+        "n": 1561
+      },
+      "baseline": {
+        "mae": 7.696,
+        "rmse": 10.596,
+        "bias": -0.46,
+        "n": 1561
+      }
+    }
+  ],
+  "historical_gate_vs_price_only": true,
+  "v2_paired": {
+    "description": "archived V2 out-of-sample predictions; archive used fixed-offset weather, not an identical issue-time replay",
+    "n": 5295,
+    "distinct_target_days": 47,
+    "candidate": {
+      "mae": 5.393,
+      "rmse": 9.239,
+      "bias": -4.025,
+      "n": 5295
+    },
+    "v2": {
+      "mae": 5.254,
+      "rmse": 8.313,
+      "bias": -2.328,
+      "n": 5295
+    },
+    "by_lead": [
+      {
+        "lead": 1,
+        "candidate": {
+          "mae": 5.05,
+          "rmse": 8.942,
+          "bias": -4.197,
+          "n": 1107
+        },
+        "v2": {
+          "mae": 4.343,
+          "rmse": 7.031,
+          "bias": -1.916,
+          "n": 1107
+        }
+      },
+      {
+        "lead": 2,
+        "candidate": {
+          "mae": 5.216,
+          "rmse": 9.003,
+          "bias": -4.188,
+          "n": 1083
+        },
+        "v2": {
+          "mae": 4.669,
+          "rmse": 7.616,
+          "bias": -2.332,
+          "n": 1083
+        }
+      },
+      {
+        "lead": 3,
+        "candidate": {
+          "mae": 5.395,
+          "rmse": 9.099,
+          "bias": -4.138,
+          "n": 1059
+        },
+        "v2": {
+          "mae": 5.348,
+          "rmse": 8.24,
+          "bias": -2.27,
+          "n": 1059
+        }
+      },
+      {
+        "lead": 4,
+        "candidate": {
+          "mae": 5.701,
+          "rmse": 9.597,
+          "bias": -4.091,
+          "n": 1035
+        },
+        "v2": {
+          "mae": 5.617,
+          "rmse": 8.919,
+          "bias": -2.809,
+          "n": 1035
+        }
+      },
+      {
+        "lead": 5,
+        "candidate": {
+          "mae": 5.643,
+          "rmse": 9.574,
+          "bias": -3.474,
+          "n": 1011
+        },
+        "v2": {
+          "mae": 6.407,
+          "rmse": 9.651,
+          "bias": -2.345,
+          "n": 1011
+        }
+      }
+    ],
+    "improvement_pct": -2.65
+  },
+  "exploratory_v2_blend": {
+    "weights": {
+      "1": 0.6,
+      "2": 0.6,
+      "3": 0.6,
+      "4": 0.6,
+      "5": 0.6
+    },
+    "n": 5295,
+    "validation_days": 43,
+    "distinct_target_days": 47,
+    "v2": {
+      "mae": 5.254,
+      "rmse": 8.313,
+      "bias": -2.328,
+      "n": 5295
+    },
+    "blend": {
+      "mae": 5.186,
+      "rmse": 8.73,
+      "bias": -3.346,
+      "n": 5295
+    },
+    "by_lead": [
+      {
+        "lead": 1,
+        "weather_weight": 0.6,
+        "blend": {
+          "mae": 4.564,
+          "rmse": 8.03,
+          "bias": -3.285,
+          "n": 1107
+        },
+        "v2": {
+          "mae": 4.343,
+          "rmse": 7.031,
+          "bias": -1.916,
+          "n": 1107
+        }
+      },
+      {
+        "lead": 2,
+        "weather_weight": 0.6,
+        "blend": {
+          "mae": 4.819,
+          "rmse": 8.322,
+          "bias": -3.446,
+          "n": 1083
+        },
+        "v2": {
+          "mae": 4.669,
+          "rmse": 7.616,
+          "bias": -2.332,
+          "n": 1083
+        }
+      },
+      {
+        "lead": 3,
+        "weather_weight": 0.6,
+        "blend": {
+          "mae": 5.194,
+          "rmse": 8.609,
+          "bias": -3.391,
+          "n": 1059
+        },
+        "v2": {
+          "mae": 5.348,
+          "rmse": 8.24,
+          "bias": -2.27,
+          "n": 1059
+        }
+      },
+      {
+        "lead": 4,
+        "weather_weight": 0.6,
+        "blend": {
+          "mae": 5.563,
+          "rmse": 9.222,
+          "bias": -3.578,
+          "n": 1035
+        },
+        "v2": {
+          "mae": 5.617,
+          "rmse": 8.919,
+          "bias": -2.809,
+          "n": 1035
+        }
+      },
+      {
+        "lead": 5,
+        "weather_weight": 0.6,
+        "blend": {
+          "mae": 5.866,
+          "rmse": 9.472,
+          "bias": -3.023,
+          "n": 1011
+        },
+        "v2": {
+          "mae": 6.407,
+          "rmse": 9.651,
+          "bias": -2.345,
+          "n": 1011
+        }
+      }
+    ],
+    "improvement_pct": 1.29,
+    "historical_gate_passed": false,
+    "note": "Exploratory blend after first challenger test; requires prospective validation. Weights selected using earlier validation only."
+  },
+  "historical_gate_vs_current": false,
+  "historical_gate_passed": false,
+  "latest_training_target": "2026-12-26",
+  "live_training_origins": 1042,
+  "note": "Exploratory follow-up after the initial historical weather test. Uses only completed calendar days of measured wind generation and consumption; high wind quantile is not installed capacity. Not live validation."
+}

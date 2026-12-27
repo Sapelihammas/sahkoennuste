@@ -1,0 +1,36 @@
+{
+  "selection": {
+    "window": 7,
+    "stat": "median",
+    "group": "pooled",
+    "shrink": 1.0
+  },
+  "validation_base": {
+    "mae": 3.3621,
+    "rmse": 4.4298,
+    "bias": 1.5902,
+    "n": 3000
+  },
+  "validation_candidate": {
+    "mae": 3.0458,
+    "rmse": 4.1534,
+    "bias": 0.3221,
+    "n": 3000
+  },
+  "test_base": {
+    "mae": 5.2604,
+    "rmse": 8.3204,
+    "bias": -2.3352,
+    "n": 5285
+  },
+  "test_candidate": {
+    "mae": 5.4111,
+    "rmse": 8.5112,
+    "bias": -2.8648,
+    "n": 5285
+  },
+  "test_days": 46,
+  "improvement_pct": -2.86,
+  "passes": false,
+  "note": "Exploratory use of earlier completed target errors only; not live validation. Requires prospective archive and independent confirmation."
+}
