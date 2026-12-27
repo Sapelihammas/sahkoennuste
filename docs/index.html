@@ -21,9 +21,9 @@ p{margin:0;line-height:1.55}.muted{color:var(--muted);font-size:13px}.unit{font-
 button{color:#e5edf5;background:#2c3b4c;font:inherit;border:0;border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
 button:focus-visible{outline:2px solid #fff;outline-offset:3px}button.active{background:var(--green);color:#0e1e16;font-weight:650}
 .refresh{font-size:13px;white-space:nowrap;min-height:38px;padding:8px 10px}
-.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1;padding:10px 4px;white-space:nowrap;font-size:14px}
 .legend{display:flex;flex-wrap:wrap;gap:8px 15px;font-size:12px;color:var(--muted);margin:7px 0 13px}.legend span{display:flex;gap:5px;align-items:center}
-.dot{width:9px;height:9px;display:inline-block;border-radius:50%;background:var(--green)}.dot.yellow{background:var(--yellow)}
+.dot{width:9px;height:9px;display:inline-block;border-radius:50%;background:var(--green)}.dot.yellow{background:var(--yellow)}.dot.blue{background:#7ec8f4}.long-price{color:#7ec8f4}.dot.seasonal{background:#b4a1e9}
 .band{width:14px;height:8px;background:#a88b4c;border-radius:2px;display:inline-block}
 canvas[hidden]{display:none}canvas{display:block;width:100%;height:238px}
 .chart-note{font-size:12px;color:var(--muted);margin:10px 0 0}
@@ -65,13 +65,15 @@ footer{color:var(--muted);font-size:12px;line-height:1.6;padding:0 6px}
   <div class="tabs" aria-label="Hintakäyrän aikaväli">
     <button id="tab24" type="button">24 h</button>
     <button id="tab5" type="button" class="active">5 vrk</button>
+    <button id="tab14" type="button">14 vrk</button>
+    <button id="tab6m" type="button">6 kk</button>
   </div>
-  <div class="legend"><span><i class="dot"></i>Julkaistu</span><span><i class="dot yellow"></i>V2-ennuste</span><span><i class="band"></i>Historiallinen virheväli</span></div>
+  <div class="legend" id="legend"><span><i class="dot"></i>Julkaistu</span><span><i class="dot yellow"></i>V2-ennuste</span><span><i class="band"></i>Historiallinen virheväli</span></div>
   <canvas id="chart" role="img" aria-label="Sähkön hintakäyrä" hidden></canvas>
   <p id="chart-empty">Ladataan hintatietoja…</p>
   <p class="chart-note" id="chartinfo"></p>
 </section>
-<section class="card">
+<section class="card" id="five-card">
   <h2>Seuraavat viisi päivää</h2>
   <p class="muted">Valitse päivä nähdäksesi tunnit ja hintakäyrän.</p>
   <table id="days" aria-label="Päivittäiset keskihinnat ja halvin sekä kallein tunti">
@@ -83,11 +85,18 @@ footer{color:var(--muted);font-size:12px;line-height:1.6;padding:0 6px}
   <h2 id="hour-title">Hintatiedot</h2>
   <div class="details"><table id="hours"><thead><tr><th>Aika (Suomi)</th><th>Tieto</th><th>Hinta</th></tr></thead><tbody></tbody></table></div>
 </section>
+<section class="card" id="long-card" hidden>
+  <h2 id="long-title">Pidemmän aikavälin ennuste</h2>
+  <p class="muted" id="long-detail"></p>
+  <table id="long-table"><thead></thead><tbody></tbody></table>
+  <p class="warn" id="long-status"></p>
+</section>
 <section class="card">
   <h2>Ennusteen tila</h2>
   <p class="muted" id="updated">Ladataan päivitysaikoja…</p>
   <p class="warn" id="model-status" role="status"></p>
   <p class="muted" id="accuracy"></p>
+  <p class="muted" id="live-accuracy" style="margin-top:8px"></p>
   <p class="muted" style="margin-top:8px">V2 on kokeellinen hintamalli. Virheväli perustuu historiallisen testin 10. ja 90. prosenttipisteen virheisiin, ei taattuun ennustetarkkuuteen. Julkaistut markkinahinnat korvaavat ennusteen sitä mukaa kuin ne ovat saatavilla.</p>
 </section>
 <footer>Hintalähde: Pörssisähkö.net · V2: historialliset hinnat, Fingridin tuotanto- ja kulutustiedot sekä GFS-sääennusteet (Open-Meteo). Hintaan ei sisälly siirtoa, sähköveroa eikä myyjän marginaalia.</footer>
@@ -121,7 +130,7 @@ const finite=r=>Number.isFinite(r?.price)&&Number.isFinite(Date.parse(r?.start))
 function sourceName(r){return r.known?"Julkaistu":"V2-ennuste";}
 const mean=rows=>rows.reduce((s,r)=>s+r.price,0)/rows.length;
 let published=[],model=null,selected="5",busy=false,chartRows=[];
-let marketError=false,modelError=false,marketUpdated=null;
+let marketError=false,modelError=false,marketUpdated=null,extended=null,extendedError=false,liveEval=null;
 
 function normalize(pub, pred){
   published=Array.isArray(pub?.published)?pub.published.filter(finite).filter(r=>Date.parse(r.end)>Date.parse(r.start)).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start)):[];
@@ -172,6 +181,56 @@ function detailRows(rows){
   }
   if(!body.children.length)body.append(cells(["–","Ei hintatietoja","–"]));
 }
+const monthFmt=new Intl.DateTimeFormat("fi-FI",{timeZone:TZ,month:"short",year:"numeric"});
+function extendedRows(days,now,kind){
+  if(kind==="14"){
+    const byDate=new Map((extended?.days||[]).map(r=>[r.date,r]));
+    const dayByDate=new Map(days.map(d=>[d.key,d]));
+    return Array.from({length:14},(_,i)=>{
+      const key=futureKey(i+1,now),d=dayByDate.get(key),r=byDate.get(key);
+      const t=Date.parse(key+"T12:00:00Z");
+      if(i<5)return {t,label:shortdate.format(new Date(t)),price:d?.average??null,known:d?.known,source:d?.known?"Julkaistu":d?.mixed?"Yhdistelmä":"V2"};
+      if(!r)return {t,label:shortdate.format(new Date(t)),price:null,source:"Ei tietoa"};
+      return {...r,t,label:shortdate.format(new Date(t)),source:"Pidempi arvio"};
+    });
+  }
+  const [y,m]=dateKey(now).split("-").map(Number);
+  const items=new Map((extended?.months||[]).map(r=>[r.month,r]));
+  return Array.from({length:6},(_,i)=>{
+    const t=Date.UTC(y,m+i,15,12);
+    const key=new Date(t).toISOString().slice(0,7),r=items.get(key);
+    return {...r,t,label:monthFmt.format(t),price:r?.price??null,source:"Kuukausiarvio"};
+  });
+}
+function renderExtended(days,now){
+  const monthly=selected==="6m";
+  chartRows=extendedRows(days,now,selected);
+  $("long-title").textContent=monthly?"Seuraavat kuusi kalenterikuukautta":"Seuraavat 14 päivää";
+  $("chartinfo").textContent=monthly?"Kuukausikeskiarviot · snt/kWh":"Päiväkeskiarvot · snt/kWh";
+  const test=monthly?extended?.monthly_test:extended?.daily_test;
+  $("long-detail").textContent=monthly
+    ?"Hintataso ja historiallinen kausiarvio ovat erillisiä skenaarioita. Ei futuuri- tai sääennustetta."
+    :"Päivät 1–5: V2 + julkaistu. Päivät 6–14: viimeaikainen hintataso ja historiallinen kausivaihtelu. Ei tuntiennusteita.";
+  const cols=monthly?["Kuukausi","Hintataso","Kausiarvio"]:["Päivä","Keskihinta","Virheväli"];
+  const head=document.createElement("tr");
+  for(const name of cols){const th=document.createElement("th");th.textContent=name;head.append(th);}
+  $("long-table").tHead.replaceChildren(head);
+  const body=$("long-table").tBodies[0];body.replaceChildren();
+  for(const r of chartRows){
+    const range=Number.isFinite(r.lower)&&Number.isFinite(r.upper)?fmt(r.lower)+" – "+fmt(r.upper):"–";
+    const tr=cells([r.label,fmt(r.price),monthly?fmt(r.seasonal_price):range]);
+    tr.children[1].className=r.known?"published":r.source==="V2"||r.source==="Yhdistelmä"?"estimated":"long-price";
+    const note=document.createElement("small");note.className="secondary";
+    note.textContent=monthly?"Virheväli "+range:r.source;
+    tr.children[1].append(note);body.append(tr);
+  }
+  const notes=[];
+  if(!extended||extendedError)notes.push("Pidemmän ennusteen lataaminen ei onnistunut.");
+  else if(now-Date.parse(extended.updated)>36*HOUR)notes.push("Pidempi ennuste on vanhentunut.");
+  if(test)notes.push("Historiallinen MAE "+fmt(test.mae)+" snt/kWh ("+(monthly?test.distinct_test_months+" testikuukautta":test.distinct_test_days+" testipäivää")+"). Virheväli ei ole taattu ennusteväli.");
+  if(extended)notes.push("Päivitetty "+stampfmt.format(new Date(extended.updated))+".");
+  $("long-status").textContent=notes.join(" ");
+}
 function render(){
   const now=Date.now(), hourly=makeHourly(), days=dailySummaries(hourly,now);
   const stale=model&&now-Date.parse(model.updated)>18*HOUR;
@@ -189,6 +248,7 @@ function render(){
   else alerts.push("Kokeellinen V2-ennuste; tarkkuutta seurataan käytännössä.");
   $("model-status").textContent=alerts.join(" ");
   const metrics=(model?.historical_test||[]).filter(r=>Number.isFinite(r.mae)&&Number.isFinite(r.n));
+  $("live-accuracy").textContent=liveEval?.evaluated_hours>0?"Uusien ennusteiden toteutunut virhe: "+(liveEval.by_day||[]).map(r=>"vrk "+r.day+" "+fmt(r.mae)+" ("+r.n+" h)").join(" · ")+" snt/kWh; "+liveEval.target_days+" toteutunutta päivää.":"Toteutuneiden ennustevirheiden seuranta alkaa uusista ennusteista.";
   $("accuracy").textContent=metrics.length?"Historiallinen tuntien MAE: "+metrics.map(r=>"vrk "+r.day+" "+fmt(r.mae)).join(" · ")+" snt/kWh. Ei reaaliaikainen virhemittaus.":"";
   const body=$("days").tBodies[0];body.replaceChildren();
   for(const day of days){
@@ -206,10 +266,18 @@ function render(){
     }
     tr.onclick=e=>{if(e.target!==button){selected=day.key;render();}};body.append(tr);
   }
+  const isLong=selected==="14"||selected==="6m";
+  $("five-card").hidden=isLong;$("hour-card").hidden=isLong;$("long-card").hidden=!isLong;
+  $("tab14").classList.toggle("active",selected==="14");
+  $("tab6m").classList.toggle("active",selected==="6m");
+  $("tab14").setAttribute("aria-pressed",selected==="14");
+  $("tab6m").setAttribute("aria-pressed",selected==="6m");
+  $("legend").innerHTML=selected==="6m"?'<span><i class="dot blue"></i>Hintataso</span><span><i class="dot seasonal"></i>Kausiarvio</span><span><i class="band"></i>Historiallinen virheväli</span>':selected==="14"?'<span><i class="dot"></i>Julkaistu</span><span><i class="dot yellow"></i>V2</span><span><i class="dot blue"></i>Pidempi arvio</span><span><i class="band"></i>Hist. virheväli</span>':'<span><i class="dot"></i>Julkaistu</span><span><i class="dot yellow"></i>V2-ennuste</span><span><i class="band"></i>Historiallinen virheväli</span>';
   $("tab24").classList.toggle("active",selected==="24");
   $("tab5").classList.toggle("active",selected==="5");
   $("tab24").setAttribute("aria-pressed",selected==="24");
   $("tab5").setAttribute("aria-pressed",selected==="5");
+  if(isLong){renderExtended(days,now);draw();return;}
   if(selected==="24"){
     // Exact 15-minute published prices; do not imply quarter-hour V2 precision.
     const first=Math.floor(now/QUARTER)*QUARTER,map=new Map(published.map(r=>[Date.parse(r.start),r.price]));
@@ -232,7 +300,55 @@ function render(){
   }
   draw();
 }
+function drawAggregate(){
+  const chart=$("chart"),valid=chartRows.filter(r=>Number.isFinite(r.price));
+  chart.hidden=!valid.length;$("chart-empty").hidden=!!valid.length;
+  if(!valid.length){$("chart-empty").textContent="Pidemmän aikavälin ennustetta ei ole saatavilla.";return;}
+  const width=chart.clientWidth,height=chart.clientHeight;
+  if(width<1||height<1)return;
+  const dpr=window.devicePixelRatio||1;chart.width=Math.round(width*dpr);chart.height=Math.round(height*dpr);
+  const ctx=chart.getContext("2d");ctx.scale(dpr,dpr);
+  const left=45,right=width-9,top=12,bottom=height-36;
+  const vals=valid.flatMap(r=>[r.price,r.lower,r.upper,r.seasonal_price]).filter(Number.isFinite);
+  let min=Math.min(0,...vals),max=Math.max(1,...vals),padding=(max-min)*.075;
+  min-=padding;max+=padding;
+  const x=i=>left+(i+.5)*(right-left)/chartRows.length;
+  const y=v=>bottom-(v-min)/(max-min)*(bottom-top);
+  ctx.font="11px -apple-system,sans-serif";ctx.textAlign="right";ctx.textBaseline="middle";
+  for(let i=0;i<5;i++){
+    const v=min+(max-min)*i/4;
+    ctx.strokeStyle="#354556";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(left,y(v));ctx.lineTo(right,y(v));ctx.stroke();
+    ctx.fillStyle="#a9bacb";ctx.fillText(fmt(v),left-6,y(v));
+  }
+  // Aggregate intervals are based on aggregate test errors, not hourly V2 errors.
+  for(let i=0;i<chartRows.length;i++){
+    const r=chartRows[i];if(!Number.isFinite(r.lower)||!Number.isFinite(r.upper))continue;
+    ctx.fillStyle="rgba(126,200,244,.18)";
+    const w=Math.min(22,(right-left)/chartRows.length*.64);
+    ctx.fillRect(x(i)-w/2,y(r.upper),w,Math.max(1,y(r.lower)-y(r.upper)));
+  }
+  for(const series of selected==="6m"?["price","seasonal_price"]:["price"]){
+    for(let i=0;i<chartRows.length;i++){
+      const r=chartRows[i],v=r[series];if(!Number.isFinite(v))continue;
+      const color=series==="seasonal_price"?"#b4a1e9":r.known?"#4ade80":r.source==="V2"||r.source==="Yhdistelmä"?"#f9ca63":"#7ec8f4";
+      ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2;
+      if(i>0&&Number.isFinite(chartRows[i-1][series])){
+        ctx.beginPath();ctx.moveTo(x(i-1),y(chartRows[i-1][series]));ctx.lineTo(x(i),y(v));ctx.stroke();
+      }
+      ctx.beginPath();ctx.arc(x(i),y(v),3,0,Math.PI*2);ctx.fill();
+    }
+  }
+  ctx.fillStyle="#a9bacb";ctx.textAlign="center";ctx.textBaseline="top";
+  const format=selected==="6m"?new Intl.DateTimeFormat("fi-FI",{timeZone:TZ,month:"short"}):new Intl.DateTimeFormat("fi-FI",{timeZone:TZ,day:"numeric",month:"numeric"});
+  const step=selected==="6m"?1:width<360?3:2;
+  for(let i=0;i<chartRows.length;i++){
+    if(i%step!==0&&i!==chartRows.length-1)continue;
+    if(i===chartRows.length-1&&i%step===1)continue;
+    ctx.fillText(format.format(new Date(chartRows[i].t)),x(i),bottom+10,Math.max(12,(right-left)/chartRows.length*step-6));
+  }
+}
 function draw(){
+  if(selected==="14"||selected==="6m"){drawAggregate();return;}
   const chart=$("chart"),valid=chartRows.filter(r=>Number.isFinite(r.price));
   chart.hidden=!valid.length;$("chart-empty").hidden=!!valid.length;
   if(!valid.length){$("chart-empty").textContent="Ei hintatietoja valitulle ajalle.";return;}
@@ -306,7 +422,10 @@ async function fetchJSON(path){
 }
 async function load(){
   if(busy)return;busy=true;$("refresh").disabled=true;
-  const [pub,pred]=await Promise.allSettled([fetchJSON("data.json"),fetchJSON("forecast-v2.json")]);
+  const [pub,pred,long,evaluation]=await Promise.allSettled([fetchJSON("data.json"),fetchJSON("forecast-v2.json"),fetchJSON("forecast-extended.json"),fetchJSON("forecast-v2-evaluation.json")]);
+  extendedError=long.status!=="fulfilled";
+  if(long.status==="fulfilled"&&long.value?.model==="experimental_extended_v1"&&Array.isArray(long.value.days)&&Array.isArray(long.value.months)&&Number.isFinite(Date.parse(long.value.updated)))extended=long.value;
+  if(evaluation.status==="fulfilled")liveEval=evaluation.value;
   marketError=pub.status!=="fulfilled";modelError=pred.status!=="fulfilled";
   if(pub.status==="fulfilled")normalize(pub.value,model);
   if(pred.status==="fulfilled")normalize({published,updated:marketUpdated},pred.value);
@@ -315,8 +434,11 @@ async function load(){
 $("refresh").onclick=load;
 $("tab24").onclick=()=>{selected="24";render();};
 $("tab5").onclick=()=>{selected="5";render();};
+$("tab14").onclick=()=>{selected="14";render();};
+$("tab6m").onclick=()=>{selected="6m";render();};
 window.addEventListener("resize",draw);
 load();setInterval(load,300000);
 </script>
 </body>
 </html>
+

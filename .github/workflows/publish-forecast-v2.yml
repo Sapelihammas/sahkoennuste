@@ -11,6 +11,7 @@ on:
       - .github/workflows/publish-forecast-v2.yml
       - tests/test_publish_forecast_v2.py
       - docs/index.html
+      - evaluate_live_v2.py
 
 permissions:
   contents: write
@@ -35,6 +36,10 @@ jobs:
         run: python publish_forecast_v2.py
         env:
           FINGRID_API_KEY: ${{ secrets.FINGRID_API_KEY }}
+      - name: Archive and evaluate actual forecast errors
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: python evaluate_live_v2.py
       - uses: actions/upload-artifact@v4
         with:
           name: published-v2-forecast
@@ -45,6 +50,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/forecast-v2.json
+          if [ -f docs/forecast-v2-evaluation.json ]; then git add docs/forecast-v2-evaluation.json; fi
+          if [ -d evaluation/live_v2 ]; then git add evaluation/live_v2; fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Update V2 price forecast"
           for attempt in 1 2 3; do
@@ -53,3 +60,4 @@ jobs:
             sleep 5
           done
           exit 1
+

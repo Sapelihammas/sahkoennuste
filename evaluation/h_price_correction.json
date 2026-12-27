@@ -1,0 +1,67 @@
+{
+  "method": "time-separated residual calibration using archived out-of-sample H wind ensemble and V2 price predictions",
+  "test_note": "Final 30 days of overlapping Sep\u2013Nov 2026 target records; 6-day embargo; this is a residual correction experiment, not full H feature retraining.",
+  "artifact_ids": {
+    "challenger_v2": 16639953334,
+    "regional_wind": 17258966621,
+    "capacity": 17262383052,
+    "spatial": 17267690452
+  },
+  "results": [
+    {
+      "day": 1,
+      "selection": "wind_price_hour",
+      "n_test": 697,
+      "base_mae_snt_kwh_incl_vat": 5.266,
+      "candidate_mae_snt_kwh_incl_vat": 5.668,
+      "base_rmse_snt_kwh_incl_vat": 8.289,
+      "candidate_rmse_snt_kwh_incl_vat": 9.144,
+      "mae_change_pct": -7.63,
+      "accepted": false
+    },
+    {
+      "day": 2,
+      "selection": "wind_price_hour",
+      "n_test": 697,
+      "base_mae_snt_kwh_incl_vat": 5.683,
+      "candidate_mae_snt_kwh_incl_vat": 6.139,
+      "base_rmse_snt_kwh_incl_vat": 8.785,
+      "candidate_rmse_snt_kwh_incl_vat": 9.681,
+      "mae_change_pct": -8.02,
+      "accepted": false
+    },
+    {
+      "day": 3,
+      "selection": "wind_price",
+      "n_test": 697,
+      "base_mae_snt_kwh_incl_vat": 6.521,
+      "candidate_mae_snt_kwh_incl_vat": 6.755,
+      "base_rmse_snt_kwh_incl_vat": 9.391,
+      "candidate_rmse_snt_kwh_incl_vat": 10.08,
+      "mae_change_pct": -3.6,
+      "accepted": false
+    },
+    {
+      "day": 4,
+      "selection": "bias",
+      "n_test": 697,
+      "base_mae_snt_kwh_incl_vat": 6.842,
+      "candidate_mae_snt_kwh_incl_vat": 6.888,
+      "base_rmse_snt_kwh_incl_vat": 10.229,
+      "candidate_rmse_snt_kwh_incl_vat": 10.471,
+      "mae_change_pct": -0.67,
+      "accepted": false
+    },
+    {
+      "day": 5,
+      "selection": "bias",
+      "n_test": 697,
+      "base_mae_snt_kwh_incl_vat": 7.687,
+      "candidate_mae_snt_kwh_incl_vat": 7.953,
+      "base_rmse_snt_kwh_incl_vat": 11.01,
+      "candidate_rmse_snt_kwh_incl_vat": 11.817,
+      "mae_change_pct": -3.46,
+      "accepted": false
+    }
+  ]
+}
