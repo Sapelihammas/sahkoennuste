@@ -1,0 +1,291 @@
+{
+  "as_of": "2026-12-27T08:00:00Z",
+  "status": "private_research_only",
+  "n_train": 81960,
+  "test_target_days": 69,
+  "models": {
+    "weather": {
+      "threshold": 0.15,
+      "validation": {
+        "n": 6840,
+        "events": 401,
+        "event_rate_pct": 5.863,
+        "alerts": 613,
+        "true_positive": 217,
+        "false_positive": 396,
+        "false_negative": 184,
+        "precision": 0.354,
+        "recall": 0.5411,
+        "brier": 0.046016,
+        "average_precision": 0.3256,
+        "roc_auc": 0.85695
+      },
+      "test": {
+        "n": 7935,
+        "events": 945,
+        "event_rate_pct": 11.909,
+        "alerts": 353,
+        "true_positive": 214,
+        "false_positive": 139,
+        "false_negative": 731,
+        "precision": 0.6062,
+        "recall": 0.2265,
+        "brier": 0.095915,
+        "average_precision": 0.49905,
+        "roc_auc": 0.86072
+      },
+      "paired_v2": {
+        "distinct_target_days": 47,
+        "model": {
+          "n": 5295,
+          "events": 730,
+          "event_rate_pct": 13.787,
+          "alerts": 275,
+          "true_positive": 199,
+          "false_positive": 76,
+          "false_negative": 531,
+          "precision": 0.7236,
+          "recall": 0.2726,
+          "brier": 0.106806,
+          "average_precision": 0.58214,
+          "roc_auc": 0.87786
+        },
+        "v2_point_threshold": {
+          "n": 5295,
+          "events": 730,
+          "event_rate_pct": 13.787,
+          "alerts": 60,
+          "true_positive": 57,
+          "false_positive": 3,
+          "false_negative": 673,
+          "precision": 0.95,
+          "recall": 0.0781,
+          "brier": 0.127668,
+          "average_precision": 0.20128,
+          "roc_auc": 0.53871
+        }
+      }
+    },
+    "weather_net_demand": {
+      "threshold": 0.2,
+      "validation": {
+        "n": 6840,
+        "events": 401,
+        "event_rate_pct": 5.863,
+        "alerts": 585,
+        "true_positive": 218,
+        "false_positive": 367,
+        "false_negative": 183,
+        "precision": 0.3726,
+        "recall": 0.5436,
+        "brier": 0.045313,
+        "average_precision": 0.33363,
+        "roc_auc": 0.87219
+      },
+      "test": {
+        "n": 7935,
+        "events": 945,
+        "event_rate_pct": 11.909,
+        "alerts": 274,
+        "true_positive": 186,
+        "false_positive": 88,
+        "false_negative": 759,
+        "precision": 0.6788,
+        "recall": 0.1968,
+        "brier": 0.096268,
+        "average_precision": 0.49243,
+        "roc_auc": 0.87196
+      },
+      "paired_v2": {
+        "distinct_target_days": 47,
+        "model": {
+          "n": 5295,
+          "events": 730,
+          "event_rate_pct": 13.787,
+          "alerts": 247,
+          "true_positive": 172,
+          "false_positive": 75,
+          "false_negative": 558,
+          "precision": 0.6964,
+          "recall": 0.2356,
+          "brier": 0.109727,
+          "average_precision": 0.56009,
+          "roc_auc": 0.89111
+        },
+        "v2_point_threshold": {
+          "n": 5295,
+          "events": 730,
+          "event_rate_pct": 13.787,
+          "alerts": 60,
+          "true_positive": 57,
+          "false_positive": 3,
+          "false_negative": 673,
+          "precision": 0.95,
+          "recall": 0.0781,
+          "brier": 0.127668,
+          "average_precision": 0.20128,
+          "roc_auc": 0.53871
+        }
+      }
+    },
+    "weather_outages": {
+      "threshold": 0.1,
+      "validation": {
+        "n": 6840,
+        "events": 401,
+        "event_rate_pct": 5.863,
+        "alerts": 419,
+        "true_positive": 167,
+        "false_positive": 252,
+        "false_negative": 234,
+        "precision": 0.3986,
+        "recall": 0.4165,
+        "brier": 0.050005,
+        "average_precision": 0.30723,
+        "roc_auc": 0.85521
+      },
+      "test": {
+        "n": 7935,
+        "events": 945,
+        "event_rate_pct": 11.909,
+        "alerts": 617,
+        "true_positive": 334,
+        "false_positive": 283,
+        "false_negative": 611,
+        "precision": 0.5413,
+        "recall": 0.3534,
+        "brier": 0.094195,
+        "average_precision": 0.50922,
+        "roc_auc": 0.86418
+      },
+      "paired_v2": {
+        "distinct_target_days": 47,
+        "model": {
+          "n": 5295,
+          "events": 730,
+          "event_rate_pct": 13.787,
+          "alerts": 428,
+          "true_positive": 279,
+          "false_positive": 149,
+          "false_negative": 451,
+          "precision": 0.6519,
+          "recall": 0.3822,
+          "brier": 0.104995,
+          "average_precision": 0.58464,
+          "roc_auc": 0.87964
+        },
+        "v2_point_threshold": {
+          "n": 5295,
+          "events": 730,
+          "event_rate_pct": 13.787,
+          "alerts": 60,
+          "true_positive": 57,
+          "false_positive": 3,
+          "false_negative": 673,
+          "precision": 0.95,
+          "recall": 0.0781,
+          "brier": 0.127668,
+          "average_precision": 0.20128,
+          "roc_auc": 0.53871
+        }
+      }
+    },
+    "weather_outages_net_demand": {
+      "threshold": 0.1,
+      "validation": {
+        "n": 6840,
+        "events": 401,
+        "event_rate_pct": 5.863,
+        "alerts": 477,
+        "true_positive": 183,
+        "false_positive": 294,
+        "false_negative": 218,
+        "precision": 0.3836,
+        "recall": 0.4564,
+        "brier": 0.04958,
+        "average_precision": 0.31656,
+        "roc_auc": 0.85292
+      },
+      "test": {
+        "n": 7935,
+        "events": 945,
+        "event_rate_pct": 11.909,
+        "alerts": 777,
+        "true_positive": 444,
+        "false_positive": 333,
+        "false_negative": 501,
+        "precision": 0.5714,
+        "recall": 0.4698,
+        "brier": 0.09282,
+        "average_precision": 0.52514,
+        "roc_auc": 0.87518
+      },
+      "paired_v2": {
+        "distinct_target_days": 47,
+        "model": {
+          "n": 5295,
+          "events": 730,
+          "event_rate_pct": 13.787,
+          "alerts": 489,
+          "true_positive": 317,
+          "false_positive": 172,
+          "false_negative": 413,
+          "precision": 0.6483,
+          "recall": 0.4342,
+          "brier": 0.105911,
+          "average_precision": 0.58672,
+          "roc_auc": 0.89378
+        },
+        "v2_point_threshold": {
+          "n": 5295,
+          "events": 730,
+          "event_rate_pct": 13.787,
+          "alerts": 60,
+          "true_positive": 57,
+          "false_positive": 3,
+          "false_negative": 673,
+          "precision": 0.95,
+          "recall": 0.0781,
+          "brier": 0.127668,
+          "average_precision": 0.20128,
+          "roc_auc": 0.53871
+        }
+      }
+    }
+  },
+  "mw_forecast_mae": {
+    "predicted_load_mw": {
+      "n": 7927,
+      "mae_mw": 740.4
+    },
+    "predicted_wind_mw": {
+      "n": 7930,
+      "mae_mw": 1280.6
+    },
+    "predicted_net_load_mw": {
+      "n": 7927,
+      "mae_mw": 913.7
+    }
+  },
+  "notice_coverage": {
+    "finland": {
+      "revision_count": 16162,
+      "thread_count": 5125,
+      "threads_with_internal_version_gaps": 23,
+      "threads_first_version_above_one": 170,
+      "latest_version_marked_outdated_at_fetch": 21,
+      "qualification": "Not full physical availability; regional API filter and pre-2021 events can omit records. Outdated flag is audited only, never a predictor."
+    },
+    "sweden_nuclear": {
+      "revision_count": 1300,
+      "thread_count": 365,
+      "threads_with_internal_version_gaps": 1,
+      "threads_first_version_above_one": 25,
+      "latest_version_marked_outdated_at_fetch": 1,
+      "qualification": "Not full physical availability; regional API filter and pre-2021 events can omit records. Outdated flag is audited only, never a predictor."
+    }
+  },
+  "validation_selected": "weather",
+  "historical_gate_passed": false,
+  "note": "Earlier-only quarterly refits on observed Fingrid MW history. All models use identical matched rows (shorter training due to OOF warm-up). Historic measurements can be revised; archive vintages not independently preserved. Net demand subtracts only wind, not solar/import/hydro. Previously inspected test; no public UMM dependent models or forecast outputs."
+}
