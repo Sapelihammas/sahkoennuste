@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-27T20:11:00.337228+00:00",
+  "updated": "2026-12-27T20:16:19.811927+00:00",
   "origin": "2026-12-27",
   "v2_updated": "2026-12-27T18:03:34.388494+00:00",
-  "nordic_updated": "2026-12-27T19:56:33.519432+00:00",
+  "nordic_updated": "2026-12-27T20:15:56.223188+00:00",
   "country": "FI",
   "unit": "snt/kWh",
   "vat_included": true,
@@ -36,7 +36,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 2.31,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.0035,
+      "spike_probability": 0.00368,
       "spike_alert": false,
       "prepublication": false
     },
@@ -50,7 +50,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 2.435,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.00337,
+      "spike_probability": 0.00355,
       "spike_alert": false,
       "prepublication": false
     },
@@ -64,7 +64,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 2.471,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.00337,
+      "spike_probability": 0.00355,
       "spike_alert": false,
       "prepublication": false
     },
@@ -78,7 +78,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 2.322,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.00327,
+      "spike_probability": 0.00346,
       "spike_alert": false,
       "prepublication": false
     },
@@ -92,7 +92,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 2.074,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.00326,
+      "spike_probability": 0.0032,
       "spike_alert": false,
       "prepublication": false
     },
@@ -106,7 +106,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 2.219,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.00314,
+      "spike_probability": 0.00321,
       "spike_alert": false,
       "prepublication": false
     },
@@ -120,7 +120,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 2.03,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.00486,
+      "spike_probability": 0.00438,
       "spike_alert": false,
       "prepublication": false
     },
@@ -134,7 +134,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 2.216,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.00907,
+      "spike_probability": 0.0074,
       "spike_alert": false,
       "prepublication": false
     },
@@ -148,7 +148,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 2.247,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.01056,
+      "spike_probability": 0.00903,
       "spike_alert": false,
       "prepublication": false
     },
@@ -162,7 +162,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 2.531,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.01235,
+      "spike_probability": 0.01093,
       "spike_alert": false,
       "prepublication": false
     },
@@ -176,7 +176,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 2.772,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.01336,
+      "spike_probability": 0.0122,
       "spike_alert": false,
       "prepublication": false
     },
@@ -190,7 +190,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 3.111,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.0127,
+      "spike_probability": 0.0118,
       "spike_alert": false,
       "prepublication": false
     },
@@ -204,7 +204,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 3.018,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.01342,
+      "spike_probability": 0.0118,
       "spike_alert": false,
       "prepublication": false
     },
@@ -218,7 +218,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 3.219,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.01191,
+      "spike_probability": 0.01291,
       "spike_alert": false,
       "prepublication": false
     },
@@ -232,7 +232,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 3.546,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.01258,
+      "spike_probability": 0.01328,
       "spike_alert": false,
       "prepublication": false
     },
@@ -246,7 +246,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 3.748,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.0142,
+      "spike_probability": 0.01407,
       "spike_alert": false,
       "prepublication": false
     },
@@ -260,7 +260,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 3.427,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.01302,
+      "spike_probability": 0.01287,
       "spike_alert": false,
       "prepublication": false
     },
@@ -274,7 +274,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 3.449,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.01316,
+      "spike_probability": 0.01262,
       "spike_alert": false,
       "prepublication": false
     },
@@ -288,7 +288,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 3.753,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.00991,
+      "spike_probability": 0.01161,
       "spike_alert": false,
       "prepublication": false
     },
@@ -302,7 +302,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 3.478,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.00832,
+      "spike_probability": 0.00915,
       "spike_alert": false,
       "prepublication": false
     },
@@ -316,7 +316,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 3.697,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.00634,
+      "spike_probability": 0.00737,
       "spike_alert": false,
       "prepublication": false
     },
@@ -330,7 +330,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 3.313,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.00684,
+      "spike_probability": 0.00852,
       "spike_alert": false,
       "prepublication": false
     },
@@ -344,7 +344,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 3.16,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.00701,
+      "spike_probability": 0.00796,
       "spike_alert": false,
       "prepublication": false
     },
@@ -358,7 +358,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 2.556,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.00617,
+      "spike_probability": 0.00663,
       "spike_alert": false,
       "prepublication": false
     },
@@ -372,7 +372,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 3.078,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.00414,
+      "spike_probability": 0.00492,
       "spike_alert": false,
       "prepublication": true
     },
@@ -386,7 +386,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 4.458,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.0039,
+      "spike_probability": 0.00461,
       "spike_alert": false,
       "prepublication": true
     },
@@ -400,7 +400,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 3.877,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.00413,
+      "spike_probability": 0.00471,
       "spike_alert": false,
       "prepublication": true
     },
@@ -414,7 +414,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 3.612,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.00365,
+      "spike_probability": 0.00482,
       "spike_alert": false,
       "prepublication": true
     },
@@ -428,7 +428,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 4.027,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.00377,
+      "spike_probability": 0.00506,
       "spike_alert": false,
       "prepublication": true
     },
@@ -442,7 +442,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 4.33,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.00351,
+      "spike_probability": 0.00507,
       "spike_alert": false,
       "prepublication": true
     },
@@ -456,7 +456,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 5.883,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.00605,
+      "spike_probability": 0.00808,
       "spike_alert": false,
       "prepublication": true
     },
@@ -470,7 +470,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 8.002,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.01431,
+      "spike_probability": 0.01278,
       "spike_alert": false,
       "prepublication": true
     },
@@ -484,7 +484,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 9.369,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.01609,
+      "spike_probability": 0.0159,
       "spike_alert": false,
       "prepublication": true
     },
@@ -498,7 +498,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 9.972,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.01557,
+      "spike_probability": 0.01721,
       "spike_alert": false,
       "prepublication": true
     },
@@ -512,7 +512,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 9.812,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.01825,
+      "spike_probability": 0.01939,
       "spike_alert": false,
       "prepublication": true
     },
@@ -526,7 +526,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 9.101,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.01663,
+      "spike_probability": 0.01767,
       "spike_alert": false,
       "prepublication": true
     },
@@ -540,7 +540,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 9.41,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.01596,
+      "spike_probability": 0.01633,
       "spike_alert": false,
       "prepublication": true
     },
@@ -554,7 +554,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 9.517,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.01516,
+      "spike_probability": 0.01633,
       "spike_alert": false,
       "prepublication": true
     },
@@ -568,7 +568,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 9.007,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.0221,
+      "spike_probability": 0.01971,
       "spike_alert": false,
       "prepublication": true
     },
@@ -582,7 +582,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 9.238,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.02203,
+      "spike_probability": 0.02003,
       "spike_alert": false,
       "prepublication": true
     },
@@ -596,7 +596,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 9.489,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.01613,
+      "spike_probability": 0.01648,
       "spike_alert": false,
       "prepublication": true
     },
@@ -610,7 +610,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 9.037,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.01597,
+      "spike_probability": 0.01448,
       "spike_alert": false,
       "prepublication": true
     },
@@ -624,7 +624,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 9.517,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.01174,
+      "spike_probability": 0.01355,
       "spike_alert": false,
       "prepublication": true
     },
@@ -638,7 +638,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 9.346,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.01221,
+      "spike_probability": 0.01361,
       "spike_alert": false,
       "prepublication": true
     },
@@ -652,7 +652,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 7.869,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.00993,
+      "spike_probability": 0.00833,
       "spike_alert": false,
       "prepublication": true
     },
@@ -666,7 +666,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 6.186,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.00908,
+      "spike_probability": 0.00833,
       "spike_alert": false,
       "prepublication": true
     },
@@ -680,7 +680,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 6.592,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.00906,
+      "spike_probability": 0.00781,
       "spike_alert": false,
       "prepublication": true
     },
@@ -694,7 +694,7 @@
       "nordic_weight": 0.0,
       "validation_weighted_price": 5.34,
       "validation_weighted_nordic_weight": 0.5,
-      "spike_probability": 0.00657,
+      "spike_probability": 0.00654,
       "spike_alert": false,
       "prepublication": true
     },
@@ -708,7 +708,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 6.22,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.00491,
+      "spike_probability": 0.00496,
       "spike_alert": false,
       "prepublication": true
     },
@@ -722,7 +722,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 6.855,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.00499,
+      "spike_probability": 0.00437,
       "spike_alert": false,
       "prepublication": true
     },
@@ -736,7 +736,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 6.882,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.00499,
+      "spike_probability": 0.00517,
       "spike_alert": false,
       "prepublication": true
     },
@@ -750,7 +750,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 6.849,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.00491,
+      "spike_probability": 0.00499,
       "spike_alert": false,
       "prepublication": true
     },
@@ -764,7 +764,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 6.751,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.00535,
+      "spike_probability": 0.00523,
       "spike_alert": false,
       "prepublication": true
     },
@@ -778,7 +778,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 6.719,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.00489,
+      "spike_probability": 0.00524,
       "spike_alert": false,
       "prepublication": true
     },
@@ -792,7 +792,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 7.205,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.00746,
+      "spike_probability": 0.00727,
       "spike_alert": false,
       "prepublication": true
     },
@@ -806,7 +806,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 9.066,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.01913,
+      "spike_probability": 0.01415,
       "spike_alert": false,
       "prepublication": true
     },
@@ -820,7 +820,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 9.893,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.02013,
+      "spike_probability": 0.0176,
       "spike_alert": false,
       "prepublication": true
     },
@@ -834,7 +834,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 9.985,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.02956,
+      "spike_probability": 0.02364,
       "spike_alert": false,
       "prepublication": true
     },
@@ -848,7 +848,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 10.283,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.03664,
+      "spike_probability": 0.02921,
       "spike_alert": false,
       "prepublication": true
     },
@@ -862,7 +862,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 10.574,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.03226,
+      "spike_probability": 0.02827,
       "spike_alert": false,
       "prepublication": true
     },
@@ -876,7 +876,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 10.58,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.0315,
+      "spike_probability": 0.02652,
       "spike_alert": false,
       "prepublication": true
     },
@@ -890,7 +890,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 10.62,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.02995,
+      "spike_probability": 0.02652,
       "spike_alert": false,
       "prepublication": true
     },
@@ -904,7 +904,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 10.751,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.02894,
+      "spike_probability": 0.02678,
       "spike_alert": false,
       "prepublication": true
     },
@@ -918,7 +918,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 10.966,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.02894,
+      "spike_probability": 0.02908,
       "spike_alert": false,
       "prepublication": true
     },
@@ -932,7 +932,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 10.912,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.0253,
+      "spike_probability": 0.02353,
       "spike_alert": false,
       "prepublication": true
     },
@@ -946,7 +946,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 10.868,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.02378,
+      "spike_probability": 0.024,
       "spike_alert": false,
       "prepublication": true
     },
@@ -960,7 +960,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 10.09,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.01674,
+      "spike_probability": 0.018,
       "spike_alert": false,
       "prepublication": true
     },
@@ -974,7 +974,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 10.175,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.01685,
+      "spike_probability": 0.0164,
       "spike_alert": false,
       "prepublication": true
     },
@@ -988,7 +988,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 8.583,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.01454,
+      "spike_probability": 0.01391,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1002,7 +1002,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 7.573,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.01255,
+      "spike_probability": 0.01165,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1016,7 +1016,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 6.901,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.01223,
+      "spike_probability": 0.01025,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1030,7 +1030,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 6.441,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.006,
+      "spike_probability": 0.00553,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1044,7 +1044,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 4.803,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.0053,
+      "spike_probability": 0.00575,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1058,7 +1058,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 5.112,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.0051,
+      "spike_probability": 0.00551,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1072,7 +1072,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 4.698,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.00523,
+      "spike_probability": 0.00564,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1086,7 +1086,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 4.44,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.00623,
+      "spike_probability": 0.00756,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1100,7 +1100,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 4.552,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.00649,
+      "spike_probability": 0.00676,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1114,7 +1114,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 4.301,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.00713,
+      "spike_probability": 0.00828,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1128,7 +1128,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 4.434,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.00945,
+      "spike_probability": 0.0094,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1142,7 +1142,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 4.962,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.03277,
+      "spike_probability": 0.01995,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1156,7 +1156,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 4.776,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.02824,
+      "spike_probability": 0.02303,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1170,7 +1170,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 5.143,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.02739,
+      "spike_probability": 0.02828,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1184,7 +1184,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 5.24,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.02739,
+      "spike_probability": 0.02475,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1198,7 +1198,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 5.357,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.03085,
+      "spike_probability": 0.02761,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1212,7 +1212,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 5.565,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.03258,
+      "spike_probability": 0.02761,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1226,7 +1226,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 5.5,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.03085,
+      "spike_probability": 0.02761,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1240,7 +1240,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 5.332,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.02767,
+      "spike_probability": 0.02723,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1254,7 +1254,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 5.033,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.02767,
+      "spike_probability": 0.0311,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1268,7 +1268,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 4.598,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.02657,
+      "spike_probability": 0.0328,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1282,7 +1282,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 4.705,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.02769,
+      "spike_probability": 0.03219,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1296,7 +1296,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 4.831,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.01741,
+      "spike_probability": 0.01804,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1310,7 +1310,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 4.755,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.0151,
+      "spike_probability": 0.01401,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1324,7 +1324,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 4.806,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.01187,
+      "spike_probability": 0.01264,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1338,7 +1338,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 4.229,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.01086,
+      "spike_probability": 0.01288,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1352,7 +1352,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 4.288,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.0118,
+      "spike_probability": 0.014,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1366,7 +1366,7 @@
       "nordic_weight": 0.5,
       "validation_weighted_price": 4.099,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.00898,
+      "spike_probability": 0.00765,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1380,7 +1380,7 @@
       "nordic_weight": 0.75,
       "validation_weighted_price": 2.879,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.00419,
+      "spike_probability": 0.004,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1394,7 +1394,7 @@
       "nordic_weight": 0.75,
       "validation_weighted_price": 2.973,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.00419,
+      "spike_probability": 0.00383,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1408,7 +1408,7 @@
       "nordic_weight": 0.75,
       "validation_weighted_price": 2.771,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.00419,
+      "spike_probability": 0.00383,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1422,7 +1422,7 @@
       "nordic_weight": 0.75,
       "validation_weighted_price": 2.769,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.00374,
+      "spike_probability": 0.00493,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1436,7 +1436,7 @@
       "nordic_weight": 0.75,
       "validation_weighted_price": 2.816,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.00398,
+      "spike_probability": 0.00489,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1450,7 +1450,7 @@
       "nordic_weight": 0.75,
       "validation_weighted_price": 2.884,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.00426,
+      "spike_probability": 0.00504,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1464,7 +1464,7 @@
       "nordic_weight": 0.75,
       "validation_weighted_price": 3.644,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.00621,
+      "spike_probability": 0.00769,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1478,7 +1478,7 @@
       "nordic_weight": 0.75,
       "validation_weighted_price": 4.066,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.01176,
+      "spike_probability": 0.00999,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1492,7 +1492,7 @@
       "nordic_weight": 0.75,
       "validation_weighted_price": 4.385,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.01106,
+      "spike_probability": 0.01181,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1506,7 +1506,7 @@
       "nordic_weight": 0.75,
       "validation_weighted_price": 4.719,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.01091,
+      "spike_probability": 0.0113,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1520,7 +1520,7 @@
       "nordic_weight": 0.75,
       "validation_weighted_price": 5.092,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.0138,
+      "spike_probability": 0.01123,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1534,7 +1534,7 @@
       "nordic_weight": 0.75,
       "validation_weighted_price": 5.38,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.01266,
+      "spike_probability": 0.01119,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1548,7 +1548,7 @@
       "nordic_weight": 0.75,
       "validation_weighted_price": 5.625,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.01377,
+      "spike_probability": 0.01164,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1562,7 +1562,7 @@
       "nordic_weight": 0.75,
       "validation_weighted_price": 6.005,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.01323,
+      "spike_probability": 0.0106,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1576,7 +1576,7 @@
       "nordic_weight": 0.75,
       "validation_weighted_price": 5.824,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.01334,
+      "spike_probability": 0.01036,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1590,7 +1590,7 @@
       "nordic_weight": 0.75,
       "validation_weighted_price": 6.006,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.01334,
+      "spike_probability": 0.01057,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1604,7 +1604,7 @@
       "nordic_weight": 0.75,
       "validation_weighted_price": 6.035,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.01235,
+      "spike_probability": 0.01077,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1618,7 +1618,7 @@
       "nordic_weight": 0.75,
       "validation_weighted_price": 6.687,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.013,
+      "spike_probability": 0.01026,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1632,7 +1632,7 @@
       "nordic_weight": 0.75,
       "validation_weighted_price": 6.615,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.00846,
+      "spike_probability": 0.00902,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1646,7 +1646,7 @@
       "nordic_weight": 0.75,
       "validation_weighted_price": 6.627,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.0082,
+      "spike_probability": 0.00932,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1660,7 +1660,7 @@
       "nordic_weight": 0.75,
       "validation_weighted_price": 6.048,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.00718,
+      "spike_probability": 0.00855,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1674,7 +1674,7 @@
       "nordic_weight": 0.75,
       "validation_weighted_price": 5.178,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.00678,
+      "spike_probability": 0.00743,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1688,7 +1688,7 @@
       "nordic_weight": 0.75,
       "validation_weighted_price": 4.801,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.00688,
+      "spike_probability": 0.00691,
       "spike_alert": false,
       "prepublication": true
     },
@@ -1702,15 +1702,15 @@
       "nordic_weight": 0.75,
       "validation_weighted_price": 4.486,
       "validation_weighted_nordic_weight": 0.75,
-      "spike_probability": 0.00464,
+      "spike_probability": 0.00443,
       "spike_alert": false,
       "prepublication": true
     }
   ],
   "package_versions": {
-    "sklearn": "1.8.0",
-    "numpy": "2.3.5",
-    "pandas": "2.2.3"
+    "sklearn": "1.9.1",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3"
   },
   "note": "Experimental probability of hourly average price >= threshold. Uncalibrated classifier score; not a guaranteed probability. Price blend, not a confidence interval. No production change."
 }
