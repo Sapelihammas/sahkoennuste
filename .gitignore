@@ -224,3 +224,7 @@ __marimo__/
 
 # Private market research: raw publications and features must not be redistributed.
 /experiments/market_private/
+
+# Private market inputs and regenerable Nordic weather cache.
+/experiments/nordic_private/
+/nordic_weather_cache/

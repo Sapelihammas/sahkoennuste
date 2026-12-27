@@ -1,0 +1,1159 @@
+{
+  "as_of": "2026-12-27T08:00:00Z",
+  "status": "research_only_no_production_change",
+  "coverage": {
+    "fi_weather_rows": 201704,
+    "nordic_weather_rows": 201704,
+    "exact_origins": 267,
+    "older_forecast_missing_rows": 0,
+    "original_hourly_rows": 125280,
+    "common_hourly_rows": 125280,
+    "original_daily_rows": 3180,
+    "common_daily_rows": 3180,
+    "hydro": {
+      "swedish_weeks": 206,
+      "swedish_2026_weeks": 50,
+      "unparsed_2026_weeks": [],
+      "norwegian_week_count": 1668,
+      "origin_count": 1045,
+      "missing_by_feature": {
+        "no_hydro_anomaly": 0,
+        "no_north_hydro_anomaly": 0,
+        "se_hydro_fill": 0
+      }
+    },
+    "nuclear": {
+      "revision_count": 1300,
+      "thread_count": 365,
+      "threads_with_internal_version_gaps": 1,
+      "threads_first_version_above_one": 25,
+      "latest_version_marked_outdated_at_fetch": 1,
+      "qualification": "Not full physical availability; regional API filter and pre-2021 events can omit records. Outdated flag is audited only, never a predictor."
+    }
+  },
+  "method": "Same fixed absolute-loss HGB and matched chronological splits. Nordic 00 UTC GFS exact runs as of 08 UTC; older fixed-lead forecasts only for training; weekly hydrology delayed by seven days (and NVE release schedule buffer); UMM generation restrictions latest revision as of 08 UTC.",
+  "limitations": "Hydrology archive may contain later revisions; weekly fill not future inflow. Sparse representative weather sites not true capacity-weighted generation or consumption. UMM reports are not complete physical availability. Prior holdout period already inspected: exploratory, prospective validation needed. Actual future capacity never used.",
+  "daily": {
+    "kind": "daily_6_14",
+    "n": 540,
+    "validation_start": "2026-08-19",
+    "test_start": "2026-10-18",
+    "test_last_origin": "2026-12-20",
+    "test_origins": 64,
+    "test_target_days": 64,
+    "training_origins": 967,
+    "training_rows": 2451,
+    "validation": {
+      "weather": {
+        "mae": 3.696,
+        "rmse": 5.065,
+        "bias": -1.72,
+        "n": 450
+      },
+      "nordic_weather": {
+        "mae": 3.7,
+        "rmse": 5.032,
+        "bias": -1.56,
+        "n": 450
+      },
+      "hydro": {
+        "mae": 3.707,
+        "rmse": 5.064,
+        "bias": -1.583,
+        "n": 450
+      },
+      "swedish_nuclear": {
+        "mae": 3.78,
+        "rmse": 5.157,
+        "bias": -1.899,
+        "n": 450
+      },
+      "nordic_all": {
+        "mae": 3.775,
+        "rmse": 5.23,
+        "bias": -1.953,
+        "n": 450
+      }
+    },
+    "test": {
+      "weather": {
+        "mae": 6.13,
+        "rmse": 8.357,
+        "bias": -3.217,
+        "n": 540
+      },
+      "nordic_weather": {
+        "mae": 6.125,
+        "rmse": 8.425,
+        "bias": -3.471,
+        "n": 540
+      },
+      "hydro": {
+        "mae": 6.128,
+        "rmse": 8.377,
+        "bias": -3.591,
+        "n": 540
+      },
+      "swedish_nuclear": {
+        "mae": 6.295,
+        "rmse": 8.57,
+        "bias": -3.483,
+        "n": 540
+      },
+      "nordic_all": {
+        "mae": 6.106,
+        "rmse": 8.376,
+        "bias": -3.374,
+        "n": 540
+      }
+    },
+    "validation_selected": "weather",
+    "test_pct": {
+      "weather": 0.0,
+      "nordic_weather": 0.08,
+      "hydro": 0.03,
+      "swedish_nuclear": -2.69,
+      "nordic_all": 0.39
+    },
+    "historical_gate_passed": false,
+    "price_baseline": {
+      "mae": 6.449,
+      "rmse": 8.583,
+      "bias": -2.837,
+      "n": 540
+    },
+    "by_lead": [
+      {
+        "lead": 6,
+        "weather": {
+          "mae": 6.028,
+          "rmse": 8.151,
+          "bias": -3.105,
+          "n": 64
+        },
+        "nordic_weather": {
+          "mae": 5.898,
+          "rmse": 8.01,
+          "bias": -3.254,
+          "n": 64
+        },
+        "hydro": {
+          "mae": 5.843,
+          "rmse": 7.967,
+          "bias": -3.538,
+          "n": 64
+        },
+        "swedish_nuclear": {
+          "mae": 6.214,
+          "rmse": 8.38,
+          "bias": -3.436,
+          "n": 64
+        },
+        "nordic_all": {
+          "mae": 5.925,
+          "rmse": 7.916,
+          "bias": -3.034,
+          "n": 64
+        }
+      },
+      {
+        "lead": 7,
+        "weather": {
+          "mae": 6.217,
+          "rmse": 8.299,
+          "bias": -3.373,
+          "n": 63
+        },
+        "nordic_weather": {
+          "mae": 6.239,
+          "rmse": 8.335,
+          "bias": -3.494,
+          "n": 63
+        },
+        "hydro": {
+          "mae": 6.168,
+          "rmse": 8.219,
+          "bias": -3.77,
+          "n": 63
+        },
+        "swedish_nuclear": {
+          "mae": 6.424,
+          "rmse": 8.503,
+          "bias": -3.678,
+          "n": 63
+        },
+        "nordic_all": {
+          "mae": 6.136,
+          "rmse": 8.193,
+          "bias": -3.375,
+          "n": 63
+        }
+      },
+      {
+        "lead": 8,
+        "weather": {
+          "mae": 6.439,
+          "rmse": 8.552,
+          "bias": -3.329,
+          "n": 62
+        },
+        "nordic_weather": {
+          "mae": 6.518,
+          "rmse": 8.712,
+          "bias": -3.619,
+          "n": 62
+        },
+        "hydro": {
+          "mae": 6.441,
+          "rmse": 8.585,
+          "bias": -3.724,
+          "n": 62
+        },
+        "swedish_nuclear": {
+          "mae": 6.586,
+          "rmse": 8.836,
+          "bias": -3.534,
+          "n": 62
+        },
+        "nordic_all": {
+          "mae": 6.537,
+          "rmse": 8.734,
+          "bias": -3.466,
+          "n": 62
+        }
+      },
+      {
+        "lead": 9,
+        "weather": {
+          "mae": 6.085,
+          "rmse": 8.46,
+          "bias": -3.265,
+          "n": 61
+        },
+        "nordic_weather": {
+          "mae": 6.151,
+          "rmse": 8.512,
+          "bias": -3.407,
+          "n": 61
+        },
+        "hydro": {
+          "mae": 6.152,
+          "rmse": 8.522,
+          "bias": -3.669,
+          "n": 61
+        },
+        "swedish_nuclear": {
+          "mae": 6.34,
+          "rmse": 8.627,
+          "bias": -3.619,
+          "n": 61
+        },
+        "nordic_all": {
+          "mae": 6.217,
+          "rmse": 8.518,
+          "bias": -3.348,
+          "n": 61
+        }
+      },
+      {
+        "lead": 10,
+        "weather": {
+          "mae": 6.408,
+          "rmse": 8.656,
+          "bias": -3.534,
+          "n": 60
+        },
+        "nordic_weather": {
+          "mae": 6.392,
+          "rmse": 8.711,
+          "bias": -3.814,
+          "n": 60
+        },
+        "hydro": {
+          "mae": 6.52,
+          "rmse": 8.758,
+          "bias": -3.941,
+          "n": 60
+        },
+        "swedish_nuclear": {
+          "mae": 6.653,
+          "rmse": 8.928,
+          "bias": -3.726,
+          "n": 60
+        },
+        "nordic_all": {
+          "mae": 6.297,
+          "rmse": 8.593,
+          "bias": -3.683,
+          "n": 60
+        }
+      },
+      {
+        "lead": 11,
+        "weather": {
+          "mae": 6.219,
+          "rmse": 8.43,
+          "bias": -3.429,
+          "n": 59
+        },
+        "nordic_weather": {
+          "mae": 6.102,
+          "rmse": 8.407,
+          "bias": -3.649,
+          "n": 59
+        },
+        "hydro": {
+          "mae": 6.163,
+          "rmse": 8.477,
+          "bias": -3.787,
+          "n": 59
+        },
+        "swedish_nuclear": {
+          "mae": 6.35,
+          "rmse": 8.643,
+          "bias": -3.675,
+          "n": 59
+        },
+        "nordic_all": {
+          "mae": 6.002,
+          "rmse": 8.288,
+          "bias": -3.626,
+          "n": 59
+        }
+      },
+      {
+        "lead": 12,
+        "weather": {
+          "mae": 5.793,
+          "rmse": 8.001,
+          "bias": -3.415,
+          "n": 58
+        },
+        "nordic_weather": {
+          "mae": 5.966,
+          "rmse": 8.248,
+          "bias": -3.733,
+          "n": 58
+        },
+        "hydro": {
+          "mae": 5.924,
+          "rmse": 8.114,
+          "bias": -3.757,
+          "n": 58
+        },
+        "swedish_nuclear": {
+          "mae": 5.962,
+          "rmse": 8.24,
+          "bias": -3.72,
+          "n": 58
+        },
+        "nordic_all": {
+          "mae": 5.929,
+          "rmse": 8.173,
+          "bias": -3.691,
+          "n": 58
+        }
+      },
+      {
+        "lead": 13,
+        "weather": {
+          "mae": 5.938,
+          "rmse": 8.247,
+          "bias": -2.826,
+          "n": 57
+        },
+        "nordic_weather": {
+          "mae": 5.951,
+          "rmse": 8.415,
+          "bias": -3.285,
+          "n": 57
+        },
+        "hydro": {
+          "mae": 5.887,
+          "rmse": 8.274,
+          "bias": -3.12,
+          "n": 57
+        },
+        "swedish_nuclear": {
+          "mae": 5.982,
+          "rmse": 8.375,
+          "bias": -3.022,
+          "n": 57
+        },
+        "nordic_all": {
+          "mae": 5.914,
+          "rmse": 8.376,
+          "bias": -3.231,
+          "n": 57
+        }
+      },
+      {
+        "lead": 14,
+        "weather": {
+          "mae": 6.01,
+          "rmse": 8.389,
+          "bias": -2.62,
+          "n": 56
+        },
+        "nordic_weather": {
+          "mae": 5.878,
+          "rmse": 8.474,
+          "bias": -2.959,
+          "n": 56
+        },
+        "hydro": {
+          "mae": 6.031,
+          "rmse": 8.463,
+          "bias": -2.942,
+          "n": 56
+        },
+        "swedish_nuclear": {
+          "mae": 6.098,
+          "rmse": 8.566,
+          "bias": -2.87,
+          "n": 56
+        },
+        "nordic_all": {
+          "mae": 5.966,
+          "rmse": 8.589,
+          "bias": -2.907,
+          "n": 56
+        }
+      }
+    ]
+  },
+  "hourly": {
+    "kind": "hourly_1_5",
+    "n": 8045,
+    "validation_start": "2026-08-19",
+    "test_start": "2026-10-18",
+    "test_last_origin": "2026-12-25",
+    "test_origins": 69,
+    "test_target_days": 69,
+    "training_origins": 972,
+    "training_rows": 116395,
+    "validation": {
+      "weather": {
+        "mae": 3.191,
+        "rmse": 4.796,
+        "bias": -0.813,
+        "n": 6840
+      },
+      "nordic_weather": {
+        "mae": 3.081,
+        "rmse": 4.699,
+        "bias": -0.896,
+        "n": 6840
+      },
+      "hydro": {
+        "mae": 3.228,
+        "rmse": 4.891,
+        "bias": -1.003,
+        "n": 6840
+      },
+      "swedish_nuclear": {
+        "mae": 3.282,
+        "rmse": 4.735,
+        "bias": -0.061,
+        "n": 6840
+      },
+      "nordic_all": {
+        "mae": 3.068,
+        "rmse": 4.606,
+        "bias": -0.644,
+        "n": 6840
+      }
+    },
+    "test": {
+      "weather": {
+        "mae": 5.38,
+        "rmse": 8.826,
+        "bias": -3.703,
+        "n": 8045
+      },
+      "nordic_weather": {
+        "mae": 4.912,
+        "rmse": 8.117,
+        "bias": -3.251,
+        "n": 8045
+      },
+      "hydro": {
+        "mae": 5.423,
+        "rmse": 8.979,
+        "bias": -4.109,
+        "n": 8045
+      },
+      "swedish_nuclear": {
+        "mae": 5.234,
+        "rmse": 8.609,
+        "bias": -3.425,
+        "n": 8045
+      },
+      "nordic_all": {
+        "mae": 4.928,
+        "rmse": 8.062,
+        "bias": -3.075,
+        "n": 8045
+      }
+    },
+    "validation_selected": "nordic_all",
+    "test_pct": {
+      "weather": 0.0,
+      "nordic_weather": 8.7,
+      "hydro": -0.8,
+      "swedish_nuclear": 2.71,
+      "nordic_all": 8.4
+    },
+    "historical_gate_passed": true,
+    "price_baseline": {
+      "mae": 7.503,
+      "rmse": 10.368,
+      "bias": -0.246,
+      "n": 8045
+    },
+    "by_lead": [
+      {
+        "lead": 1,
+        "weather": {
+          "mae": 4.791,
+          "rmse": 8.221,
+          "bias": -3.767,
+          "n": 1657
+        },
+        "nordic_weather": {
+          "mae": 4.318,
+          "rmse": 7.535,
+          "bias": -3.377,
+          "n": 1657
+        },
+        "hydro": {
+          "mae": 4.902,
+          "rmse": 8.403,
+          "bias": -4.249,
+          "n": 1657
+        },
+        "swedish_nuclear": {
+          "mae": 4.642,
+          "rmse": 7.975,
+          "bias": -3.474,
+          "n": 1657
+        },
+        "nordic_all": {
+          "mae": 4.315,
+          "rmse": 7.423,
+          "bias": -3.159,
+          "n": 1657
+        }
+      },
+      {
+        "lead": 2,
+        "weather": {
+          "mae": 5.053,
+          "rmse": 8.451,
+          "bias": -3.894,
+          "n": 1633
+        },
+        "nordic_weather": {
+          "mae": 4.568,
+          "rmse": 7.733,
+          "bias": -3.481,
+          "n": 1633
+        },
+        "hydro": {
+          "mae": 5.115,
+          "rmse": 8.651,
+          "bias": -4.356,
+          "n": 1633
+        },
+        "swedish_nuclear": {
+          "mae": 4.843,
+          "rmse": 8.189,
+          "bias": -3.599,
+          "n": 1633
+        },
+        "nordic_all": {
+          "mae": 4.528,
+          "rmse": 7.586,
+          "bias": -3.226,
+          "n": 1633
+        }
+      },
+      {
+        "lead": 3,
+        "weather": {
+          "mae": 5.461,
+          "rmse": 8.9,
+          "bias": -3.802,
+          "n": 1609
+        },
+        "nordic_weather": {
+          "mae": 5.025,
+          "rmse": 8.101,
+          "bias": -3.254,
+          "n": 1609
+        },
+        "hydro": {
+          "mae": 5.453,
+          "rmse": 9.025,
+          "bias": -4.241,
+          "n": 1609
+        },
+        "swedish_nuclear": {
+          "mae": 5.301,
+          "rmse": 8.673,
+          "bias": -3.544,
+          "n": 1609
+        },
+        "nordic_all": {
+          "mae": 4.985,
+          "rmse": 8.06,
+          "bias": -3.108,
+          "n": 1609
+        }
+      },
+      {
+        "lead": 4,
+        "weather": {
+          "mae": 5.782,
+          "rmse": 9.257,
+          "bias": -3.653,
+          "n": 1585
+        },
+        "nordic_weather": {
+          "mae": 5.246,
+          "rmse": 8.532,
+          "bias": -3.187,
+          "n": 1585
+        },
+        "hydro": {
+          "mae": 5.77,
+          "rmse": 9.384,
+          "bias": -3.96,
+          "n": 1585
+        },
+        "swedish_nuclear": {
+          "mae": 5.614,
+          "rmse": 9.045,
+          "bias": -3.369,
+          "n": 1585
+        },
+        "nordic_all": {
+          "mae": 5.304,
+          "rmse": 8.509,
+          "bias": -3.019,
+          "n": 1585
+        }
+      },
+      {
+        "lead": 5,
+        "weather": {
+          "mae": 5.858,
+          "rmse": 9.292,
+          "bias": -3.383,
+          "n": 1561
+        },
+        "nordic_weather": {
+          "mae": 5.446,
+          "rmse": 8.673,
+          "bias": -2.937,
+          "n": 1561
+        },
+        "hydro": {
+          "mae": 5.916,
+          "rmse": 9.426,
+          "bias": -3.717,
+          "n": 1561
+        },
+        "swedish_nuclear": {
+          "mae": 5.814,
+          "rmse": 9.15,
+          "bias": -3.128,
+          "n": 1561
+        },
+        "nordic_all": {
+          "mae": 5.555,
+          "rmse": 8.704,
+          "bias": -2.851,
+          "n": 1561
+        }
+      }
+    ],
+    "v2_paired": {
+      "weather": {
+        "description": "archived V2 out-of-sample predictions; archive used fixed-offset weather, not an identical issue-time replay",
+        "n": 5295,
+        "distinct_target_days": 47,
+        "candidate": {
+          "mae": 5.41,
+          "rmse": 9.336,
+          "bias": -4.191,
+          "n": 5295
+        },
+        "v2": {
+          "mae": 5.254,
+          "rmse": 8.313,
+          "bias": -2.328,
+          "n": 5295
+        },
+        "by_lead": [
+          {
+            "lead": 1,
+            "candidate": {
+              "mae": 5.05,
+              "rmse": 8.948,
+              "bias": -4.218,
+              "n": 1107
+            },
+            "v2": {
+              "mae": 4.343,
+              "rmse": 7.031,
+              "bias": -1.916,
+              "n": 1107
+            }
+          },
+          {
+            "lead": 2,
+            "candidate": {
+              "mae": 5.282,
+              "rmse": 9.121,
+              "bias": -4.326,
+              "n": 1083
+            },
+            "v2": {
+              "mae": 4.669,
+              "rmse": 7.616,
+              "bias": -2.332,
+              "n": 1083
+            }
+          },
+          {
+            "lead": 3,
+            "candidate": {
+              "mae": 5.381,
+              "rmse": 9.202,
+              "bias": -4.305,
+              "n": 1059
+            },
+            "v2": {
+              "mae": 5.348,
+              "rmse": 8.24,
+              "bias": -2.27,
+              "n": 1059
+            }
+          },
+          {
+            "lead": 4,
+            "candidate": {
+              "mae": 5.703,
+              "rmse": 9.693,
+              "bias": -4.332,
+              "n": 1035
+            },
+            "v2": {
+              "mae": 5.617,
+              "rmse": 8.919,
+              "bias": -2.809,
+              "n": 1035
+            }
+          },
+          {
+            "lead": 5,
+            "candidate": {
+              "mae": 5.669,
+              "rmse": 9.739,
+              "bias": -3.754,
+              "n": 1011
+            },
+            "v2": {
+              "mae": 6.407,
+              "rmse": 9.651,
+              "bias": -2.345,
+              "n": 1011
+            }
+          }
+        ],
+        "improvement_pct": -2.97
+      },
+      "nordic_weather": {
+        "description": "archived V2 out-of-sample predictions; archive used fixed-offset weather, not an identical issue-time replay",
+        "n": 5295,
+        "distinct_target_days": 47,
+        "candidate": {
+          "mae": 4.966,
+          "rmse": 8.637,
+          "bias": -3.656,
+          "n": 5295
+        },
+        "v2": {
+          "mae": 5.254,
+          "rmse": 8.313,
+          "bias": -2.328,
+          "n": 5295
+        },
+        "by_lead": [
+          {
+            "lead": 1,
+            "candidate": {
+              "mae": 4.567,
+              "rmse": 8.205,
+              "bias": -3.678,
+              "n": 1107
+            },
+            "v2": {
+              "mae": 4.343,
+              "rmse": 7.031,
+              "bias": -1.916,
+              "n": 1107
+            }
+          },
+          {
+            "lead": 2,
+            "candidate": {
+              "mae": 4.816,
+              "rmse": 8.373,
+              "bias": -3.785,
+              "n": 1083
+            },
+            "v2": {
+              "mae": 4.669,
+              "rmse": 7.616,
+              "bias": -2.332,
+              "n": 1083
+            }
+          },
+          {
+            "lead": 3,
+            "candidate": {
+              "mae": 5.0,
+              "rmse": 8.474,
+              "bias": -3.703,
+              "n": 1059
+            },
+            "v2": {
+              "mae": 5.348,
+              "rmse": 8.24,
+              "bias": -2.27,
+              "n": 1059
+            }
+          },
+          {
+            "lead": 4,
+            "candidate": {
+              "mae": 5.221,
+              "rmse": 9.028,
+              "bias": -3.811,
+              "n": 1035
+            },
+            "v2": {
+              "mae": 5.617,
+              "rmse": 8.919,
+              "bias": -2.809,
+              "n": 1035
+            }
+          },
+          {
+            "lead": 5,
+            "candidate": {
+              "mae": 5.269,
+              "rmse": 9.125,
+              "bias": -3.286,
+              "n": 1011
+            },
+            "v2": {
+              "mae": 6.407,
+              "rmse": 9.651,
+              "bias": -2.345,
+              "n": 1011
+            }
+          }
+        ],
+        "improvement_pct": 5.48
+      },
+      "hydro": {
+        "description": "archived V2 out-of-sample predictions; archive used fixed-offset weather, not an identical issue-time replay",
+        "n": 5295,
+        "distinct_target_days": 47,
+        "candidate": {
+          "mae": 5.428,
+          "rmse": 9.439,
+          "bias": -4.352,
+          "n": 5295
+        },
+        "v2": {
+          "mae": 5.254,
+          "rmse": 8.313,
+          "bias": -2.328,
+          "n": 5295
+        },
+        "by_lead": [
+          {
+            "lead": 1,
+            "candidate": {
+              "mae": 5.068,
+              "rmse": 9.041,
+              "bias": -4.424,
+              "n": 1107
+            },
+            "v2": {
+              "mae": 4.343,
+              "rmse": 7.031,
+              "bias": -1.916,
+              "n": 1107
+            }
+          },
+          {
+            "lead": 2,
+            "candidate": {
+              "mae": 5.271,
+              "rmse": 9.229,
+              "bias": -4.539,
+              "n": 1083
+            },
+            "v2": {
+              "mae": 4.669,
+              "rmse": 7.616,
+              "bias": -2.332,
+              "n": 1083
+            }
+          },
+          {
+            "lead": 3,
+            "candidate": {
+              "mae": 5.383,
+              "rmse": 9.293,
+              "bias": -4.47,
+              "n": 1059
+            },
+            "v2": {
+              "mae": 5.348,
+              "rmse": 8.24,
+              "bias": -2.27,
+              "n": 1059
+            }
+          },
+          {
+            "lead": 4,
+            "candidate": {
+              "mae": 5.729,
+              "rmse": 9.79,
+              "bias": -4.414,
+              "n": 1035
+            },
+            "v2": {
+              "mae": 5.617,
+              "rmse": 8.919,
+              "bias": -2.809,
+              "n": 1035
+            }
+          },
+          {
+            "lead": 5,
+            "candidate": {
+              "mae": 5.729,
+              "rmse": 9.865,
+              "bias": -3.888,
+              "n": 1011
+            },
+            "v2": {
+              "mae": 6.407,
+              "rmse": 9.651,
+              "bias": -2.345,
+              "n": 1011
+            }
+          }
+        ],
+        "improvement_pct": -3.31
+      },
+      "swedish_nuclear": {
+        "description": "archived V2 out-of-sample predictions; archive used fixed-offset weather, not an identical issue-time replay",
+        "n": 5295,
+        "distinct_target_days": 47,
+        "candidate": {
+          "mae": 5.255,
+          "rmse": 9.072,
+          "bias": -3.781,
+          "n": 5295
+        },
+        "v2": {
+          "mae": 5.254,
+          "rmse": 8.313,
+          "bias": -2.328,
+          "n": 5295
+        },
+        "by_lead": [
+          {
+            "lead": 1,
+            "candidate": {
+              "mae": 4.838,
+              "rmse": 8.625,
+              "bias": -3.791,
+              "n": 1107
+            },
+            "v2": {
+              "mae": 4.343,
+              "rmse": 7.031,
+              "bias": -1.916,
+              "n": 1107
+            }
+          },
+          {
+            "lead": 2,
+            "candidate": {
+              "mae": 5.018,
+              "rmse": 8.778,
+              "bias": -3.884,
+              "n": 1083
+            },
+            "v2": {
+              "mae": 4.669,
+              "rmse": 7.616,
+              "bias": -2.332,
+              "n": 1083
+            }
+          },
+          {
+            "lead": 3,
+            "candidate": {
+              "mae": 5.217,
+              "rmse": 8.93,
+              "bias": -3.923,
+              "n": 1059
+            },
+            "v2": {
+              "mae": 5.348,
+              "rmse": 8.24,
+              "bias": -2.27,
+              "n": 1059
+            }
+          },
+          {
+            "lead": 4,
+            "candidate": {
+              "mae": 5.537,
+              "rmse": 9.432,
+              "bias": -3.943,
+              "n": 1035
+            },
+            "v2": {
+              "mae": 5.617,
+              "rmse": 8.919,
+              "bias": -2.809,
+              "n": 1035
+            }
+          },
+          {
+            "lead": 5,
+            "candidate": {
+              "mae": 5.714,
+              "rmse": 9.615,
+              "bias": -3.348,
+              "n": 1011
+            },
+            "v2": {
+              "mae": 6.407,
+              "rmse": 9.651,
+              "bias": -2.345,
+              "n": 1011
+            }
+          }
+        ],
+        "improvement_pct": -0.02
+      },
+      "nordic_all": {
+        "description": "archived V2 out-of-sample predictions; archive used fixed-offset weather, not an identical issue-time replay",
+        "n": 5295,
+        "distinct_target_days": 47,
+        "candidate": {
+          "mae": 4.928,
+          "rmse": 8.467,
+          "bias": -3.178,
+          "n": 5295
+        },
+        "v2": {
+          "mae": 5.254,
+          "rmse": 8.313,
+          "bias": -2.328,
+          "n": 5295
+        },
+        "by_lead": [
+          {
+            "lead": 1,
+            "candidate": {
+              "mae": 4.449,
+              "rmse": 7.937,
+              "bias": -3.132,
+              "n": 1107
+            },
+            "v2": {
+              "mae": 4.343,
+              "rmse": 7.031,
+              "bias": -1.916,
+              "n": 1107
+            }
+          },
+          {
+            "lead": 2,
+            "candidate": {
+              "mae": 4.701,
+              "rmse": 8.119,
+              "bias": -3.22,
+              "n": 1083
+            },
+            "v2": {
+              "mae": 4.669,
+              "rmse": 7.616,
+              "bias": -2.332,
+              "n": 1083
+            }
+          },
+          {
+            "lead": 3,
+            "candidate": {
+              "mae": 4.877,
+              "rmse": 8.293,
+              "bias": -3.282,
+              "n": 1059
+            },
+            "v2": {
+              "mae": 5.348,
+              "rmse": 8.24,
+              "bias": -2.27,
+              "n": 1059
+            }
+          },
+          {
+            "lead": 4,
+            "candidate": {
+              "mae": 5.26,
+              "rmse": 8.914,
+              "bias": -3.36,
+              "n": 1035
+            },
+            "v2": {
+              "mae": 5.617,
+              "rmse": 8.919,
+              "bias": -2.809,
+              "n": 1035
+            }
+          },
+          {
+            "lead": 5,
+            "candidate": {
+              "mae": 5.411,
+              "rmse": 9.084,
+              "bias": -2.886,
+              "n": 1011
+            },
+            "v2": {
+              "mae": 6.407,
+              "rmse": 9.651,
+              "bias": -2.345,
+              "n": 1011
+            }
+          }
+        ],
+        "improvement_pct": 6.2
+      }
+    }
+  }
+}

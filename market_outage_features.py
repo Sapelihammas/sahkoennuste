@@ -47,19 +47,21 @@ def finite(value):
 def fuel_bucket(fuel):
     return GEN[0] if fuel==14 else GEN[1] if fuel in (18,19) else GEN[2]
 
-def parse_revision(m):
+def parse_revision(m, production_areas=(FI,"FI"), include_border=True, only_fuel=None):
     items=[]
     if m["eventStatus"]==1:
         for typ in ("productionUnits","generationUnits","transmissionUnits"):
             for u in m.get(typ) or []:
                 if typ=="transmissionUnits":
+                    if not include_border:continue
                     a,b=u.get("inAreaName"),u.get("outAreaName")
                     if not a or not b or ((a=="FI") == (b=="FI")):continue
                     kind="border"; group=a+"→"+b;child=""
                     bucket=BORDER[0] if b=="FI" else BORDER[1]
                     cap=finite(u.get("installedCapacity"))
                 else:
-                    if u.get("areaEic")!=FI and u.get("areaName")!="FI":continue
+                    if u.get("areaEic") not in production_areas and u.get("areaName") not in production_areas:continue
+                    if only_fuel is not None and u.get("fuelType")!=only_fuel:continue
                     kind="gen";group=u.get("productionUnitEic") or u.get("eic")
                     if not group:continue
                     child=u.get("eic") if typ=="generationUnits" and u.get("productionUnitEic") and u.get("eic")!=group else ""
@@ -78,7 +80,7 @@ def parse_revision(m):
                     items.append(Period(kind,group,child,bucket,start,stop,mw,cap or 0.))
     return Revision(str(m["messageId"]),int(m["version"]),timestamp(m["publicationDate"]),tuple(items),max((p.stop for p in items),default=-1))
 
-def load_revisions(path):
+def load_revisions(path, parser=parse_revision):
     with open(path,encoding="utf-8") as f:raw=[json.loads(line) for line in f]
     versions=defaultdict(set);latest={}
     for m in raw:
@@ -89,7 +91,7 @@ def load_revisions(path):
            "threads_first_version_above_one":sum(min(v)>1 for v in versions.values()),
            "latest_version_marked_outdated_at_fetch":sum(bool(m.get("isOutdated")) for m in latest.values()),
            "qualification":"Not full physical availability; regional API filter and pre-2021 events can omit records. Outdated flag is audited only, never a predictor."}
-    return sorted(map(parse_revision,raw),key=lambda r:(r.published,r.version)),audit
+    return sorted(map(parser,raw),key=lambda r:(r.published,r.version)),audit
 
 def overlay(out,p,t0,t1):
     a,b=max(t0,p.start),min(t1,p.stop)
