@@ -10,6 +10,10 @@ on:
       - train_nordic_weather_shadow.py
       - history/nordic_weather_bootstrap/**
       - tests/test_nordic_weather_shadow.py
+      - ensemble_research.py
+      - publish_ensemble_shadow.py
+      - evaluation/ensemble_shadow_config.json
+      - tests/test_ensemble_shadow.py
       - .github/workflows/nordic-weather-shadow.yml
 permissions:
   contents: write
@@ -29,11 +33,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install 'pandas>=2.2,<3' numpy 'scikit-learn>=1.5,<2'
+      - run: pip install 'pandas==2.3.3' 'numpy==2.4.6' 'scikit-learn==1.9.1' 'scipy==1.17.1'
       - name: Test timing and weather feature matching
         run: |
           python -m unittest discover -s tests -p test_weather_challenger.py
           python -m unittest discover -s tests -p test_nordic_weather_shadow.py
+          python -m unittest discover -s tests -p test_ensemble_shadow.py
       - uses: actions/cache@v4
         with:
           path: weather_run_cache
@@ -68,6 +73,29 @@ jobs:
           git add evaluation/nordic_weather_shadow/snapshots
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Retrain Nordic weather shadow and score settled forecasts"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+
+
+      - name: Train high-price risk and combine experimental forecasts
+        run: python publish_ensemble_shadow.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow-ensemble
+          path: |
+            docs/forecast-ensemble-shadow.json
+            docs/forecast-ensemble-shadow-evaluation.json
+      - name: Archive blend and high-price risk only
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git add docs/forecast-ensemble-shadow.json docs/forecast-ensemble-shadow-evaluation.json
+          git add evaluation/ensemble_shadow/snapshots
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Archive prospective ensemble and high-price risk forecasts"
           for attempt in 1 2 3; do
             git pull --rebase origin main
             if git push origin HEAD:main; then exit 0; fi

@@ -1,0 +1,23 @@
+{
+  "version": "ensemble_v1",
+  "nordic_weight_by_lead": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.5,
+    "4": 0.5,
+    "5": 0.75
+  },
+  "spike_price_snt_kwh_incl_vat": 20.0,
+  "risk_alert_probability": 0.15,
+  "as_of": "2026-12-27T08:00:00Z",
+  "selection": "Both rules frozen before prospective tracking. Fixed primary is the prior horizon hypothesis; its historical test also reduced RMSE, unlike the validation-selected blend. Archival results are exploratory; not promotion.",
+  "primary": "fixed_horizon",
+  "validation_selected": "validation_weighted",
+  "validation_weighted_by_lead": {
+    "1": 0.5,
+    "2": 0.5,
+    "3": 0.75,
+    "4": 0.75,
+    "5": 0.75
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "updated": "2026-12-27T20:11:00.337228+00:00",
+  "status": "shadow_only",
+  "snapshots": 1,
+  "hourly": {
+    "status": "collecting",
+    "paired_origins": 0,
+    "target_days": 0,
+    "n": 0,
+    "by_lead": []
+  },
+  "note": "Same issue, target and lead, completed prices; all component forecasts predate conservative publication cutoff. Review gate only."
+}
