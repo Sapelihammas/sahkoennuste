@@ -1,0 +1,77 @@
+name: Learn and evaluate weather price challenger
+
+on:
+  schedule:
+    # GFS 00 UTC available by 08 UTC; train daily before noon Finnish time when possible.
+    - cron: '18 8 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - collect_gfs_runs.py
+      - collect_gfs_prior.py
+      - train_weather_challenger.py
+      - evaluate_weather_challenger.py
+      - tests/test_weather_challenger.py
+      - .github/workflows/weather-challenger.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weather-price-challenger
+  cancel-in-progress: false
+
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'pandas>=2.2,<3' numpy 'scikit-learn>=1.5,<2'
+      - name: Test timing, weather validation and price availability
+        run: python -m unittest discover -s tests -p test_weather_challenger.py
+      - name: Cache historical GFS inputs (incremental daily additions)
+        uses: actions/cache@v4
+        with:
+          path: weather_run_cache
+          key: gfs-weather-challenger-v1-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            gfs-weather-challenger-v1-${{ runner.os }}-
+      - name: Download exact archived 16-day GFS runs
+        run: python collect_gfs_runs.py
+      - name: Add earlier conservative fixed-lead weather training data
+        run: python collect_gfs_prior.py
+      - name: Retrain on settled prices and evaluate chronological holdout
+        run: python train_weather_challenger.py
+      - name: Archive new predictions and evaluate realised prices
+        run: python evaluate_weather_challenger.py
+      - name: Archive results for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: shadow-weather-challenger
+          path: |
+            docs/forecast-weather-challenger.json
+            docs/forecast-weather-challenger-evaluation.json
+      - name: Publish challenger only, keep production untouched
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/forecast-weather-challenger.json docs/forecast-weather-challenger-evaluation.json
+          git add evaluation/weather_challenger/snapshots
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Retrain weather shadow forecasts and evaluate settled prices"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1

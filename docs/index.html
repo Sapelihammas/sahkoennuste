@@ -24,7 +24,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}button.active{bac
 .refresh-status{font-size:12px;color:var(--muted);margin:-8px 0 12px;min-height:18px}.refresh-status.error{color:var(--yellow)}
 .tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1;padding:10px 4px;white-space:nowrap;font-size:14px}
 .legend{display:flex;flex-wrap:wrap;gap:8px 15px;font-size:12px;color:var(--muted);margin:7px 0 13px}.legend span{display:flex;gap:5px;align-items:center}
-.dot{width:9px;height:9px;display:inline-block;border-radius:50%;background:var(--green)}.dot.yellow{background:var(--yellow)}.dot.blue{background:#7ec8f4}.long-price{color:#7ec8f4}.dot.seasonal{background:#b4a1e9}
+.dot{width:9px;height:9px;display:inline-block;border-radius:50%;background:var(--green)}.dot.yellow{background:var(--yellow)}.dot.blue{background:#7ec8f4}.long-price{color:#7ec8f4}.dot.seasonal{background:#b4a1e9}.dot.weather{background:#d4a3ff}.weather-price{color:#d4a3ff}
 .band{width:14px;height:8px;background:#a88b4c;border-radius:2px;display:inline-block}
 canvas[hidden]{display:none}canvas{display:block;width:100%;height:238px}
 .chart-note{font-size:12px;color:var(--muted);margin:10px 0 0}
@@ -99,9 +99,10 @@ footer{color:var(--muted);font-size:12px;line-height:1.6;padding:0 6px}
   <p class="warn" id="model-status" role="status"></p>
   <p class="muted" id="accuracy"></p>
   <p class="muted" id="live-accuracy" style="margin-top:8px"></p>
+  <p class="muted" id="weather-model-status" style="margin-top:8px"></p>
   <p class="muted" style="margin-top:8px">V2 on kokeellinen hintamalli. Virheväli perustuu historiallisen testin 10. ja 90. prosenttipisteen virheisiin, ei taattuun ennustetarkkuuteen. Julkaistut markkinahinnat korvaavat ennusteen sitä mukaa kuin ne ovat saatavilla.</p>
 </section>
-<footer>Hintalähde: Pörssisähkö.net · V2: historialliset hinnat, Fingridin tuotanto- ja kulutustiedot sekä GFS-sääennusteet (Open-Meteo). Hintaan ei sisälly siirtoa, sähköveroa eikä myyjän marginaalia.</footer>
+<footer>Hintalähde: Pörssisähkö.net · V2: historialliset hinnat, Fingridin tuotanto- ja kulutustiedot sekä GFS-sääennusteet (Open-Meteo). Säämalli: arkistoidut ja nykyiset GFS-ajot (Open-Meteo, CC BY 4.0). Hintaan ei sisälly siirtoa, sähköveroa eikä myyjän marginaalia.</footer>
 </main>
 <script id="app-script">
 "use strict";
@@ -141,7 +142,7 @@ function uiSignature(doc){
 const loadedUI=uiSignature(document);
 const initialView=new URLSearchParams(location.search).get("view")||"5";
 let published=[],model=null,selected=/^(24|5|14|6m|\d{4}-\d{2}-\d{2})$/.test(initialView)?initialView:"5",busy=false,chartRows=[];
-let marketError=false,modelError=false,marketUpdated=null,extended=null,extendedError=false,liveEval=null;
+let marketError=false,modelError=false,marketUpdated=null,extended=null,extendedError=false,liveEval=null,weatherChallenger=null,weatherEvaluation=null;
 
 function normalize(pub, pred){
   published=Array.isArray(pub?.published)?pub.published.filter(finite).filter(r=>Date.parse(r.end)>Date.parse(r.start)).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start)):[];
@@ -196,13 +197,17 @@ const monthFmt=new Intl.DateTimeFormat("fi-FI",{timeZone:TZ,month:"short",year:"
 function extendedRows(days,now,kind){
   if(kind==="14"){
     const byDate=new Map((extended?.days||[]).map(r=>[r.date,r]));
+    const weatherCurrent=weatherChallenger?.origin===dateKey(now)&&now-Date.parse(weatherChallenger.updated)<36*HOUR;
+    const weatherByDate=new Map((weatherCurrent?weatherChallenger.days:[]).map(r=>[r.date,r]));
     const dayByDate=new Map(days.map(d=>[d.key,d]));
     return Array.from({length:14},(_,i)=>{
       const key=futureKey(i+1,now),d=dayByDate.get(key),r=byDate.get(key);
       const t=Date.parse(key+"T12:00:00Z");
       if(i<5)return {t,label:shortdate.format(new Date(t)),price:d?.average??null,known:d?.known,source:d?.known?"Julkaistu":d?.mixed?"Yhdistelmä":"V2"};
-      if(!r)return {t,label:shortdate.format(new Date(t)),price:null,source:"Ei tietoa"};
-      return {...r,t,label:shortdate.format(new Date(t)),source:"Pidempi arvio"};
+      const w=weatherByDate.get(key);
+      const weather_price=Number.isFinite(w?.price)?w.price:null;
+      if(!r)return {t,label:shortdate.format(new Date(t)),price:null,source:"Ei tietoa",weather_price};
+      return {...r,t,label:shortdate.format(new Date(t)),source:"Pidempi arvio",weather_price};
     });
   }
   const [y,m]=dateKey(now).split("-").map(Number);
@@ -221,7 +226,7 @@ function renderExtended(days,now){
   const test=monthly?extended?.monthly_test:extended?.daily_test;
   $("long-detail").textContent=monthly
     ?"Hintataso ja historiallinen kausiarvio ovat erillisiä skenaarioita. Ei futuuri- tai sääennustetta."
-    :"Päivät 1–5: V2 + julkaistu. Päivät 6–14: viimeaikainen hintataso ja historiallinen kausivaihtelu. Ei tuntiennusteita.";
+    :"Päivät 1–5: V2 + julkaistu. Päivät 6–14: hintahistoria ja erillinen kokeellinen GFS-säämalli (violetti). Ei tuntiennusteita.";
   const cols=monthly?["Kuukausi","Hintataso","Kausiarvio"]:["Päivä","Keskihinta","Virheväli"];
   const head=document.createElement("tr");
   for(const name of cols){const th=document.createElement("th");th.textContent=name;head.append(th);}
@@ -233,13 +238,23 @@ function renderExtended(days,now){
     tr.children[1].className=r.known?"published":r.source==="V2"||r.source==="Yhdistelmä"?"estimated":"long-price";
     const note=document.createElement("small");note.className="secondary";
     note.textContent=monthly?"Virheväli "+range:r.source;
-    tr.children[1].append(note);body.append(tr);
+    tr.children[1].append(note);
+    if(!monthly&&Number.isFinite(r.weather_price)){
+      const weather=document.createElement("small");weather.className="secondary weather-price";
+      weather.textContent="Säämalli "+fmt(r.weather_price);tr.children[1].append(weather);
+    }
+    body.append(tr);
   }
   const notes=[];
   if(!extended||extendedError)notes.push("Pidemmän ennusteen lataaminen ei onnistunut.");
   else if(now-Date.parse(extended.updated)>36*HOUR)notes.push("Pidempi ennuste on vanhentunut.");
   if(test)notes.push("Historiallinen MAE "+fmt(test.mae)+" snt/kWh ("+(monthly?test.distinct_test_months+" testikuukautta":test.distinct_test_days+" testipäivää")+"). Virheväli ei ole taattu ennusteväli.");
   if(extended)notes.push("Päivitetty "+stampfmt.format(new Date(extended.updated))+".");
+  if(!monthly&&weatherChallenger?.daily_test){
+    const c=weatherChallenger.daily_test;
+    notes.push("Säämalli (testi): historiallinen MAE "+fmt(c.weather_model?.mae)+" vs. vertailu "+fmt(c.simple_baseline?.mae)+" snt/kWh samoilla "+c.distinct_test_target_days+" testipäivällä. Sääarvio ei vielä korvaa pääennustetta.");
+  }
+  if(!monthly&&weatherChallenger?.origin!==dateKey(now))notes.push("Tuoretta sääarviota ei vielä ole.");
   $("long-status").textContent=notes.join(" ");
 }
 function render(){
@@ -260,6 +275,14 @@ function render(){
   $("model-status").textContent=alerts.join(" ");
   const metrics=(model?.historical_test||[]).filter(r=>Number.isFinite(r.mae)&&Number.isFinite(r.n));
   $("live-accuracy").textContent=liveEval?.evaluated_hours>0?"Uusien ennusteiden toteutunut virhe: "+(liveEval.by_day||[]).map(r=>"vrk "+r.day+" "+fmt(r.mae)+" ("+r.n+" h)").join(" · ")+" snt/kWh; "+liveEval.target_days+" toteutunutta päivää.":"Toteutuneiden ennustevirheiden seuranta alkaa uusista ennusteista.";
+  const wt=weatherChallenger?.hourly_test?.v2_paired,dt=weatherChallenger?.daily_test;
+  const we=weatherEvaluation;
+  const weatherNote=[];
+  if(wt?.candidate&&wt?.v2)weatherNote.push("Säämallin tuntitesti: "+fmt(wt.candidate.mae)+" vs. V2 "+fmt(wt.v2.mae)+" snt/kWh.");
+  if(dt?.weather_model)weatherNote.push("6–14 vrk: "+fmt(dt.weather_model.mae)+" vs. hintahistoria "+fmt(dt.simple_baseline?.mae)+" snt/kWh.");
+  if(we)weatherNote.push("Säämallin reaaliaikainen vertailu: "+(we.hourly?.paired_origins||0)+" / "+(we.daily?.paired_origins||0)+" toteutunutta ennustepäivää (1–5 / 6–14 vrk).");
+  if(weatherChallenger)weatherNote.push("Kokeellista mallia koulutetaan päivittäin; pääennuste säilyy, kunnes tarkkuus varmistuu.");
+  $("weather-model-status").textContent=weatherNote.join(" ");
   $("accuracy").textContent=metrics.length?"Historiallinen tuntien MAE: "+metrics.map(r=>"vrk "+r.day+" "+fmt(r.mae)).join(" · ")+" snt/kWh. Ei reaaliaikainen virhemittaus.":"";
   const body=$("days").tBodies[0];body.replaceChildren();
   for(const day of days){
@@ -283,7 +306,7 @@ function render(){
   $("tab6m").classList.toggle("active",selected==="6m");
   $("tab14").setAttribute("aria-pressed",selected==="14");
   $("tab6m").setAttribute("aria-pressed",selected==="6m");
-  $("legend").innerHTML=selected==="6m"?'<span><i class="dot blue"></i>Hintataso</span><span><i class="dot seasonal"></i>Kausiarvio</span><span><i class="band"></i>Historiallinen virheväli</span>':selected==="14"?'<span><i class="dot"></i>Julkaistu</span><span><i class="dot yellow"></i>V2</span><span><i class="dot blue"></i>Pidempi arvio</span><span><i class="band"></i>Hist. virheväli</span>':'<span><i class="dot"></i>Julkaistu</span><span><i class="dot yellow"></i>V2-ennuste</span><span><i class="band"></i>Historiallinen virheväli</span>';
+  $("legend").innerHTML=selected==="6m"?'<span><i class="dot blue"></i>Hintataso</span><span><i class="dot seasonal"></i>Kausiarvio</span><span><i class="band"></i>Historiallinen virheväli</span>':selected==="14"?'<span><i class="dot"></i>Julkaistu</span><span><i class="dot yellow"></i>V2</span><span><i class="dot blue"></i>Pidempi arvio</span><span><i class="dot weather"></i>Säämalli (testi)</span><span><i class="band"></i>Hist. virheväli</span>':'<span><i class="dot"></i>Julkaistu</span><span><i class="dot yellow"></i>V2-ennuste</span><span><i class="band"></i>Historiallinen virheväli</span>';
   $("tab24").classList.toggle("active",selected==="24");
   $("tab5").classList.toggle("active",selected==="5");
   $("tab24").setAttribute("aria-pressed",selected==="24");
@@ -320,7 +343,7 @@ function drawAggregate(){
   const dpr=window.devicePixelRatio||1;chart.width=Math.round(width*dpr);chart.height=Math.round(height*dpr);
   const ctx=chart.getContext("2d");ctx.scale(dpr,dpr);
   const left=45,right=width-9,top=12,bottom=height-36;
-  const vals=valid.flatMap(r=>[r.price,r.lower,r.upper,r.seasonal_price]).filter(Number.isFinite);
+  const vals=valid.flatMap(r=>[r.price,r.lower,r.upper,r.seasonal_price,r.weather_price]).filter(Number.isFinite);
   let min=Math.min(0,...vals),max=Math.max(1,...vals),padding=(max-min)*.075;
   min-=padding;max+=padding;
   const x=i=>left+(i+.5)*(right-left)/chartRows.length;
@@ -338,18 +361,18 @@ function drawAggregate(){
     const w=Math.min(22,(right-left)/chartRows.length*.64);
     ctx.fillRect(x(i)-w/2,y(r.upper),w,Math.max(1,y(r.lower)-y(r.upper)));
   }
-  for(const series of selected==="6m"?["price","seasonal_price"]:["price"]){
+  for(const series of selected==="6m"?["price","seasonal_price"]:["price","weather_price"]){
     for(let i=0;i<chartRows.length;i++){
       const r=chartRows[i],v=r[series];if(!Number.isFinite(v))continue;
-      const color=series==="seasonal_price"?"#b4a1e9":r.known?"#4ade80":r.source==="V2"||r.source==="Yhdistelmä"?"#f9ca63":"#7ec8f4";
-      ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2;
+      const color=series==="weather_price"?"#d4a3ff":series==="seasonal_price"?"#b4a1e9":r.known?"#4ade80":r.source==="V2"||r.source==="Yhdistelmä"?"#f9ca63":"#7ec8f4";
+      ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2;ctx.setLineDash(series==="weather_price"?[4,3]:[]);
       if(i>0&&Number.isFinite(chartRows[i-1][series])){
         ctx.beginPath();ctx.moveTo(x(i-1),y(chartRows[i-1][series]));ctx.lineTo(x(i),y(v));ctx.stroke();
       }
       ctx.beginPath();ctx.arc(x(i),y(v),3,0,Math.PI*2);ctx.fill();
     }
   }
-  ctx.fillStyle="#a9bacb";ctx.textAlign="center";ctx.textBaseline="top";
+  ctx.setLineDash([]);ctx.fillStyle="#a9bacb";ctx.textAlign="center";ctx.textBaseline="top";
   const format=selected==="6m"?new Intl.DateTimeFormat("fi-FI",{timeZone:TZ,month:"short"}):new Intl.DateTimeFormat("fi-FI",{timeZone:TZ,day:"numeric",month:"numeric"});
   const step=selected==="6m"?1:width<360?3:2;
   for(let i=0;i<chartRows.length;i++){
@@ -452,7 +475,7 @@ function replaceUI(){
   // A unique navigation URL also bypasses cached HTML when the UI changes.
   location.replace(url.href);
 }
-const dataStamp=()=>JSON.stringify([marketUpdated,model?.updated,extended?.updated]);
+const dataStamp=()=>JSON.stringify([marketUpdated,model?.updated,extended?.updated,weatherChallenger?.updated]);
 const validMarket=v=>Array.isArray(v?.published)&&Number.isFinite(Date.parse(v.updated));
 const validModel=v=>v?.model==="price_v2_experimental"&&v.vat_included===true&&Array.isArray(v.forecast_hourly)&&Number.isFinite(Date.parse(v.updated));
 const validExtended=v=>v?.model==="experimental_extended_v1"&&Array.isArray(v.days)&&Array.isArray(v.months)&&Number.isFinite(Date.parse(v.updated));
@@ -466,7 +489,7 @@ async function load(manual=false){
   const before=dataStamp();
   let navigating=false;
   try{
-    const [pub,pred,long,evaluation,ui]=await Promise.allSettled([fetchJSON("data.json"),fetchJSON("forecast-v2.json"),fetchJSON("forecast-extended.json"),fetchJSON("forecast-v2-evaluation.json"),checkUI()]);
+    const [pub,pred,long,evaluation,ui,weather,weatherEval]=await Promise.allSettled([fetchJSON("data.json"),fetchJSON("forecast-v2.json"),fetchJSON("forecast-extended.json"),fetchJSON("forecast-v2-evaluation.json"),checkUI(),fetchJSON("forecast-weather-challenger.json"),fetchJSON("forecast-weather-challenger-evaluation.json")]);
     if(ui.status==="fulfilled"&&ui.value){
       const lastNavigation=Number(new URLSearchParams(location.search).get("ui"))||0;
       if(Date.now()-lastNavigation>30000){
@@ -481,6 +504,8 @@ async function load(manual=false){
     if(!modelError)normalize({published,updated:marketUpdated},pred.value);
     if(!extendedError)extended=long.value;
     if(evaluation.status==="fulfilled")liveEval=evaluation.value;
+    if(weather.status==="fulfilled"&&weather.value?.model==="experimental_weather_challenger"&&Array.isArray(weather.value.days)&&Number.isFinite(Date.parse(weather.value.updated)))weatherChallenger=weather.value;
+    if(weatherEval.status==="fulfilled")weatherEvaluation=weatherEval.value;
     render();
     const stamp=timeLabel(Date.now());
     const errors=[];

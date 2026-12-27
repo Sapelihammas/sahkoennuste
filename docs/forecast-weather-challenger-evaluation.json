@@ -1,0 +1,21 @@
+{
+  "updated": "2026-12-27T10:46:41.382365+00:00",
+  "status": "shadow_only",
+  "unit": "snt/kWh",
+  "snapshots": 1,
+  "hourly": {
+    "paired_origins": 0,
+    "target_days": 0,
+    "n": 0,
+    "by_lead": [],
+    "status": "collecting"
+  },
+  "daily": {
+    "paired_origins": 0,
+    "target_days": 0,
+    "n": 0,
+    "by_lead": [],
+    "status": "collecting"
+  },
+  "note": "Paired same issue date and target. Publication times differ; each forecast must predate both the target and conservative market cutoff. The evaluation gate recommends review, never changes production."
+}
