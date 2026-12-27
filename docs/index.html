@@ -25,7 +25,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}button.active{bac
 .legend{display:flex;flex-wrap:wrap;gap:8px 15px;font-size:12px;color:var(--muted);margin:7px 0 13px}.legend span{display:flex;gap:5px;align-items:center}
 .dot{width:9px;height:9px;display:inline-block;border-radius:50%;background:var(--green)}.dot.yellow{background:var(--yellow)}
 .band{width:14px;height:8px;background:#a88b4c;border-radius:2px;display:inline-block}
-canvas[hidden]{display:none}canvas{display:block;width:100%;height:220px}
+canvas[hidden]{display:none}canvas{display:block;width:100%;height:238px}
 .chart-note{font-size:12px;color:var(--muted);margin:10px 0 0}
 #chart-empty{min-height:80px;text-align:center;padding:30px 8px;color:var(--muted)}
 table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--muted);font-weight:500;font-size:12px}
@@ -37,7 +37,7 @@ td,th{padding:11px 5px;border-bottom:1px solid var(--line);vertical-align:middle
 .small{font-size:12px}.warn{color:var(--yellow);font-size:13px;line-height:1.55;margin-top:8px}
 .details{max-height:360px;overflow:auto}#hours th{position:sticky;top:0;background:var(--panel)}
 footer{color:var(--muted);font-size:12px;line-height:1.6;padding:0 6px}
-@media(min-width:570px){main{padding:28px 22px 40px}.card{padding:20px}canvas{height:275px}table{font-size:14px}}
+@media(min-width:570px){main{padding:28px 22px 40px}.card{padding:20px}canvas{height:293px}table{font-size:14px}}
 </style>
 </head>
 <body>
@@ -219,7 +219,7 @@ function render(){
     detailRows(chartRows);
   }else if(selected==="5"){
     chartRows=days.flatMap(d=>d.slots);
-    $("chartinfo").textContent="Viisi seuraavaa kalenteripäivää · tuntikeskiarvot · snt/kWh";
+    $("chartinfo").textContent="Tuntikeskiarvot · snt/kWh · katkoviivat klo 00.00";
     $("hour-title").textContent="Huomisen tuntihinnat";
     detailRows(tomorrow.slots);
   }else{
@@ -240,12 +240,17 @@ function draw(){
   if(width<1||height<1)return;
   const dpr=window.devicePixelRatio||1;chart.width=Math.round(width*dpr);chart.height=Math.round(height*dpr);
   const ctx=chart.getContext("2d");ctx.scale(dpr,dpr);
-  const left=45,right=width-9,top=12,bottom=height-28;
+  const left=45,right=width-9,top=12,bottom=height-(selected==="5"?46:28);
   const extremes=valid.flatMap(r=>r.known?[r.price]:[r.price,r.lower,r.upper]).filter(Number.isFinite);
   let min=Math.min(0,...extremes),max=Math.max(1,...extremes);
   const padding=(max-min)*.07;min-=padding;max+=padding;
   const y=v=>bottom-(v-min)/(max-min)*(bottom-top);
-  const x=i=>left+i*(right-left)/Math.max(1,chartRows.length-1);
+  // Hourly averages belong to real time intervals, with the point at the
+  // centre of each hour and midnight exactly at the interval boundary.
+  const intervalAxis=selected==="5"||selected==="24";
+  const xEdge=i=>left+i*(right-left)/Math.max(1,chartRows.length);
+  const x=i=>intervalAxis?xEdge(i+0.5):left+i*(right-left)/Math.max(1,chartRows.length-1);
+  const dayStarts=chartRows.map((r,i)=>i===0||dateKey(r.t)!==dateKey(chartRows[i-1].t)?i:-1).filter(i=>i>=0);
   ctx.font="11px -apple-system, sans-serif";ctx.textBaseline="middle";
   for(let i=0;i<5;i++){
     const v=min+(max-min)*i/4,yy=y(v);
@@ -258,14 +263,41 @@ function draw(){
     if(!a.known&&!b.known&&[a.lower,a.upper,b.lower,b.upper].every(Number.isFinite)){
       ctx.fillStyle="rgba(249,202,99,.13)";ctx.beginPath();ctx.moveTo(x(i-1),y(a.lower));ctx.lineTo(x(i-1),y(a.upper));ctx.lineTo(x(i),y(b.upper));ctx.lineTo(x(i),y(b.lower));ctx.closePath();ctx.fill();
     }
+  }
+  // Draw local-midnight dividers over the uncertainty shading, but below prices.
+  if(intervalAxis){
+    ctx.save();ctx.strokeStyle="#8191a4";ctx.lineWidth=1;ctx.setLineDash([4,4]);
+    for(const i of dayStarts.slice(1)){
+      const xx=xEdge(i);
+      ctx.beginPath();ctx.moveTo(xx,top);ctx.lineTo(xx,bottom);ctx.stroke();
+    }
+    ctx.restore();
+  }
+  for(let i=1;i<chartRows.length;i++){
+    const a=chartRows[i-1],b=chartRows[i];
     if(!Number.isFinite(a.price)||!Number.isFinite(b.price))continue;
     ctx.strokeStyle=a.known&&b.known?"#4ade80":"#f9ca63";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x(i-1),y(a.price));ctx.lineTo(x(i),y(b.price));ctx.stroke();
   }
   chartRows.forEach((r,i)=>{if(Number.isFinite(r.price)){ctx.fillStyle=r.known?"#4ade80":"#f9ca63";ctx.beginPath();ctx.arc(x(i),y(r.price),1.5,0,Math.PI*2);ctx.fill();}});
-  const labels=selected==="5"?chartRows.map((r,i)=>i===0||dateKey(r.t)!==dateKey(chartRows[i-1].t)?i:-1).filter(i=>i>=0):
-    Array.from({length:5},(_,i)=>Math.round(i*(chartRows.length-1)/4));
   ctx.fillStyle="#a9bacb";ctx.textBaseline="top";
-  labels.forEach((idx,i)=>{const t=chartRows[idx].t;ctx.textAlign=i===0?"left":i===labels.length-1?"right":"center";ctx.fillText(selected==="5"?shortdate.format(new Date(t)):timeLabel(t),x(idx),bottom+10);});
+  if(selected==="5"){
+    const weekdayFmt=new Intl.DateTimeFormat("fi-FI",{timeZone:TZ,weekday:"short"});
+    const dayFmt=new Intl.DateTimeFormat("fi-FI",{timeZone:TZ,day:"numeric",month:"numeric"});
+    ctx.textAlign="center";
+    for(let n=0;n<dayStarts.length;n++){
+      const i=dayStarts[n],end=dayStarts[n+1]??chartRows.length;
+      const center=(xEdge(i)+xEdge(end))/2;
+      const maxWidth=Math.max(1,xEdge(end)-xEdge(i)-6);
+      const t=new Date(chartRows[i].t);
+      ctx.font="11px -apple-system, sans-serif";ctx.fillStyle="#a9bacb";
+      ctx.fillText(weekdayFmt.format(t),center,bottom+9,maxWidth);
+      ctx.font="600 11px -apple-system, sans-serif";ctx.fillStyle="#e5edf5";
+      ctx.fillText(dayFmt.format(t),center,bottom+24,maxWidth);
+    }
+  }else{
+    const labels=Array.from({length:5},(_,i)=>Math.round(i*(chartRows.length-1)/4));
+    labels.forEach((idx,i)=>{const t=chartRows[idx].t;ctx.textAlign=i===0?"left":i===labels.length-1?"right":"center";ctx.fillText(timeLabel(t),x(idx),bottom+10);});
+  }
 }
 async function fetchJSON(path){
   const r=await fetch(path+"?t="+Date.now(),{cache:"no-store"});
