@@ -1,9 +1,9 @@
 {
   "origin": "2026-12-27",
-  "updated": "2026-12-27T20:49:43.255153+00:00",
-  "ensemble_updated": "2026-12-27T20:16:19.811927+00:00",
+  "updated": "2026-12-27T20:54:08.428750+00:00",
+  "ensemble_updated": "2026-12-27T20:53:24.969077+00:00",
   "v2_updated": "2026-12-27T18:03:34.388494+00:00",
-  "nordic_updated": "2026-12-27T20:15:56.223188+00:00",
+  "nordic_updated": "2026-12-27T20:53:05.315916+00:00",
   "country": "FI",
   "unit": "snt/kWh",
   "vat_included": true,
@@ -21,8 +21,8 @@
       "lead": 1,
       "base_price": 0.373,
       "corrected_price": 0.373,
-      "risk20_score": 0.003407,
-      "risk50_score": 4.5e-05,
+      "risk20_score": 0.003685,
+      "risk50_score": 4.7e-05,
       "prepublication": false
     },
     {
@@ -31,8 +31,8 @@
       "lead": 1,
       "base_price": 0.71,
       "corrected_price": 0.71,
-      "risk20_score": 0.003226,
-      "risk50_score": 4.5e-05,
+      "risk20_score": 0.003554,
+      "risk50_score": 4.7e-05,
       "prepublication": false
     },
     {
@@ -41,8 +41,8 @@
       "lead": 1,
       "base_price": 0.779,
       "corrected_price": 0.779,
-      "risk20_score": 0.003226,
-      "risk50_score": 6.7e-05,
+      "risk20_score": 0.003554,
+      "risk50_score": 6.4e-05,
       "prepublication": false
     },
     {
@@ -51,8 +51,8 @@
       "lead": 1,
       "base_price": 0.713,
       "corrected_price": 0.713,
-      "risk20_score": 0.003106,
-      "risk50_score": 4.8e-05,
+      "risk20_score": 0.003456,
+      "risk50_score": 4.7e-05,
       "prepublication": false
     },
     {
@@ -61,7 +61,7 @@
       "lead": 1,
       "base_price": 0.389,
       "corrected_price": 0.389,
-      "risk20_score": 0.00291,
+      "risk20_score": 0.003201,
       "risk50_score": 4.7e-05,
       "prepublication": false
     },
@@ -71,8 +71,8 @@
       "lead": 1,
       "base_price": 0.555,
       "corrected_price": 0.555,
-      "risk20_score": 0.002815,
-      "risk50_score": 5.2e-05,
+      "risk20_score": 0.003207,
+      "risk50_score": 4.7e-05,
       "prepublication": false
     },
     {
@@ -81,8 +81,8 @@
       "lead": 1,
       "base_price": 0.241,
       "corrected_price": 0.241,
-      "risk20_score": 0.004473,
-      "risk50_score": 6.2e-05,
+      "risk20_score": 0.004381,
+      "risk50_score": 6e-05,
       "prepublication": false
     },
     {
@@ -91,8 +91,8 @@
       "lead": 1,
       "base_price": 0.341,
       "corrected_price": 0.341,
-      "risk20_score": 0.007442,
-      "risk50_score": 9.7e-05,
+      "risk20_score": 0.007395,
+      "risk50_score": 9.3e-05,
       "prepublication": false
     },
     {
@@ -101,8 +101,8 @@
       "lead": 1,
       "base_price": 0.193,
       "corrected_price": 0.193,
-      "risk20_score": 0.010568,
-      "risk50_score": 0.000289,
+      "risk20_score": 0.009026,
+      "risk50_score": 0.000138,
       "prepublication": false
     },
     {
@@ -111,8 +111,8 @@
       "lead": 1,
       "base_price": 0.604,
       "corrected_price": 0.604,
-      "risk20_score": 0.011385,
-      "risk50_score": 0.000295,
+      "risk20_score": 0.010928,
+      "risk50_score": 0.000184,
       "prepublication": false
     },
     {
@@ -121,8 +121,8 @@
       "lead": 1,
       "base_price": 1.003,
       "corrected_price": 1.003,
-      "risk20_score": 0.011973,
-      "risk50_score": 0.00019,
+      "risk20_score": 0.012204,
+      "risk50_score": 0.000112,
       "prepublication": false
     },
     {
@@ -131,8 +131,8 @@
       "lead": 1,
       "base_price": 1.68,
       "corrected_price": 1.68,
-      "risk20_score": 0.011651,
-      "risk50_score": 0.000197,
+      "risk20_score": 0.011802,
+      "risk50_score": 0.000112,
       "prepublication": false
     },
     {
@@ -141,8 +141,8 @@
       "lead": 1,
       "base_price": 1.525,
       "corrected_price": 1.525,
-      "risk20_score": 0.011651,
-      "risk50_score": 0.000188,
+      "risk20_score": 0.011802,
+      "risk50_score": 0.000111,
       "prepublication": false
     },
     {
@@ -151,8 +151,8 @@
       "lead": 1,
       "base_price": 1.891,
       "corrected_price": 1.891,
-      "risk20_score": 0.012022,
-      "risk50_score": 0.00021,
+      "risk20_score": 0.012908,
+      "risk50_score": 9e-05,
       "prepublication": false
     },
     {
@@ -161,8 +161,8 @@
       "lead": 1,
       "base_price": 2.638,
       "corrected_price": 2.638,
-      "risk20_score": 0.013249,
-      "risk50_score": 0.000141,
+      "risk20_score": 0.013278,
+      "risk50_score": 8.6e-05,
       "prepublication": false
     },
     {
@@ -171,8 +171,8 @@
       "lead": 1,
       "base_price": 2.895,
       "corrected_price": 2.895,
-      "risk20_score": 0.015578,
-      "risk50_score": 0.000141,
+      "risk20_score": 0.014075,
+      "risk50_score": 8.7e-05,
       "prepublication": false
     },
     {
@@ -181,8 +181,8 @@
       "lead": 1,
       "base_price": 2.262,
       "corrected_price": 2.262,
-      "risk20_score": 0.014389,
-      "risk50_score": 0.000132,
+      "risk20_score": 0.01287,
+      "risk50_score": 8.1e-05,
       "prepublication": false
     },
     {
@@ -191,8 +191,8 @@
       "lead": 1,
       "base_price": 2.283,
       "corrected_price": 2.283,
-      "risk20_score": 0.014,
-      "risk50_score": 0.000104,
+      "risk20_score": 0.012623,
+      "risk50_score": 6.9e-05,
       "prepublication": false
     },
     {
@@ -201,8 +201,8 @@
       "lead": 1,
       "base_price": 2.956,
       "corrected_price": 2.956,
-      "risk20_score": 0.011904,
-      "risk50_score": 7.2e-05,
+      "risk20_score": 0.011609,
+      "risk50_score": 6e-05,
       "prepublication": false
     },
     {
@@ -211,8 +211,8 @@
       "lead": 1,
       "base_price": 2.409,
       "corrected_price": 2.409,
-      "risk20_score": 0.010004,
-      "risk50_score": 0.000127,
+      "risk20_score": 0.009149,
+      "risk50_score": 6.7e-05,
       "prepublication": false
     },
     {
@@ -221,8 +221,8 @@
       "lead": 1,
       "base_price": 2.664,
       "corrected_price": 2.664,
-      "risk20_score": 0.007082,
-      "risk50_score": 5.1e-05,
+      "risk20_score": 0.007375,
+      "risk50_score": 5e-05,
       "prepublication": false
     },
     {
@@ -231,8 +231,8 @@
       "lead": 1,
       "base_price": 2.149,
       "corrected_price": 2.149,
-      "risk20_score": 0.00724,
-      "risk50_score": 4.9e-05,
+      "risk20_score": 0.008516,
+      "risk50_score": 5e-05,
       "prepublication": false
     },
     {
@@ -241,8 +241,8 @@
       "lead": 1,
       "base_price": 1.791,
       "corrected_price": 1.791,
-      "risk20_score": 0.008925,
-      "risk50_score": 4.9e-05,
+      "risk20_score": 0.007964,
+      "risk50_score": 5e-05,
       "prepublication": false
     },
     {
@@ -251,8 +251,8 @@
       "lead": 1,
       "base_price": 0.718,
       "corrected_price": 0.718,
-      "risk20_score": 0.008055,
-      "risk50_score": 4.9e-05,
+      "risk20_score": 0.006626,
+      "risk50_score": 5e-05,
       "prepublication": false
     },
     {
@@ -261,8 +261,8 @@
       "lead": 2,
       "base_price": 0.915,
       "corrected_price": 0.915,
-      "risk20_score": 0.005629,
-      "risk50_score": 7.8e-05,
+      "risk20_score": 0.004922,
+      "risk50_score": 7.9e-05,
       "prepublication": true
     },
     {
@@ -271,8 +271,8 @@
       "lead": 2,
       "base_price": 3.245,
       "corrected_price": 3.245,
-      "risk20_score": 0.005208,
-      "risk50_score": 7.8e-05,
+      "risk20_score": 0.004606,
+      "risk50_score": 7.9e-05,
       "prepublication": true
     },
     {
@@ -281,8 +281,8 @@
       "lead": 2,
       "base_price": 2.55,
       "corrected_price": 2.55,
-      "risk20_score": 0.005411,
-      "risk50_score": 8.2e-05,
+      "risk20_score": 0.004715,
+      "risk50_score": 6.5e-05,
       "prepublication": true
     },
     {
@@ -291,8 +291,8 @@
       "lead": 2,
       "base_price": 1.99,
       "corrected_price": 1.99,
-      "risk20_score": 0.004742,
-      "risk50_score": 6.2e-05,
+      "risk20_score": 0.004817,
+      "risk50_score": 6.5e-05,
       "prepublication": true
     },
     {
@@ -301,8 +301,8 @@
       "lead": 2,
       "base_price": 2.496,
       "corrected_price": 2.496,
-      "risk20_score": 0.0056,
-      "risk50_score": 5.4e-05,
+      "risk20_score": 0.00506,
+      "risk50_score": 5.5e-05,
       "prepublication": true
     },
     {
@@ -311,8 +311,8 @@
       "lead": 2,
       "base_price": 2.195,
       "corrected_price": 2.195,
-      "risk20_score": 0.005216,
-      "risk50_score": 7.1e-05,
+      "risk20_score": 0.005067,
+      "risk50_score": 5.5e-05,
       "prepublication": true
     },
     {
@@ -321,8 +321,8 @@
       "lead": 2,
       "base_price": 5.055,
       "corrected_price": 5.055,
-      "risk20_score": 0.010284,
-      "risk50_score": 0.000118,
+      "risk20_score": 0.008077,
+      "risk50_score": 0.000108,
       "prepublication": true
     },
     {
@@ -331,8 +331,8 @@
       "lead": 2,
       "base_price": 7.895,
       "corrected_price": 7.895,
-      "risk20_score": 0.013507,
-      "risk50_score": 0.000144,
+      "risk20_score": 0.012781,
+      "risk50_score": 0.000142,
       "prepublication": true
     },
     {
@@ -341,8 +341,8 @@
       "lead": 2,
       "base_price": 10.425,
       "corrected_price": 10.425,
-      "risk20_score": 0.020641,
-      "risk50_score": 0.001207,
+      "risk20_score": 0.015901,
+      "risk50_score": 0.000579,
       "prepublication": true
     },
     {
@@ -351,8 +351,8 @@
       "lead": 2,
       "base_price": 9.951,
       "corrected_price": 9.951,
-      "risk20_score": 0.020029,
-      "risk50_score": 0.000878,
+      "risk20_score": 0.017213,
+      "risk50_score": 0.000743,
       "prepublication": true
     },
     {
@@ -361,8 +361,8 @@
       "lead": 2,
       "base_price": 9.627,
       "corrected_price": 9.627,
-      "risk20_score": 0.024466,
-      "risk50_score": 0.000691,
+      "risk20_score": 0.019393,
+      "risk50_score": 0.000488,
       "prepublication": true
     },
     {
@@ -371,8 +371,8 @@
       "lead": 2,
       "base_price": 8.442,
       "corrected_price": 8.442,
-      "risk20_score": 0.02278,
-      "risk50_score": 0.000715,
+      "risk20_score": 0.017674,
+      "risk50_score": 0.000485,
       "prepublication": true
     },
     {
@@ -381,8 +381,8 @@
       "lead": 2,
       "base_price": 9.026,
       "corrected_price": 9.026,
-      "risk20_score": 0.017683,
-      "risk50_score": 0.000469,
+      "risk20_score": 0.016333,
+      "risk50_score": 0.00026,
       "prepublication": true
     },
     {
@@ -391,8 +391,8 @@
       "lead": 2,
       "base_price": 8.869,
       "corrected_price": 8.869,
-      "risk20_score": 0.017449,
-      "risk50_score": 0.000709,
+      "risk20_score": 0.016333,
+      "risk50_score": 0.000234,
       "prepublication": true
     },
     {
@@ -401,8 +401,8 @@
       "lead": 2,
       "base_price": 7.799,
       "corrected_price": 7.799,
-      "risk20_score": 0.029667,
-      "risk50_score": 0.000575,
+      "risk20_score": 0.019707,
+      "risk50_score": 0.000334,
       "prepublication": true
     },
     {
@@ -411,8 +411,8 @@
       "lead": 2,
       "base_price": 8.317,
       "corrected_price": 8.317,
-      "risk20_score": 0.031179,
-      "risk50_score": 0.000797,
+      "risk20_score": 0.020028,
+      "risk50_score": 0.000601,
       "prepublication": true
     },
     {
@@ -421,8 +421,8 @@
       "lead": 2,
       "base_price": 8.557,
       "corrected_price": 8.557,
-      "risk20_score": 0.021125,
-      "risk50_score": 0.00078,
+      "risk20_score": 0.016478,
+      "risk50_score": 0.000679,
       "prepublication": true
     },
     {
@@ -431,8 +431,8 @@
       "lead": 2,
       "base_price": 7.815,
       "corrected_price": 7.815,
-      "risk20_score": 0.018892,
-      "risk50_score": 0.000596,
+      "risk20_score": 0.014484,
+      "risk50_score": 0.000475,
       "prepublication": true
     },
     {
@@ -441,8 +441,8 @@
       "lead": 2,
       "base_price": 8.563,
       "corrected_price": 8.563,
-      "risk20_score": 0.017683,
-      "risk50_score": 0.000437,
+      "risk20_score": 0.013549,
+      "risk50_score": 0.000365,
       "prepublication": true
     },
     {
@@ -451,8 +451,8 @@
       "lead": 2,
       "base_price": 8.07,
       "corrected_price": 8.07,
-      "risk20_score": 0.018858,
-      "risk50_score": 0.000735,
+      "risk20_score": 0.013606,
+      "risk50_score": 0.000388,
       "prepublication": true
     },
     {
@@ -461,8 +461,8 @@
       "lead": 2,
       "base_price": 6.546,
       "corrected_price": 6.546,
-      "risk20_score": 0.011633,
-      "risk50_score": 0.00015,
+      "risk20_score": 0.008327,
+      "risk50_score": 0.000127,
       "prepublication": true
     },
     {
@@ -471,8 +471,8 @@
       "lead": 2,
       "base_price": 4.457,
       "corrected_price": 4.457,
-      "risk20_score": 0.010451,
-      "risk50_score": 0.000103,
+      "risk20_score": 0.008327,
+      "risk50_score": 8.9e-05,
       "prepublication": true
     },
     {
@@ -481,8 +481,8 @@
       "lead": 2,
       "base_price": 5.438,
       "corrected_price": 5.438,
-      "risk20_score": 0.009393,
-      "risk50_score": 8.7e-05,
+      "risk20_score": 0.007809,
+      "risk50_score": 8.3e-05,
       "prepublication": true
     },
     {
@@ -491,8 +491,8 @@
       "lead": 2,
       "base_price": 3.631,
       "corrected_price": 3.631,
-      "risk20_score": 0.007918,
-      "risk50_score": 8.7e-05,
+      "risk20_score": 0.006543,
+      "risk50_score": 8.3e-05,
       "prepublication": true
     },
     {
@@ -501,8 +501,8 @@
       "lead": 3,
       "base_price": 4.922,
       "corrected_price": 4.922,
-      "risk20_score": 0.004836,
-      "risk50_score": 7.4e-05,
+      "risk20_score": 0.004964,
+      "risk50_score": 7.2e-05,
       "prepublication": true
     },
     {
@@ -511,8 +511,8 @@
       "lead": 3,
       "base_price": 5.321,
       "corrected_price": 5.321,
-      "risk20_score": 0.004633,
-      "risk50_score": 0.000116,
+      "risk20_score": 0.004365,
+      "risk50_score": 0.000113,
       "prepublication": true
     },
     {
@@ -521,8 +521,8 @@
       "lead": 3,
       "base_price": 5.258,
       "corrected_price": 5.258,
-      "risk20_score": 0.004603,
-      "risk50_score": 0.000205,
+      "risk20_score": 0.00517,
+      "risk50_score": 0.000166,
       "prepublication": true
     },
     {
@@ -531,8 +531,8 @@
       "lead": 3,
       "base_price": 5.214,
       "corrected_price": 5.214,
-      "risk20_score": 0.004871,
-      "risk50_score": 0.000136,
+      "risk20_score": 0.004985,
+      "risk50_score": 0.000128,
       "prepublication": true
     },
     {
@@ -541,8 +541,8 @@
       "lead": 3,
       "base_price": 5.238,
       "corrected_price": 5.238,
-      "risk20_score": 0.006003,
-      "risk50_score": 0.000124,
+      "risk20_score": 0.005227,
+      "risk50_score": 0.000123,
       "prepublication": true
     },
     {
@@ -551,8 +551,8 @@
       "lead": 3,
       "base_price": 5.181,
       "corrected_price": 5.181,
-      "risk20_score": 0.005446,
-      "risk50_score": 0.000173,
+      "risk20_score": 0.005237,
+      "risk50_score": 0.000123,
       "prepublication": true
     },
     {
@@ -561,8 +561,8 @@
       "lead": 3,
       "base_price": 5.85,
       "corrected_price": 5.85,
-      "risk20_score": 0.007819,
-      "risk50_score": 0.000207,
+      "risk20_score": 0.007269,
+      "risk50_score": 0.000208,
       "prepublication": true
     },
     {
@@ -571,8 +571,8 @@
       "lead": 3,
       "base_price": 8.091,
       "corrected_price": 8.091,
-      "risk20_score": 0.013413,
-      "risk50_score": 0.000289,
+      "risk20_score": 0.014151,
+      "risk50_score": 0.000335,
       "prepublication": true
     },
     {
@@ -581,8 +581,8 @@
       "lead": 3,
       "base_price": 8.95,
       "corrected_price": 8.95,
-      "risk20_score": 0.018401,
-      "risk50_score": 0.001034,
+      "risk20_score": 0.0176,
+      "risk50_score": 0.000477,
       "prepublication": true
     },
     {
@@ -591,8 +591,8 @@
       "lead": 3,
       "base_price": 8.902,
       "corrected_price": 8.902,
-      "risk20_score": 0.031461,
-      "risk50_score": 0.001011,
+      "risk20_score": 0.023642,
+      "risk50_score": 0.000932,
       "prepublication": true
     },
     {
@@ -601,8 +601,8 @@
       "lead": 3,
       "base_price": 9.148,
       "corrected_price": 9.148,
-      "risk20_score": 0.038758,
-      "risk50_score": 0.000786,
+      "risk20_score": 0.029212,
+      "risk50_score": 0.000557,
       "prepublication": true
     },
     {
@@ -611,8 +611,8 @@
       "lead": 3,
       "base_price": 9.729,
       "corrected_price": 9.729,
-      "risk20_score": 0.037744,
-      "risk50_score": 0.000683,
+      "risk20_score": 0.028267,
+      "risk50_score": 0.000557,
       "prepublication": true
     },
     {
@@ -621,8 +621,8 @@
       "lead": 3,
       "base_price": 9.706,
       "corrected_price": 9.706,
-      "risk20_score": 0.035235,
-      "risk50_score": 0.000509,
+      "risk20_score": 0.026516,
+      "risk50_score": 0.000527,
       "prepublication": true
     },
     {
@@ -631,8 +631,8 @@
       "lead": 3,
       "base_price": 9.786,
       "corrected_price": 9.786,
-      "risk20_score": 0.035235,
-      "risk50_score": 0.0006,
+      "risk20_score": 0.026516,
+      "risk50_score": 0.000258,
       "prepublication": true
     },
     {
@@ -641,8 +641,8 @@
       "lead": 3,
       "base_price": 10.048,
       "corrected_price": 10.048,
-      "risk20_score": 0.038019,
-      "risk50_score": 0.000738,
+      "risk20_score": 0.026783,
+      "risk50_score": 0.000578,
       "prepublication": true
     },
     {
@@ -651,8 +651,8 @@
       "lead": 3,
       "base_price": 10.427,
       "corrected_price": 10.427,
-      "risk20_score": 0.038019,
-      "risk50_score": 0.000787,
+      "risk20_score": 0.029082,
+      "risk50_score": 0.000796,
       "prepublication": true
     },
     {
@@ -661,8 +661,8 @@
       "lead": 3,
       "base_price": 10.238,
       "corrected_price": 10.238,
-      "risk20_score": 0.030703,
-      "risk50_score": 0.000586,
+      "risk20_score": 0.023526,
+      "risk50_score": 0.000543,
       "prepublication": true
     },
     {
@@ -671,8 +671,8 @@
       "lead": 3,
       "base_price": 10.316,
       "corrected_price": 10.316,
-      "risk20_score": 0.02852,
-      "risk50_score": 0.000265,
+      "risk20_score": 0.024,
+      "risk50_score": 0.00027,
       "prepublication": true
     },
     {
@@ -681,8 +681,8 @@
       "lead": 3,
       "base_price": 9.895,
       "corrected_price": 9.895,
-      "risk20_score": 0.023251,
-      "risk50_score": 0.000162,
+      "risk20_score": 0.017998,
+      "risk50_score": 0.000163,
       "prepublication": true
     },
     {
@@ -691,8 +691,8 @@
       "lead": 3,
       "base_price": 10.058,
       "corrected_price": 10.058,
-      "risk20_score": 0.022288,
-      "risk50_score": 0.000225,
+      "risk20_score": 0.016396,
+      "risk50_score": 9.1e-05,
       "prepublication": true
     },
     {
@@ -701,8 +701,8 @@
       "lead": 3,
       "base_price": 8.412,
       "corrected_price": 8.412,
-      "risk20_score": 0.019118,
-      "risk50_score": 9.9e-05,
+      "risk20_score": 0.013915,
+      "risk50_score": 9.4e-05,
       "prepublication": true
     },
     {
@@ -711,8 +711,8 @@
       "lead": 3,
       "base_price": 7.235,
       "corrected_price": 7.235,
-      "risk20_score": 0.014717,
-      "risk50_score": 0.000103,
+      "risk20_score": 0.011649,
+      "risk50_score": 0.000107,
       "prepublication": true
     },
     {
@@ -721,8 +721,8 @@
       "lead": 3,
       "base_price": 5.91,
       "corrected_price": 5.91,
-      "risk20_score": 0.012757,
-      "risk50_score": 9.4e-05,
+      "risk20_score": 0.010247,
+      "risk50_score": 9.7e-05,
       "prepublication": true
     },
     {
@@ -731,8 +731,8 @@
       "lead": 3,
       "base_price": 5.548,
       "corrected_price": 5.548,
-      "risk20_score": 0.006249,
-      "risk50_score": 9.4e-05,
+      "risk20_score": 0.005531,
+      "risk50_score": 0.000101,
       "prepublication": true
     },
     {
@@ -741,8 +741,8 @@
       "lead": 4,
       "base_price": 4.303,
       "corrected_price": 4.303,
-      "risk20_score": 0.006121,
-      "risk50_score": 3.7e-05,
+      "risk20_score": 0.005752,
+      "risk50_score": 3.8e-05,
       "prepublication": true
     },
     {
@@ -751,8 +751,8 @@
       "lead": 4,
       "base_price": 4.497,
       "corrected_price": 4.497,
-      "risk20_score": 0.005758,
-      "risk50_score": 3.7e-05,
+      "risk20_score": 0.005508,
+      "risk50_score": 3.8e-05,
       "prepublication": true
     },
     {
@@ -761,8 +761,8 @@
       "lead": 4,
       "base_price": 4.165,
       "corrected_price": 4.165,
-      "risk20_score": 0.005877,
-      "risk50_score": 3.9e-05,
+      "risk20_score": 0.005636,
+      "risk50_score": 3.5e-05,
       "prepublication": true
     },
     {
@@ -771,8 +771,8 @@
       "lead": 4,
       "base_price": 3.822,
       "corrected_price": 3.822,
-      "risk20_score": 0.006175,
-      "risk50_score": 3.6e-05,
+      "risk20_score": 0.007559,
+      "risk50_score": 3.5e-05,
       "prepublication": true
     },
     {
@@ -781,7 +781,7 @@
       "lead": 4,
       "base_price": 3.909,
       "corrected_price": 3.909,
-      "risk20_score": 0.005751,
+      "risk20_score": 0.006761,
       "risk50_score": 3.8e-05,
       "prepublication": true
     },
@@ -791,8 +791,8 @@
       "lead": 4,
       "base_price": 3.541,
       "corrected_price": 3.541,
-      "risk20_score": 0.007846,
-      "risk50_score": 4.3e-05,
+      "risk20_score": 0.008284,
+      "risk50_score": 3.8e-05,
       "prepublication": true
     },
     {
@@ -801,8 +801,8 @@
       "lead": 4,
       "base_price": 3.871,
       "corrected_price": 3.871,
-      "risk20_score": 0.01204,
-      "risk50_score": 5.5e-05,
+      "risk20_score": 0.009396,
+      "risk50_score": 5.2e-05,
       "prepublication": true
     },
     {
@@ -811,8 +811,8 @@
       "lead": 4,
       "base_price": 4.616,
       "corrected_price": 4.616,
-      "risk20_score": 0.016299,
-      "risk50_score": 5.7e-05,
+      "risk20_score": 0.019954,
+      "risk50_score": 5.5e-05,
       "prepublication": true
     },
     {
@@ -821,8 +821,8 @@
       "lead": 4,
       "base_price": 4.199,
       "corrected_price": 4.199,
-      "risk20_score": 0.017931,
-      "risk50_score": 0.000128,
+      "risk20_score": 0.02303,
+      "risk50_score": 8.3e-05,
       "prepublication": true
     },
     {
@@ -831,8 +831,8 @@
       "lead": 4,
       "base_price": 4.623,
       "corrected_price": 4.623,
-      "risk20_score": 0.019308,
-      "risk50_score": 0.000131,
+      "risk20_score": 0.028277,
+      "risk50_score": 0.000123,
       "prepublication": true
     },
     {
@@ -841,8 +841,8 @@
       "lead": 4,
       "base_price": 4.906,
       "corrected_price": 4.906,
-      "risk20_score": 0.019308,
-      "risk50_score": 0.000106,
+      "risk20_score": 0.024749,
+      "risk50_score": 6.5e-05,
       "prepublication": true
     },
     {
@@ -851,8 +851,8 @@
       "lead": 4,
       "base_price": 5.154,
       "corrected_price": 5.154,
-      "risk20_score": 0.023991,
-      "risk50_score": 0.000117,
+      "risk20_score": 0.027607,
+      "risk50_score": 6.9e-05,
       "prepublication": true
     },
     {
@@ -861,8 +861,8 @@
       "lead": 4,
       "base_price": 5.597,
       "corrected_price": 5.597,
-      "risk20_score": 0.023991,
-      "risk50_score": 0.000111,
+      "risk20_score": 0.027607,
+      "risk50_score": 6.9e-05,
       "prepublication": true
     },
     {
@@ -871,8 +871,8 @@
       "lead": 4,
       "base_price": 5.466,
       "corrected_price": 5.466,
-      "risk20_score": 0.023443,
-      "risk50_score": 0.000124,
+      "risk20_score": 0.027607,
+      "risk50_score": 5e-05,
       "prepublication": true
     },
     {
@@ -881,8 +881,8 @@
       "lead": 4,
       "base_price": 5.13,
       "corrected_price": 5.13,
-      "risk20_score": 0.024168,
-      "risk50_score": 0.000158,
+      "risk20_score": 0.027229,
+      "risk50_score": 9.6e-05,
       "prepublication": true
     },
     {
@@ -891,8 +891,8 @@
       "lead": 4,
       "base_price": 4.462,
       "corrected_price": 4.462,
-      "risk20_score": 0.024168,
-      "risk50_score": 0.000158,
+      "risk20_score": 0.031099,
+      "risk50_score": 9.6e-05,
       "prepublication": true
     },
     {
@@ -901,8 +901,8 @@
       "lead": 4,
       "base_price": 3.843,
       "corrected_price": 3.843,
-      "risk20_score": 0.022761,
-      "risk50_score": 0.000106,
+      "risk20_score": 0.032804,
+      "risk50_score": 6.7e-05,
       "prepublication": true
     },
     {
@@ -911,8 +911,8 @@
       "lead": 4,
       "base_price": 3.926,
       "corrected_price": 3.926,
-      "risk20_score": 0.022152,
-      "risk50_score": 0.000122,
+      "risk20_score": 0.032186,
+      "risk50_score": 7.8e-05,
       "prepublication": true
     },
     {
@@ -921,8 +921,8 @@
       "lead": 4,
       "base_price": 4.008,
       "corrected_price": 4.008,
-      "risk20_score": 0.015872,
-      "risk50_score": 9.4e-05,
+      "risk20_score": 0.018035,
+      "risk50_score": 7.4e-05,
       "prepublication": true
     },
     {
@@ -931,8 +931,8 @@
       "lead": 4,
       "base_price": 3.928,
       "corrected_price": 3.928,
-      "risk20_score": 0.013052,
-      "risk50_score": 0.000118,
+      "risk20_score": 0.014009,
+      "risk50_score": 5.4e-05,
       "prepublication": true
     },
     {
@@ -941,8 +941,8 @@
       "lead": 4,
       "base_price": 3.803,
       "corrected_price": 3.803,
-      "risk20_score": 0.01082,
-      "risk50_score": 5.8e-05,
+      "risk20_score": 0.012637,
+      "risk50_score": 5.4e-05,
       "prepublication": true
     },
     {
@@ -951,8 +951,8 @@
       "lead": 4,
       "base_price": 3.197,
       "corrected_price": 3.197,
-      "risk20_score": 0.010615,
-      "risk50_score": 5.6e-05,
+      "risk20_score": 0.012885,
+      "risk50_score": 5.4e-05,
       "prepublication": true
     },
     {
@@ -961,8 +961,8 @@
       "lead": 4,
       "base_price": 3.099,
       "corrected_price": 3.099,
-      "risk20_score": 0.011481,
-      "risk50_score": 5.6e-05,
+      "risk20_score": 0.013998,
+      "risk50_score": 5.4e-05,
       "prepublication": true
     },
     {
@@ -971,8 +971,8 @@
       "lead": 4,
       "base_price": 2.867,
       "corrected_price": 2.867,
-      "risk20_score": 0.007915,
-      "risk50_score": 5.6e-05,
+      "risk20_score": 0.007646,
+      "risk50_score": 5.4e-05,
       "prepublication": true
     },
     {
@@ -981,7 +981,7 @@
       "lead": 5,
       "base_price": 2.879,
       "corrected_price": 2.879,
-      "risk20_score": 0.003346,
+      "risk20_score": 0.004,
       "risk50_score": 7.7e-05,
       "prepublication": true
     },
@@ -991,7 +991,7 @@
       "lead": 5,
       "base_price": 2.973,
       "corrected_price": 2.973,
-      "risk20_score": 0.003147,
+      "risk20_score": 0.00383,
       "risk50_score": 7.7e-05,
       "prepublication": true
     },
@@ -1001,8 +1001,8 @@
       "lead": 5,
       "base_price": 2.771,
       "corrected_price": 2.771,
-      "risk20_score": 0.003147,
-      "risk50_score": 8.2e-05,
+      "risk20_score": 0.00383,
+      "risk50_score": 6.8e-05,
       "prepublication": true
     },
     {
@@ -1011,8 +1011,8 @@
       "lead": 5,
       "base_price": 2.769,
       "corrected_price": 2.769,
-      "risk20_score": 0.003525,
-      "risk50_score": 6.6e-05,
+      "risk20_score": 0.004929,
+      "risk50_score": 6.7e-05,
       "prepublication": true
     },
     {
@@ -1021,8 +1021,8 @@
       "lead": 5,
       "base_price": 2.816,
       "corrected_price": 2.816,
-      "risk20_score": 0.003242,
-      "risk50_score": 6.2e-05,
+      "risk20_score": 0.004885,
+      "risk50_score": 6e-05,
       "prepublication": true
     },
     {
@@ -1031,8 +1031,8 @@
       "lead": 5,
       "base_price": 2.884,
       "corrected_price": 2.884,
-      "risk20_score": 0.003565,
-      "risk50_score": 8.2e-05,
+      "risk20_score": 0.005038,
+      "risk50_score": 6e-05,
       "prepublication": true
     },
     {
@@ -1041,8 +1041,8 @@
       "lead": 5,
       "base_price": 3.644,
       "corrected_price": 3.644,
-      "risk20_score": 0.00571,
-      "risk50_score": 0.000129,
+      "risk20_score": 0.007689,
+      "risk50_score": 0.000116,
       "prepublication": true
     },
     {
@@ -1051,8 +1051,8 @@
       "lead": 5,
       "base_price": 4.066,
       "corrected_price": 4.066,
-      "risk20_score": 0.008411,
-      "risk50_score": 0.000133,
+      "risk20_score": 0.009987,
+      "risk50_score": 0.000121,
       "prepublication": true
     },
     {
@@ -1061,8 +1061,8 @@
       "lead": 5,
       "base_price": 4.385,
       "corrected_price": 4.385,
-      "risk20_score": 0.008763,
-      "risk50_score": 0.000199,
+      "risk20_score": 0.01181,
+      "risk50_score": 0.000141,
       "prepublication": true
     },
     {
@@ -1071,8 +1071,8 @@
       "lead": 5,
       "base_price": 4.719,
       "corrected_price": 4.719,
-      "risk20_score": 0.008763,
-      "risk50_score": 0.000204,
+      "risk20_score": 0.011302,
+      "risk50_score": 0.0002,
       "prepublication": true
     },
     {
@@ -1081,8 +1081,8 @@
       "lead": 5,
       "base_price": 5.092,
       "corrected_price": 5.092,
-      "risk20_score": 0.008884,
-      "risk50_score": 0.000143,
+      "risk20_score": 0.011231,
+      "risk50_score": 0.000133,
       "prepublication": true
     },
     {
@@ -1091,8 +1091,8 @@
       "lead": 5,
       "base_price": 5.38,
       "corrected_price": 5.38,
-      "risk20_score": 0.012763,
-      "risk50_score": 0.000148,
+      "risk20_score": 0.011189,
+      "risk50_score": 0.00013,
       "prepublication": true
     },
     {
@@ -1101,8 +1101,8 @@
       "lead": 5,
       "base_price": 5.625,
       "corrected_price": 5.625,
-      "risk20_score": 0.012409,
-      "risk50_score": 0.000184,
+      "risk20_score": 0.01164,
+      "risk50_score": 0.00018,
       "prepublication": true
     },
     {
@@ -1111,8 +1111,8 @@
       "lead": 5,
       "base_price": 6.005,
       "corrected_price": 6.005,
-      "risk20_score": 0.01204,
-      "risk50_score": 0.000226,
+      "risk20_score": 0.010598,
+      "risk50_score": 0.000174,
       "prepublication": true
     },
     {
@@ -1121,8 +1121,8 @@
       "lead": 5,
       "base_price": 5.824,
       "corrected_price": 5.824,
-      "risk20_score": 0.012096,
-      "risk50_score": 0.000207,
+      "risk20_score": 0.010358,
+      "risk50_score": 0.000228,
       "prepublication": true
     },
     {
@@ -1131,8 +1131,8 @@
       "lead": 5,
       "base_price": 6.006,
       "corrected_price": 6.006,
-      "risk20_score": 0.012733,
-      "risk50_score": 0.000207,
+      "risk20_score": 0.01057,
+      "risk50_score": 0.000228,
       "prepublication": true
     },
     {
@@ -1141,8 +1141,8 @@
       "lead": 5,
       "base_price": 6.035,
       "corrected_price": 6.035,
-      "risk20_score": 0.011795,
-      "risk50_score": 0.000207,
+      "risk20_score": 0.010767,
+      "risk50_score": 0.000247,
       "prepublication": true
     },
     {
@@ -1151,8 +1151,8 @@
       "lead": 5,
       "base_price": 6.687,
       "corrected_price": 6.687,
-      "risk20_score": 0.011208,
-      "risk50_score": 0.000182,
+      "risk20_score": 0.010264,
+      "risk50_score": 0.0002,
       "prepublication": true
     },
     {
@@ -1161,7 +1161,7 @@
       "lead": 5,
       "base_price": 6.615,
       "corrected_price": 6.615,
-      "risk20_score": 0.009033,
+      "risk20_score": 0.009023,
       "risk50_score": 0.00012,
       "prepublication": true
     },
@@ -1171,8 +1171,8 @@
       "lead": 5,
       "base_price": 6.627,
       "corrected_price": 6.627,
-      "risk20_score": 0.009404,
-      "risk50_score": 0.000125,
+      "risk20_score": 0.009323,
+      "risk50_score": 0.000126,
       "prepublication": true
     },
     {
@@ -1181,8 +1181,8 @@
       "lead": 5,
       "base_price": 6.048,
       "corrected_price": 6.048,
-      "risk20_score": 0.008388,
-      "risk50_score": 0.000167,
+      "risk20_score": 0.008552,
+      "risk50_score": 0.000165,
       "prepublication": true
     },
     {
@@ -1191,8 +1191,8 @@
       "lead": 5,
       "base_price": 5.178,
       "corrected_price": 5.178,
-      "risk20_score": 0.007587,
-      "risk50_score": 8.4e-05,
+      "risk20_score": 0.007433,
+      "risk50_score": 8.3e-05,
       "prepublication": true
     },
     {
@@ -1201,7 +1201,7 @@
       "lead": 5,
       "base_price": 4.801,
       "corrected_price": 4.801,
-      "risk20_score": 0.006749,
+      "risk20_score": 0.006914,
       "risk50_score": 6.1e-05,
       "prepublication": true
     },
@@ -1211,8 +1211,8 @@
       "lead": 5,
       "base_price": 4.486,
       "corrected_price": 4.486,
-      "risk20_score": 0.005882,
-      "risk50_score": 6e-05,
+      "risk20_score": 0.004432,
+      "risk50_score": 6.1e-05,
       "prepublication": true
     }
   ],
