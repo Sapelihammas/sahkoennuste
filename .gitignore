@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Private market research: raw publications and features must not be redistributed.
+/experiments/market_private/

@@ -1,0 +1,977 @@
+{
+  "as_of": "2026-12-27T08:00:00+00:00",
+  "status": "research_only_no_production_change",
+  "coverage": {
+    "revision_count": 16162,
+    "thread_count": 5125,
+    "threads_with_internal_version_gaps": 23,
+    "threads_first_version_above_one": 170,
+    "latest_version_marked_outdated_at_fetch": 21,
+    "qualification": "Not full physical availability; regional API filter and pre-2021 events can omit records. Outdated flag is audited only, never a predictor."
+  },
+  "method": "Latest active publication revision at 08 UTC issue day. Conservative deduplication by production asset/border and 15-minute weighted MW. No realized future capacity. Identical absolute-loss weather model for baseline and all variants.",
+  "limitations": "Previously inspected historical period; exploratory, not a fresh independent holdout. Weather before exact-run archive uses conservative fixed-lead prior for training only. UMM notices are a proxy, not actual market capacity. Nord Pool raw data not redistributed.",
+  "hourly": {
+    "kind": "hourly_1_5",
+    "validation_first_origin": "2026-08-19",
+    "test_first_origin": "2026-10-18",
+    "test_last_origin": "2026-12-25",
+    "test_target_days": 69,
+    "n": 8045,
+    "training_origins": 972,
+    "validation": {
+      "weather": {
+        "mae": 3.191,
+        "rmse": 4.796,
+        "bias": -0.813,
+        "n": 6840
+      },
+      "generation": {
+        "mae": 3.261,
+        "rmse": 4.863,
+        "bias": -0.741,
+        "n": 6840
+      },
+      "border": {
+        "mae": 3.312,
+        "rmse": 5.008,
+        "bias": -1.131,
+        "n": 6840
+      },
+      "both": {
+        "mae": 3.306,
+        "rmse": 4.893,
+        "bias": -0.682,
+        "n": 6840
+      }
+    },
+    "test": {
+      "weather": {
+        "mae": 5.38,
+        "rmse": 8.826,
+        "bias": -3.703,
+        "n": 8045
+      },
+      "generation": {
+        "mae": 5.208,
+        "rmse": 8.589,
+        "bias": -3.555,
+        "n": 8045
+      },
+      "border": {
+        "mae": 5.25,
+        "rmse": 8.617,
+        "bias": -3.384,
+        "n": 8045
+      },
+      "both": {
+        "mae": 5.208,
+        "rmse": 8.607,
+        "bias": -3.531,
+        "n": 8045
+      }
+    },
+    "validation_selected": "weather",
+    "test_improvement_pct": {
+      "weather": 0.0,
+      "generation": 3.2,
+      "border": 2.42,
+      "both": 3.2
+    },
+    "gate_passed": false,
+    "per_lead": [
+      {
+        "lead": 1,
+        "weather": {
+          "mae": 4.791,
+          "rmse": 8.221,
+          "bias": -3.767,
+          "n": 1657
+        },
+        "generation": {
+          "mae": 4.653,
+          "rmse": 7.969,
+          "bias": -3.619,
+          "n": 1657
+        },
+        "border": {
+          "mae": 4.677,
+          "rmse": 8.034,
+          "bias": -3.514,
+          "n": 1657
+        },
+        "both": {
+          "mae": 4.657,
+          "rmse": 8.006,
+          "bias": -3.579,
+          "n": 1657
+        }
+      },
+      {
+        "lead": 2,
+        "weather": {
+          "mae": 5.053,
+          "rmse": 8.451,
+          "bias": -3.894,
+          "n": 1633
+        },
+        "generation": {
+          "mae": 4.877,
+          "rmse": 8.161,
+          "bias": -3.73,
+          "n": 1633
+        },
+        "border": {
+          "mae": 4.866,
+          "rmse": 8.185,
+          "bias": -3.59,
+          "n": 1633
+        },
+        "both": {
+          "mae": 4.888,
+          "rmse": 8.234,
+          "bias": -3.677,
+          "n": 1633
+        }
+      },
+      {
+        "lead": 3,
+        "weather": {
+          "mae": 5.461,
+          "rmse": 8.9,
+          "bias": -3.802,
+          "n": 1609
+        },
+        "generation": {
+          "mae": 5.24,
+          "rmse": 8.657,
+          "bias": -3.67,
+          "n": 1609
+        },
+        "border": {
+          "mae": 5.344,
+          "rmse": 8.684,
+          "bias": -3.474,
+          "n": 1609
+        },
+        "both": {
+          "mae": 5.208,
+          "rmse": 8.609,
+          "bias": -3.599,
+          "n": 1609
+        }
+      },
+      {
+        "lead": 4,
+        "weather": {
+          "mae": 5.782,
+          "rmse": 9.257,
+          "bias": -3.653,
+          "n": 1585
+        },
+        "generation": {
+          "mae": 5.609,
+          "rmse": 9.072,
+          "bias": -3.52,
+          "n": 1585
+        },
+        "border": {
+          "mae": 5.604,
+          "rmse": 9.038,
+          "bias": -3.292,
+          "n": 1585
+        },
+        "both": {
+          "mae": 5.554,
+          "rmse": 9.043,
+          "bias": -3.516,
+          "n": 1585
+        }
+      },
+      {
+        "lead": 5,
+        "weather": {
+          "mae": 5.858,
+          "rmse": 9.292,
+          "bias": -3.383,
+          "n": 1561
+        },
+        "generation": {
+          "mae": 5.703,
+          "rmse": 9.071,
+          "bias": -3.221,
+          "n": 1561
+        },
+        "border": {
+          "mae": 5.801,
+          "rmse": 9.133,
+          "bias": -3.032,
+          "n": 1561
+        },
+        "both": {
+          "mae": 5.775,
+          "rmse": 9.135,
+          "bias": -3.275,
+          "n": 1561
+        }
+      }
+    ],
+    "v2_paired": {
+      "weather": {
+        "description": "archived V2 out-of-sample predictions; archive used fixed-offset weather, not an identical issue-time replay",
+        "n": 5295,
+        "distinct_target_days": 47,
+        "candidate": {
+          "mae": 5.41,
+          "rmse": 9.336,
+          "bias": -4.191,
+          "n": 5295
+        },
+        "v2": {
+          "mae": 5.254,
+          "rmse": 8.313,
+          "bias": -2.328,
+          "n": 5295
+        },
+        "by_lead": [
+          {
+            "lead": 1,
+            "candidate": {
+              "mae": 5.05,
+              "rmse": 8.948,
+              "bias": -4.218,
+              "n": 1107
+            },
+            "v2": {
+              "mae": 4.343,
+              "rmse": 7.031,
+              "bias": -1.916,
+              "n": 1107
+            }
+          },
+          {
+            "lead": 2,
+            "candidate": {
+              "mae": 5.282,
+              "rmse": 9.121,
+              "bias": -4.326,
+              "n": 1083
+            },
+            "v2": {
+              "mae": 4.669,
+              "rmse": 7.616,
+              "bias": -2.332,
+              "n": 1083
+            }
+          },
+          {
+            "lead": 3,
+            "candidate": {
+              "mae": 5.381,
+              "rmse": 9.202,
+              "bias": -4.305,
+              "n": 1059
+            },
+            "v2": {
+              "mae": 5.348,
+              "rmse": 8.24,
+              "bias": -2.27,
+              "n": 1059
+            }
+          },
+          {
+            "lead": 4,
+            "candidate": {
+              "mae": 5.703,
+              "rmse": 9.693,
+              "bias": -4.332,
+              "n": 1035
+            },
+            "v2": {
+              "mae": 5.617,
+              "rmse": 8.919,
+              "bias": -2.809,
+              "n": 1035
+            }
+          },
+          {
+            "lead": 5,
+            "candidate": {
+              "mae": 5.669,
+              "rmse": 9.739,
+              "bias": -3.754,
+              "n": 1011
+            },
+            "v2": {
+              "mae": 6.407,
+              "rmse": 9.651,
+              "bias": -2.345,
+              "n": 1011
+            }
+          }
+        ],
+        "improvement_pct": -2.97
+      },
+      "generation": {
+        "description": "archived V2 out-of-sample predictions; archive used fixed-offset weather, not an identical issue-time replay",
+        "n": 5295,
+        "distinct_target_days": 47,
+        "candidate": {
+          "mae": 5.258,
+          "rmse": 9.08,
+          "bias": -3.888,
+          "n": 5295
+        },
+        "v2": {
+          "mae": 5.254,
+          "rmse": 8.313,
+          "bias": -2.328,
+          "n": 5295
+        },
+        "by_lead": [
+          {
+            "lead": 1,
+            "candidate": {
+              "mae": 4.891,
+              "rmse": 8.622,
+              "bias": -3.88,
+              "n": 1107
+            },
+            "v2": {
+              "mae": 4.343,
+              "rmse": 7.031,
+              "bias": -1.916,
+              "n": 1107
+            }
+          },
+          {
+            "lead": 2,
+            "candidate": {
+              "mae": 5.072,
+              "rmse": 8.75,
+              "bias": -3.969,
+              "n": 1083
+            },
+            "v2": {
+              "mae": 4.669,
+              "rmse": 7.616,
+              "bias": -2.332,
+              "n": 1083
+            }
+          },
+          {
+            "lead": 3,
+            "candidate": {
+              "mae": 5.163,
+              "rmse": 8.941,
+              "bias": -4.043,
+              "n": 1059
+            },
+            "v2": {
+              "mae": 5.348,
+              "rmse": 8.24,
+              "bias": -2.27,
+              "n": 1059
+            }
+          },
+          {
+            "lead": 4,
+            "candidate": {
+              "mae": 5.562,
+              "rmse": 9.496,
+              "bias": -4.044,
+              "n": 1035
+            },
+            "v2": {
+              "mae": 5.617,
+              "rmse": 8.919,
+              "bias": -2.809,
+              "n": 1035
+            }
+          },
+          {
+            "lead": 5,
+            "candidate": {
+              "mae": 5.65,
+              "rmse": 9.609,
+              "bias": -3.49,
+              "n": 1011
+            },
+            "v2": {
+              "mae": 6.407,
+              "rmse": 9.651,
+              "bias": -2.345,
+              "n": 1011
+            }
+          }
+        ],
+        "improvement_pct": -0.08
+      },
+      "border": {
+        "description": "archived V2 out-of-sample predictions; archive used fixed-offset weather, not an identical issue-time replay",
+        "n": 5295,
+        "distinct_target_days": 47,
+        "candidate": {
+          "mae": 5.301,
+          "rmse": 9.119,
+          "bias": -3.79,
+          "n": 5295
+        },
+        "v2": {
+          "mae": 5.254,
+          "rmse": 8.313,
+          "bias": -2.328,
+          "n": 5295
+        },
+        "by_lead": [
+          {
+            "lead": 1,
+            "candidate": {
+              "mae": 4.963,
+              "rmse": 8.761,
+              "bias": -3.832,
+              "n": 1107
+            },
+            "v2": {
+              "mae": 4.343,
+              "rmse": 7.031,
+              "bias": -1.916,
+              "n": 1107
+            }
+          },
+          {
+            "lead": 2,
+            "candidate": {
+              "mae": 5.073,
+              "rmse": 8.834,
+              "bias": -3.91,
+              "n": 1083
+            },
+            "v2": {
+              "mae": 4.669,
+              "rmse": 7.616,
+              "bias": -2.332,
+              "n": 1083
+            }
+          },
+          {
+            "lead": 3,
+            "candidate": {
+              "mae": 5.275,
+              "rmse": 8.972,
+              "bias": -3.94,
+              "n": 1059
+            },
+            "v2": {
+              "mae": 5.348,
+              "rmse": 8.24,
+              "bias": -2.27,
+              "n": 1059
+            }
+          },
+          {
+            "lead": 4,
+            "candidate": {
+              "mae": 5.563,
+              "rmse": 9.467,
+              "bias": -3.907,
+              "n": 1035
+            },
+            "v2": {
+              "mae": 5.617,
+              "rmse": 8.919,
+              "bias": -2.809,
+              "n": 1035
+            }
+          },
+          {
+            "lead": 5,
+            "candidate": {
+              "mae": 5.674,
+              "rmse": 9.582,
+              "bias": -3.341,
+              "n": 1011
+            },
+            "v2": {
+              "mae": 6.407,
+              "rmse": 9.651,
+              "bias": -2.345,
+              "n": 1011
+            }
+          }
+        ],
+        "improvement_pct": -0.89
+      },
+      "both": {
+        "description": "archived V2 out-of-sample predictions; archive used fixed-offset weather, not an identical issue-time replay",
+        "n": 5295,
+        "distinct_target_days": 47,
+        "candidate": {
+          "mae": 5.273,
+          "rmse": 9.124,
+          "bias": -3.889,
+          "n": 5295
+        },
+        "v2": {
+          "mae": 5.254,
+          "rmse": 8.313,
+          "bias": -2.328,
+          "n": 5295
+        },
+        "by_lead": [
+          {
+            "lead": 1,
+            "candidate": {
+              "mae": 4.892,
+              "rmse": 8.685,
+              "bias": -3.858,
+              "n": 1107
+            },
+            "v2": {
+              "mae": 4.343,
+              "rmse": 7.031,
+              "bias": -1.916,
+              "n": 1107
+            }
+          },
+          {
+            "lead": 2,
+            "candidate": {
+              "mae": 5.119,
+              "rmse": 8.848,
+              "bias": -3.951,
+              "n": 1083
+            },
+            "v2": {
+              "mae": 4.669,
+              "rmse": 7.616,
+              "bias": -2.332,
+              "n": 1083
+            }
+          },
+          {
+            "lead": 3,
+            "candidate": {
+              "mae": 5.176,
+              "rmse": 8.951,
+              "bias": -4.006,
+              "n": 1059
+            },
+            "v2": {
+              "mae": 5.348,
+              "rmse": 8.24,
+              "bias": -2.27,
+              "n": 1059
+            }
+          },
+          {
+            "lead": 4,
+            "candidate": {
+              "mae": 5.532,
+              "rmse": 9.502,
+              "bias": -4.055,
+              "n": 1035
+            },
+            "v2": {
+              "mae": 5.617,
+              "rmse": 8.919,
+              "bias": -2.809,
+              "n": 1035
+            }
+          },
+          {
+            "lead": 5,
+            "candidate": {
+              "mae": 5.694,
+              "rmse": 9.654,
+              "bias": -3.564,
+              "n": 1011
+            },
+            "v2": {
+              "mae": 6.407,
+              "rmse": 9.651,
+              "bias": -2.345,
+              "n": 1011
+            }
+          }
+        ],
+        "improvement_pct": -0.36
+      }
+    }
+  },
+  "daily": {
+    "kind": "daily_6_14",
+    "validation_first_origin": "2026-08-19",
+    "test_first_origin": "2026-10-18",
+    "test_last_origin": "2026-12-20",
+    "test_target_days": 64,
+    "n": 540,
+    "training_origins": 967,
+    "validation": {
+      "weather": {
+        "mae": 3.696,
+        "rmse": 5.065,
+        "bias": -1.72,
+        "n": 450
+      },
+      "generation": {
+        "mae": 3.742,
+        "rmse": 5.037,
+        "bias": -1.414,
+        "n": 450
+      },
+      "border": {
+        "mae": 3.796,
+        "rmse": 5.25,
+        "bias": -2.051,
+        "n": 450
+      },
+      "both": {
+        "mae": 3.951,
+        "rmse": 5.411,
+        "bias": -2.222,
+        "n": 450
+      }
+    },
+    "test": {
+      "weather": {
+        "mae": 6.13,
+        "rmse": 8.357,
+        "bias": -3.217,
+        "n": 540
+      },
+      "generation": {
+        "mae": 6.184,
+        "rmse": 8.434,
+        "bias": -3.63,
+        "n": 540
+      },
+      "border": {
+        "mae": 6.235,
+        "rmse": 8.713,
+        "bias": -3.969,
+        "n": 540
+      },
+      "both": {
+        "mae": 6.104,
+        "rmse": 8.405,
+        "bias": -3.571,
+        "n": 540
+      }
+    },
+    "validation_selected": "weather",
+    "test_improvement_pct": {
+      "weather": 0.0,
+      "generation": -0.88,
+      "border": -1.71,
+      "both": 0.42
+    },
+    "gate_passed": false,
+    "per_lead": [
+      {
+        "lead": 6,
+        "weather": {
+          "mae": 6.028,
+          "rmse": 8.151,
+          "bias": -3.105,
+          "n": 64
+        },
+        "generation": {
+          "mae": 6.145,
+          "rmse": 8.267,
+          "bias": -3.506,
+          "n": 64
+        },
+        "border": {
+          "mae": 6.139,
+          "rmse": 8.445,
+          "bias": -3.822,
+          "n": 64
+        },
+        "both": {
+          "mae": 5.947,
+          "rmse": 8.145,
+          "bias": -3.409,
+          "n": 64
+        }
+      },
+      {
+        "lead": 7,
+        "weather": {
+          "mae": 6.217,
+          "rmse": 8.299,
+          "bias": -3.373,
+          "n": 63
+        },
+        "generation": {
+          "mae": 6.322,
+          "rmse": 8.428,
+          "bias": -3.76,
+          "n": 63
+        },
+        "border": {
+          "mae": 6.337,
+          "rmse": 8.629,
+          "bias": -4.016,
+          "n": 63
+        },
+        "both": {
+          "mae": 6.174,
+          "rmse": 8.333,
+          "bias": -3.717,
+          "n": 63
+        }
+      },
+      {
+        "lead": 8,
+        "weather": {
+          "mae": 6.439,
+          "rmse": 8.552,
+          "bias": -3.329,
+          "n": 62
+        },
+        "generation": {
+          "mae": 6.387,
+          "rmse": 8.63,
+          "bias": -3.801,
+          "n": 62
+        },
+        "border": {
+          "mae": 6.484,
+          "rmse": 8.877,
+          "bias": -4.067,
+          "n": 62
+        },
+        "both": {
+          "mae": 6.313,
+          "rmse": 8.611,
+          "bias": -3.77,
+          "n": 62
+        }
+      },
+      {
+        "lead": 9,
+        "weather": {
+          "mae": 6.085,
+          "rmse": 8.46,
+          "bias": -3.265,
+          "n": 61
+        },
+        "generation": {
+          "mae": 6.266,
+          "rmse": 8.561,
+          "bias": -3.716,
+          "n": 61
+        },
+        "border": {
+          "mae": 6.301,
+          "rmse": 8.869,
+          "bias": -4.035,
+          "n": 61
+        },
+        "both": {
+          "mae": 6.127,
+          "rmse": 8.531,
+          "bias": -3.582,
+          "n": 61
+        }
+      },
+      {
+        "lead": 10,
+        "weather": {
+          "mae": 6.408,
+          "rmse": 8.656,
+          "bias": -3.534,
+          "n": 60
+        },
+        "generation": {
+          "mae": 6.419,
+          "rmse": 8.705,
+          "bias": -3.877,
+          "n": 60
+        },
+        "border": {
+          "mae": 6.503,
+          "rmse": 9.021,
+          "bias": -4.221,
+          "n": 60
+        },
+        "both": {
+          "mae": 6.406,
+          "rmse": 8.732,
+          "bias": -3.94,
+          "n": 60
+        }
+      },
+      {
+        "lead": 11,
+        "weather": {
+          "mae": 6.219,
+          "rmse": 8.43,
+          "bias": -3.429,
+          "n": 59
+        },
+        "generation": {
+          "mae": 6.122,
+          "rmse": 8.416,
+          "bias": -3.784,
+          "n": 59
+        },
+        "border": {
+          "mae": 6.225,
+          "rmse": 8.754,
+          "bias": -4.177,
+          "n": 59
+        },
+        "both": {
+          "mae": 6.021,
+          "rmse": 8.348,
+          "bias": -3.79,
+          "n": 59
+        }
+      },
+      {
+        "lead": 12,
+        "weather": {
+          "mae": 5.793,
+          "rmse": 8.001,
+          "bias": -3.415,
+          "n": 58
+        },
+        "generation": {
+          "mae": 6.048,
+          "rmse": 8.241,
+          "bias": -3.846,
+          "n": 58
+        },
+        "border": {
+          "mae": 6.042,
+          "rmse": 8.521,
+          "bias": -4.24,
+          "n": 58
+        },
+        "both": {
+          "mae": 5.91,
+          "rmse": 8.184,
+          "bias": -3.772,
+          "n": 58
+        }
+      },
+      {
+        "lead": 13,
+        "weather": {
+          "mae": 5.938,
+          "rmse": 8.247,
+          "bias": -2.826,
+          "n": 57
+        },
+        "generation": {
+          "mae": 5.952,
+          "rmse": 8.318,
+          "bias": -3.306,
+          "n": 57
+        },
+        "border": {
+          "mae": 5.96,
+          "rmse": 8.606,
+          "bias": -3.663,
+          "n": 57
+        },
+        "both": {
+          "mae": 5.961,
+          "rmse": 8.322,
+          "bias": -3.19,
+          "n": 57
+        }
+      },
+      {
+        "lead": 14,
+        "weather": {
+          "mae": 6.01,
+          "rmse": 8.389,
+          "bias": -2.62,
+          "n": 56
+        },
+        "generation": {
+          "mae": 5.951,
+          "rmse": 8.306,
+          "bias": -3.023,
+          "n": 56
+        },
+        "border": {
+          "mae": 6.085,
+          "rmse": 8.681,
+          "bias": -3.442,
+          "n": 56
+        },
+        "both": {
+          "mae": 6.054,
+          "rmse": 8.418,
+          "bias": -2.916,
+          "n": 56
+        }
+      }
+    ]
+  },
+  "v2_residual": {
+    "training_days": 18,
+    "validation_days": 24,
+    "test_days": 47,
+    "n": 5295,
+    "validation": {
+      "v2": {
+        "mae": 3.111,
+        "rmse": 4.11,
+        "bias": 1.742,
+        "n": 2640
+      },
+      "generation": {
+        "mae": 3.149,
+        "rmse": 4.145,
+        "bias": 1.832,
+        "n": 2640
+      },
+      "border": {
+        "mae": 3.241,
+        "rmse": 4.223,
+        "bias": 2.006,
+        "n": 2640
+      },
+      "both": {
+        "mae": 3.423,
+        "rmse": 4.389,
+        "bias": 2.343,
+        "n": 2640
+      }
+    },
+    "selected": "v2",
+    "test": {
+      "v2": {
+        "mae": 5.254,
+        "rmse": 8.313,
+        "bias": -2.328,
+        "n": 5295
+      },
+      "generation": {
+        "mae": 5.335,
+        "rmse": 8.678,
+        "bias": -3.468,
+        "n": 5295
+      },
+      "border": {
+        "mae": 5.4,
+        "rmse": 8.806,
+        "bias": -3.612,
+        "n": 5295
+      },
+      "both": {
+        "mae": 5.47,
+        "rmse": 8.881,
+        "bias": -3.855,
+        "n": 5295
+      }
+    },
+    "gate_passed": false,
+    "note": "Archived V2 forecasts are not identical real-time weather replays. Regularized residual correction, exploratory only."
+  }
+}
