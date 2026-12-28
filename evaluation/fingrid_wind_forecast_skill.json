@@ -1,0 +1,58 @@
+{
+  "updated": "2026-12-28T10:00:00+00:00",
+  "status": "collecting",
+  "definition": "Latest genuinely recorded snapshot by 08 UTC, next 1–3 Finnish calendar days; complete four quarter-hour wind MW values per hour. Low wind = observed <=2000 MW. No future measurements used as predictors.",
+  "window_days": 120,
+  "selected_issue_days": 9,
+  "all": {
+    "n": 351,
+    "origins": 8,
+    "target_days": 8,
+    "mae_mw": 778.037397150997,
+    "rmse_mw": 954.402571618621,
+    "bias_mw": 616.290060968661,
+    "low_wind_pairs": 225,
+    "low_wind_mae_mw": 709.6845395555556,
+    "low_wind_bias_mw": 622.7395617777778,
+    "low_wind_days": 7
+  },
+  "by_lead": {
+    "1": {
+      "n": 170,
+      "origins": 8,
+      "target_days": 8,
+      "mae_mw": 628.9573349999998,
+      "rmse_mw": 818.1825663858433,
+      "bias_mw": 566.3320644117646,
+      "low_wind_pairs": 114,
+      "low_wind_mae_mw": 670.5721223684211,
+      "low_wind_bias_mw": 618.2455785087719,
+      "low_wind_days": 7
+    },
+    "2": {
+      "n": 146,
+      "origins": 7,
+      "target_days": 7,
+      "mae_mw": 902.9721914383564,
+      "rmse_mw": 1061.2796718150682,
+      "bias_mw": 593.4382941780823,
+      "low_wind_pairs": 90,
+      "low_wind_mae_mw": 756.4451105555556,
+      "low_wind_bias_mw": 615.7526216666666,
+      "low_wind_days": 6
+    },
+    "3": {
+      "n": 35,
+      "origins": 6,
+      "target_days": 6,
+      "mae_mw": 980.9839857142855,
+      "rmse_mw": 1088.5979736028585,
+      "bias_mw": 954.2676999999998,
+      "low_wind_pairs": 21,
+      "low_wind_mae_mw": 721.6066428571429,
+      "low_wind_bias_mw": 677.0795,
+      "low_wind_days": 5
+    }
+  },
+  "note": "One physical hour can occur at multiple leads. Day 3 uses partial coverage because source horizon is 72h. Measured history may be subsequently corrected. No automatic promotion or alarms."
+}
