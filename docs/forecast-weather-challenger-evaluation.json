@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-27T11:00:20.785629+00:00",
+  "updated": "2026-12-28T19:08:41.707667+00:00",
   "status": "shadow_only",
   "unit": "snt/kWh",
-  "snapshots": 1,
+  "snapshots": 2,
   "hourly": {
     "paired_origins": 0,
     "target_days": 0,
