@@ -1,0 +1,97 @@
+{
+  "source": "Open-Meteo / NOAA GFS; CC BY 4.0; modified: extracted 11 region weather grid proxies and selected issue-aligned hours; noncommercial API research use",
+  "files": {
+    "prior-2026-02-26_2026-04-10.csv.gz": {
+      "bytes": 267698,
+      "sha256": "d79ddc61c7bc0444b9ae51c055532afb502373fde4b11c0bfad808b970b76603"
+    },
+    "prior-2024-03-08_2024-05-06.csv.gz": {
+      "bytes": 406219,
+      "sha256": "b1cabc6de833278697977a5934d7f6fe42b71d36964d10b8f9ebea64fef567f6"
+    },
+    "prior-2024-09-04_2024-11-02.csv.gz": {
+      "bytes": 417951,
+      "sha256": "594bf1dc306ce03e387caa75e84e5a295dba7d2dcfe95eef303773a763e87ce8"
+    },
+    "exact-2026-09.zip": {
+      "bytes": 225438,
+      "sha256": "346a7b6af8fd91d28e935d1736f3280ad2492beca302043f2c31039bbb505aba"
+    },
+    "exact-2026-07.zip": {
+      "bytes": 241063,
+      "sha256": "52dbe7c61ed28d00dbc4df561398210478e862e4e1dc4becc8ad269b2a4cfd05"
+    },
+    "prior-2024-01-08_2024-03-07.csv.gz": {
+      "bytes": 114382,
+      "sha256": "95062452c443e45343ce800ca6d41b423ae30ad3fcff5012e20d07109ee98735"
+    },
+    "prior-2024-05-07_2024-07-05.csv.gz": {
+      "bytes": 429384,
+      "sha256": "708326f27ca9e488e1c7f265a4ca3a542b0aff3ad0e3121be42274c0cb92bb06"
+    },
+    "prior-2025-03-03_2025-05-01.csv.gz": {
+      "bytes": 425855,
+      "sha256": "51a43c452f5cf43ab5443f2916e5741b817b1303308185b931d6653032b101d1"
+    },
+    "exact-2026-06.zip": {
+      "bytes": 227461,
+      "sha256": "7abc6173fd09a1dfd211dd4c62e8025c0b3ab838a1317c13aac559852cc87d99"
+    },
+    "exact-2026-04.zip": {
+      "bytes": 209677,
+      "sha256": "4bb9b5264214631c3d8bf1a6e1b52145dbd9f3f8ce6c208628c1559a0c11ed63"
+    },
+    "exact-2026-12.zip": {
+      "bytes": 191211,
+      "sha256": "5ca0a3e016de98410e2ba3944730d646e7ca521240b1053c40e430b0d425f843"
+    },
+    "prior-2025-07-01_2025-08-29.csv.gz": {
+      "bytes": 422609,
+      "sha256": "833b1c1a29f4e490106b064788c5a76b381e921b04af33aa7ba2f9c58136da3a"
+    },
+    "exact-2026-10.zip": {
+      "bytes": 228572,
+      "sha256": "592f07593325bc88ce8895f8bd0fe48dafaf8b8d95268ca6a115c373837fe6f4"
+    },
+    "prior-2024-11-03_2025-01-01.csv.gz": {
+      "bytes": 412658,
+      "sha256": "2232af59e6762106702606e022464b81b5bfdfee150bd7d0c3310a3d0a19993b"
+    },
+    "prior-2025-08-30_2025-10-28.csv.gz": {
+      "bytes": 407112,
+      "sha256": "321245394791c2c318dc59d4ac3634ecd4561e4236deeefa405d32865aa45645"
+    },
+    "prior-2025-01-02_2025-03-02.csv.gz": {
+      "bytes": 404635,
+      "sha256": "e6fc5180cd9e93541e6ab09197ddf97c8a738575df69f4d2648739b26bfbb716"
+    },
+    "exact-2026-08.zip": {
+      "bytes": 235677,
+      "sha256": "2caeadbfd988b09d14c9ee867ffcb9110bdb4ad1e3347085c5ef880175af36a6"
+    },
+    "prior-2025-05-02_2025-06-30.csv.gz": {
+      "bytes": 424591,
+      "sha256": "5d0905509f2ee6a6a054b4ff9ddf929112fdfe9bd4024ffbdf76940d9f7d20f5"
+    },
+    "prior-2025-10-29_2025-12-27.csv.gz": {
+      "bytes": 406712,
+      "sha256": "fb46262190925940b5a2f4823ee743b82d192eb776607303d1d0a822d41bb574"
+    },
+    "exact-2026-11.zip": {
+      "bytes": 218786,
+      "sha256": "02882c6301c9896792236b64bd31cadb8052378ea8b7f58f7062527874356b70"
+    },
+    "prior-2025-12-28_2026-02-25.csv.gz": {
+      "bytes": 399096,
+      "sha256": "3aa3a76a4f9447c10b2e69e41d8c13010640411820254bbdbe3668bb04084e9e"
+    },
+    "exact-2026-05.zip": {
+      "bytes": 242974,
+      "sha256": "d37b57ae69264db75523dd467f212f0684200a451578495098f4be8c0de520d6"
+    },
+    "prior-2024-07-06_2024-09-03.csv.gz": {
+      "bytes": 416898,
+      "sha256": "e39a93c3f7c86886257b8850b2fbfb748a665faa1215b140c9fbe695cd90e57d"
+    }
+  }
+}
