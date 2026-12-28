@@ -1,73 +1,73 @@
 {
-  "updated": "2026-12-27T10:19:27.944184+00:00",
-  "origin": "2026-12-27",
+  "updated": "2026-12-28T14:52:49.621212+00:00",
+  "origin": "2026-12-28",
   "country": "FI",
   "unit": "snt/kWh",
   "vat_included": true,
   "model": "experimental_extended_v1",
   "days": [
     {
-      "date": "2027-01-02",
-      "lead": 6,
-      "price": 8.277,
-      "lower": 3.444,
-      "upper": 17.817
-    },
-    {
       "date": "2027-01-03",
-      "lead": 7,
-      "price": 8.443,
-      "lower": 3.747,
-      "upper": 17.992
+      "lead": 6,
+      "price": 8.019,
+      "lower": 3.186,
+      "upper": 17.559
     },
     {
       "date": "2027-01-04",
-      "lead": 8,
-      "price": 8.709,
-      "lower": 3.872,
-      "upper": 18.381
+      "lead": 7,
+      "price": 8.285,
+      "lower": 3.59,
+      "upper": 17.835
     },
     {
       "date": "2027-01-05",
-      "lead": 9,
-      "price": 9.035,
-      "lower": 4.283,
-      "upper": 18.799
+      "lead": 8,
+      "price": 8.611,
+      "lower": 3.774,
+      "upper": 18.283
     },
     {
       "date": "2027-01-06",
-      "lead": 10,
-      "price": 9.248,
-      "lower": 4.568,
-      "upper": 19.025
+      "lead": 9,
+      "price": 8.824,
+      "lower": 4.072,
+      "upper": 18.588
     },
     {
       "date": "2027-01-07",
-      "lead": 11,
-      "price": 9.402,
-      "lower": 4.775,
-      "upper": 19.201
+      "lead": 10,
+      "price": 8.978,
+      "lower": 4.297,
+      "upper": 18.755
     },
     {
       "date": "2027-01-08",
-      "lead": 12,
-      "price": 9.654,
-      "lower": 5.046,
-      "upper": 19.519
+      "lead": 11,
+      "price": 9.23,
+      "lower": 4.603,
+      "upper": 19.029
     },
     {
       "date": "2027-01-09",
-      "lead": 13,
-      "price": 9.866,
-      "lower": 5.255,
-      "upper": 19.843
+      "lead": 12,
+      "price": 9.442,
+      "lower": 4.775,
+      "upper": 19.307
     },
     {
       "date": "2027-01-10",
+      "lead": 13,
+      "price": 9.656,
+      "lower": 4.94,
+      "upper": 19.633
+    },
+    {
+      "date": "2027-01-11",
       "lead": 14,
-      "price": 10.08,
-      "lower": 5.469,
-      "upper": 20.197
+      "price": 9.975,
+      "lower": 5.222,
+      "upper": 20.091
     }
   ],
   "months": [
@@ -122,75 +122,75 @@
   ],
   "daily_test": {
     "method": "blend",
-    "validation_start": "2025-12-31",
-    "test_start": "2026-06-29",
-    "test_end": "2026-12-26",
+    "validation_start": "2026-01-01",
+    "test_start": "2026-06-30",
+    "test_end": "2026-12-27",
     "validation_selection": {
       "recent7": {
-        "mae": 6.026,
-        "rmse": 7.811,
-        "bias": 0.381,
+        "mae": 5.967,
+        "rmse": 7.762,
+        "bias": 0.449,
         "n": 1530
       },
       "recent30": {
-        "mae": 6.849,
-        "rmse": 8.871,
-        "bias": 0.176,
+        "mae": 6.818,
+        "rmse": 8.849,
+        "bias": 0.237,
         "n": 1530
       },
       "seasonal30": {
-        "mae": 5.947,
-        "rmse": 8.354,
-        "bias": -4.093,
+        "mae": 5.916,
+        "rmse": 8.336,
+        "bias": -4.063,
         "n": 1530
       },
       "blend": {
-        "mae": 5.871,
-        "rmse": 7.968,
-        "bias": -1.958,
+        "mae": 5.833,
+        "rmse": 7.945,
+        "bias": -1.913,
         "n": 1530
       },
       "gradient_boosting": {
-        "mae": 5.828,
-        "rmse": 8.362,
-        "bias": -4.01,
+        "mae": 5.963,
+        "rmse": 8.588,
+        "bias": -4.158,
         "n": 1530
       }
     },
     "test_metrics": {
       "recent7": {
-        "mae": 4.761,
-        "rmse": 6.545,
-        "bias": -0.662,
+        "mae": 4.77,
+        "rmse": 6.552,
+        "bias": -0.679,
         "n": 1503
       },
       "recent30": {
-        "mae": 4.745,
-        "rmse": 6.425,
-        "bias": -0.971,
+        "mae": 4.751,
+        "rmse": 6.432,
+        "bias": -0.979,
         "n": 1503
       },
       "seasonal30": {
-        "mae": 4.616,
-        "rmse": 6.385,
-        "bias": -0.861,
+        "mae": 4.639,
+        "rmse": 6.398,
+        "bias": -0.874,
         "n": 1503
       },
       "blend": {
-        "mae": 4.568,
-        "rmse": 6.246,
-        "bias": -0.916,
+        "mae": 4.582,
+        "rmse": 6.256,
+        "bias": -0.927,
         "n": 1503
       },
       "gradient_boosting": {
-        "mae": 4.508,
-        "rmse": 6.361,
-        "bias": -1.821,
+        "mae": 4.443,
+        "rmse": 6.219,
+        "bias": -1.557,
         "n": 1503
       }
     },
-    "mae": 4.568,
-    "rmse": 6.246,
+    "mae": 4.582,
+    "rmse": 6.256,
     "distinct_test_days": 175,
     "n": 1503,
     "error_interval": "historical residual 10th–90th percentile per lead, not a coverage guarantee"
@@ -281,6 +281,6 @@
     "n": 72,
     "error_interval": "historical monthly residuals pooled by lead, very limited independent months"
   },
-  "data_through": "2026-12-26",
+  "data_through": "2026-12-27",
   "inputs": "historical electricity prices and calendar only; no long-range weather/futures inputs"
 }
