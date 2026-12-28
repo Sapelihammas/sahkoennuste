@@ -1,0 +1,41 @@
+{
+  "source": "Open-Meteo / ECMWF IFS original 00 UTC forecasts; CC BY 4.0; modified to aggregate five Finnish representative locations; noncommercial API research",
+  "files": {
+    "ecmwf-2026-04.zip": {
+      "bytes": 103973,
+      "sha256": "ee750318d1d83629bb474013de2949d6d311d2d5ba0be46604ce4ee60e839fdb"
+    },
+    "ecmwf-2026-05.zip": {
+      "bytes": 123139,
+      "sha256": "b06f856c0a984e91efce94ea91d81e0f9ebeedad3e9cbbe0ed8ebdb6efdaf85e"
+    },
+    "ecmwf-2026-06.zip": {
+      "bytes": 122475,
+      "sha256": "2d713188c1c22315dfce6bbaecd0c25f5a8f6801ec1a04fd50fd5e7650a04de4"
+    },
+    "ecmwf-2026-07.zip": {
+      "bytes": 128903,
+      "sha256": "dd2dcdac170b9040ed5e228fdfff423ea0f45d5c4fc175e87fee772c13e5c2d2"
+    },
+    "ecmwf-2026-08.zip": {
+      "bytes": 119060,
+      "sha256": "eb89031e033a71215f95853fcb09aebba18165bd0e98b43e4fb25e9cd7acea47"
+    },
+    "ecmwf-2026-09.zip": {
+      "bytes": 117787,
+      "sha256": "8ee9bf2e51e7af95f5d2617277a4d342592cd2ff40b499a9085452f0c26e7ccc"
+    },
+    "ecmwf-2026-10.zip": {
+      "bytes": 115448,
+      "sha256": "f3250c877f00bab2563a8474e42fbd08851677249d43201d5b16cde028335de3"
+    },
+    "ecmwf-2026-11.zip": {
+      "bytes": 112216,
+      "sha256": "bcfc59686e9733a81cbca5af3511c23effbfbbcb16ff037b277f01b30919aee7"
+    },
+    "ecmwf-2026-12.zip": {
+      "bytes": 93563,
+      "sha256": "9ecb31eff5c1167f66ee9bbdb1917ff0a606bb239263aea8bae30eed3402de48"
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# Original daily research weather forecast inputs
+
+Weather: [Open-Meteo](https://open-meteo.com/) / NOAA GFS and ECMWF IFS, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Noncommercial research API use. Original 00 UTC archived runs, modified to extract representative point/grid aggregate weather values aligned to Finnish target days. Each weather file is archived unchanged by the research publisher; this is weather, not observed production or a private market record. See `history/regional_wind_bootstrap/README.md`, `history/ecmwf_wind_bootstrap/README.md` and the collectors for details.

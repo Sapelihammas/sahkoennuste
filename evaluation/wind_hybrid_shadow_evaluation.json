@@ -1,0 +1,517 @@
+{
+  "updated": "2026-12-28T13:34:38.575270+00:00",
+  "status": "collecting",
+  "hourly": {
+    "1": {
+      "own": {
+        "n": 0,
+        "origins": 0,
+        "days": 0,
+        "mae": null,
+        "rmse": null,
+        "bias": null,
+        "low_mae": null,
+        "low_n": 0
+      },
+      "selected": {
+        "n": 0,
+        "origins": 0,
+        "days": 0,
+        "mae": null,
+        "rmse": null,
+        "bias": null,
+        "low_mae": null,
+        "low_n": 0
+      },
+      "interval": {
+        "n": 0,
+        "coverage": null,
+        "mean_width_mw": null
+      },
+      "price_eligible_n": 0,
+      "matched_operator": {
+        "own": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null,
+          "low_mae": null,
+          "low_n": 0
+        },
+        "fingrid": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null,
+          "low_mae": null,
+          "low_n": 0
+        },
+        "selected": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null,
+          "low_mae": null,
+          "low_n": 0
+        },
+        "weights": {
+          "0.0": {
+            "n": 0,
+            "origins": 0,
+            "days": 0,
+            "mae": null,
+            "rmse": null,
+            "bias": null,
+            "low_mae": null,
+            "low_n": 0
+          },
+          "0.25": {
+            "n": 0,
+            "origins": 0,
+            "days": 0,
+            "mae": null,
+            "rmse": null,
+            "bias": null,
+            "low_mae": null,
+            "low_n": 0
+          },
+          "0.5": {
+            "n": 0,
+            "origins": 0,
+            "days": 0,
+            "mae": null,
+            "rmse": null,
+            "bias": null,
+            "low_mae": null,
+            "low_n": 0
+          },
+          "0.75": {
+            "n": 0,
+            "origins": 0,
+            "days": 0,
+            "mae": null,
+            "rmse": null,
+            "bias": null,
+            "low_mae": null,
+            "low_n": 0
+          },
+          "1.0": {
+            "n": 0,
+            "origins": 0,
+            "days": 0,
+            "mae": null,
+            "rmse": null,
+            "bias": null,
+            "low_mae": null,
+            "low_n": 0
+          }
+        }
+      },
+      "review_sample_available": false
+    },
+    "2": {
+      "own": {
+        "n": 0,
+        "origins": 0,
+        "days": 0,
+        "mae": null,
+        "rmse": null,
+        "bias": null,
+        "low_mae": null,
+        "low_n": 0
+      },
+      "selected": {
+        "n": 0,
+        "origins": 0,
+        "days": 0,
+        "mae": null,
+        "rmse": null,
+        "bias": null,
+        "low_mae": null,
+        "low_n": 0
+      },
+      "interval": {
+        "n": 0,
+        "coverage": null,
+        "mean_width_mw": null
+      },
+      "price_eligible_n": 0,
+      "matched_operator": {
+        "own": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null,
+          "low_mae": null,
+          "low_n": 0
+        },
+        "fingrid": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null,
+          "low_mae": null,
+          "low_n": 0
+        },
+        "selected": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null,
+          "low_mae": null,
+          "low_n": 0
+        },
+        "weights": {
+          "0.0": {
+            "n": 0,
+            "origins": 0,
+            "days": 0,
+            "mae": null,
+            "rmse": null,
+            "bias": null,
+            "low_mae": null,
+            "low_n": 0
+          },
+          "0.25": {
+            "n": 0,
+            "origins": 0,
+            "days": 0,
+            "mae": null,
+            "rmse": null,
+            "bias": null,
+            "low_mae": null,
+            "low_n": 0
+          },
+          "0.5": {
+            "n": 0,
+            "origins": 0,
+            "days": 0,
+            "mae": null,
+            "rmse": null,
+            "bias": null,
+            "low_mae": null,
+            "low_n": 0
+          },
+          "0.75": {
+            "n": 0,
+            "origins": 0,
+            "days": 0,
+            "mae": null,
+            "rmse": null,
+            "bias": null,
+            "low_mae": null,
+            "low_n": 0
+          },
+          "1.0": {
+            "n": 0,
+            "origins": 0,
+            "days": 0,
+            "mae": null,
+            "rmse": null,
+            "bias": null,
+            "low_mae": null,
+            "low_n": 0
+          }
+        }
+      },
+      "review_sample_available": false
+    },
+    "3": {
+      "own": {
+        "n": 0,
+        "origins": 0,
+        "days": 0,
+        "mae": null,
+        "rmse": null,
+        "bias": null,
+        "low_mae": null,
+        "low_n": 0
+      },
+      "selected": {
+        "n": 0,
+        "origins": 0,
+        "days": 0,
+        "mae": null,
+        "rmse": null,
+        "bias": null,
+        "low_mae": null,
+        "low_n": 0
+      },
+      "interval": {
+        "n": 0,
+        "coverage": null,
+        "mean_width_mw": null
+      },
+      "price_eligible_n": 0
+    },
+    "4": {
+      "own": {
+        "n": 0,
+        "origins": 0,
+        "days": 0,
+        "mae": null,
+        "rmse": null,
+        "bias": null,
+        "low_mae": null,
+        "low_n": 0
+      },
+      "selected": {
+        "n": 0,
+        "origins": 0,
+        "days": 0,
+        "mae": null,
+        "rmse": null,
+        "bias": null,
+        "low_mae": null,
+        "low_n": 0
+      },
+      "interval": {
+        "n": 0,
+        "coverage": null,
+        "mean_width_mw": null
+      },
+      "price_eligible_n": 0
+    },
+    "5": {
+      "own": {
+        "n": 0,
+        "origins": 0,
+        "days": 0,
+        "mae": null,
+        "rmse": null,
+        "bias": null,
+        "low_mae": null,
+        "low_n": 0
+      },
+      "selected": {
+        "n": 0,
+        "origins": 0,
+        "days": 0,
+        "mae": null,
+        "rmse": null,
+        "bias": null,
+        "low_mae": null,
+        "low_n": 0
+      },
+      "interval": {
+        "n": 0,
+        "coverage": null,
+        "mean_width_mw": null
+      },
+      "price_eligible_n": 0
+    }
+  },
+  "daily": {
+    "6–8": {
+      "selected_all": {
+        "n": 0,
+        "origins": 0,
+        "days": 0,
+        "mae": null,
+        "rmse": null,
+        "bias": null,
+        "low_mae": null,
+        "low_n": 0
+      },
+      "matched": {
+        "gfs_mw": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null,
+          "low_mae": null,
+          "low_n": 0
+        },
+        "ecmwf_mw": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null,
+          "low_mae": null,
+          "low_n": 0
+        },
+        "wind_mw": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null,
+          "low_mae": null,
+          "low_n": 0
+        },
+        "fixed_blend_mw": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null,
+          "low_mae": null,
+          "low_n": 0
+        }
+      },
+      "selected_interval": {
+        "n": 0,
+        "coverage": null,
+        "mean_width_mw": null
+      },
+      "fixed_interval": {
+        "n": 0,
+        "coverage": null,
+        "mean_width_mw": null
+      },
+      "price_eligible_n": 0,
+      "review_sample_available": false
+    },
+    "9–11": {
+      "selected_all": {
+        "n": 0,
+        "origins": 0,
+        "days": 0,
+        "mae": null,
+        "rmse": null,
+        "bias": null,
+        "low_mae": null,
+        "low_n": 0
+      },
+      "matched": {
+        "gfs_mw": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null,
+          "low_mae": null,
+          "low_n": 0
+        },
+        "ecmwf_mw": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null,
+          "low_mae": null,
+          "low_n": 0
+        },
+        "wind_mw": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null,
+          "low_mae": null,
+          "low_n": 0
+        },
+        "fixed_blend_mw": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null,
+          "low_mae": null,
+          "low_n": 0
+        }
+      },
+      "selected_interval": {
+        "n": 0,
+        "coverage": null,
+        "mean_width_mw": null
+      },
+      "fixed_interval": {
+        "n": 0,
+        "coverage": null,
+        "mean_width_mw": null
+      },
+      "price_eligible_n": 0,
+      "review_sample_available": false
+    },
+    "12–14": {
+      "selected_all": {
+        "n": 0,
+        "origins": 0,
+        "days": 0,
+        "mae": null,
+        "rmse": null,
+        "bias": null,
+        "low_mae": null,
+        "low_n": 0
+      },
+      "matched": {
+        "gfs_mw": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null,
+          "low_mae": null,
+          "low_n": 0
+        },
+        "ecmwf_mw": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null,
+          "low_mae": null,
+          "low_n": 0
+        },
+        "wind_mw": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null,
+          "low_mae": null,
+          "low_n": 0
+        },
+        "fixed_blend_mw": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null,
+          "low_mae": null,
+          "low_n": 0
+        }
+      },
+      "selected_interval": {
+        "n": 0,
+        "coverage": null,
+        "mean_width_mw": null
+      },
+      "fixed_interval": {
+        "n": 0,
+        "coverage": null,
+        "mean_width_mw": null
+      },
+      "price_eligible_n": 0,
+      "review_sample_available": false
+    }
+  },
+  "note": "Prospective first issued snapshots only; actual wind production may be revised. Separate price-eligible counts use real creation time. No automatic switching."
+}

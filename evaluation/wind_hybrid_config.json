@@ -1,0 +1,73 @@
+{
+  "version": "wind_hybrid_v1",
+  "calibration_as_of": "2026-12-27T08:00:00Z",
+  "short_model": "regional_spatial",
+  "operator_weight_by_lead": {
+    "1": 0.75,
+    "2": 0.5
+  },
+  "short_signed_error_band": {
+    "1": [
+      -715.1884192959062,
+      1210.6616116308483
+    ],
+    "2": [
+      -699.652830954838,
+      1569.5004678186658
+    ],
+    "3": [
+      -1013.7030007053604,
+      1797.0853282683922
+    ],
+    "4": [
+      -1293.242843000699,
+      2076.1414248537126
+    ],
+    "5": [
+      -1722.2111652752938,
+      2173.028513408565
+    ]
+  },
+  "long_training_variant": "seasonal_prior",
+  "long_ecmwf_weight_by_lead": {
+    "6": 0.5,
+    "7": 0.5,
+    "8": 0.5,
+    "9": 0.0,
+    "10": 0.0,
+    "11": 0.0,
+    "12": 0.0,
+    "13": 0.0,
+    "14": 0.0
+  },
+  "long_signed_error_band": {
+    "6–8": [
+      -774.367228383229,
+      2171.1293643578124
+    ],
+    "9–11": [
+      -1173.692598065455,
+      2280.3468825764694
+    ],
+    "12–14": [
+      -1352.8966490440553,
+      2325.124599299303
+    ]
+  },
+  "long_fixed_ecmwf_weight": 0.5,
+  "long_fixed_signed_error_band": {
+    "6–8": [
+      -774.367228383229,
+      2171.1293643578124
+    ],
+    "9–11": [
+      -731.6604977740216,
+      2140.833189064312
+    ],
+    "12–14": [
+      -1120.5779712555616,
+      2585.1322386680886
+    ]
+  },
+  "note": "Operator weights fixed engineering hypothesis, not optimized from tiny archive. Own and daily weather models chosen only on earlier validation; empirical interval nominal 80% from validation, not guaranteed. No production promotion."
+}
