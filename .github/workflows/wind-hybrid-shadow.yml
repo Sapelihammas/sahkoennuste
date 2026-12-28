@@ -9,6 +9,11 @@ on:
       - wind_hybrid_model.py
       - publish_wind_hybrid_shadow.py
       - wind_price_shadow.py
+      - low_wind_model.py
+      - publish_low_wind_shadow.py
+      - low_wind_gate.py
+      - evaluation/low_wind_config.json
+      - tests/test_low_wind.py
       - tests/test_wind_price.py
       - collect_ecmwf_wind.py
       - evaluation/wind_hybrid_config.json
@@ -22,7 +27,7 @@ concurrency:
 jobs:
   shadow:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       OMP_NUM_THREADS: '2'
       OPENBLAS_NUM_THREADS: '2'
@@ -37,6 +42,8 @@ jobs:
       - run: pip install 'pandas==2.3.3' 'numpy==2.4.6' 'scikit-learn==1.9.1' 'scipy==1.17.1'
       - name: Test timing, complete hours and forecast comparison
         run: python -m unittest discover -s tests -p "test_wind*.py"
+      - name: Test low-wind weights, lower estimates and timing
+        run: python -m unittest discover -s tests -p test_low_wind.py
       - name: Retrain and record first actual shadow forecast of day
         run: python publish_wind_hybrid_shadow.py
       - name: Archive only wind research forecasts and licensed weather
@@ -59,6 +66,19 @@ jobs:
           git add evaluation/wind_price_shadow/snapshots evaluation/wind_price_shadow_evaluation.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Archive prospective wind-price comparison [skip ci]"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
+
+      - name: Record scarce-wind and lower-quantile price shadow
+        run: python publish_low_wind_shadow.py
+      - name: Archive scarce-wind research predictions
+        run: |
+          git add evaluation/low_wind_shadow/snapshots evaluation/low_wind_shadow_evaluation.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Archive prospective scarce-wind and price comparison [skip ci]"
           for attempt in 1 2 3; do
             git pull --rebase origin main && git push origin HEAD:main && exit 0
             sleep 5

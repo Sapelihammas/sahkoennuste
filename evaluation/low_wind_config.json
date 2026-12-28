@@ -1,0 +1,8 @@
+{
+  "version": "low_wind_v1",
+  "calibration_as_of": "2026-12-27T08:00:00Z",
+  "selected_on_validation": "low_weight_1p5",
+  "quantile": 0.2,
+  "status": "research_shadow_only",
+  "note": "Earlier wind validation chooses point weight; same daily public-input training for own vs scarce vs scarce+q20. No promotion."
+}

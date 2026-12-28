@@ -1,0 +1,277 @@
+{
+  "updated": "2026-12-28T13:58:25.173870+00:00",
+  "status": "collecting",
+  "by_lead": {
+    "all": {
+      "wind": {
+        "own_mw": {
+          "n": 0
+        },
+        "low_weight_1p5": {
+          "n": 0
+        },
+        "low_weight_3": {
+          "n": 0
+        }
+      },
+      "lower_quantile": {
+        "n": 0
+      },
+      "price": {
+        "own": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "spike_days": 0,
+          "mae": null,
+          "spike_mae": null
+        },
+        "scarce": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "spike_days": 0,
+          "mae": null,
+          "spike_mae": null
+        },
+        "scarce_q20": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "spike_days": 0,
+          "mae": null,
+          "spike_mae": null
+        }
+      },
+      "low_wind_days": 0,
+      "wind_review_sample_available": false,
+      "price_review_sample_available": false
+    },
+    "1": {
+      "wind": {
+        "own_mw": {
+          "n": 0
+        },
+        "low_weight_1p5": {
+          "n": 0
+        },
+        "low_weight_3": {
+          "n": 0
+        }
+      },
+      "lower_quantile": {
+        "n": 0
+      },
+      "price": {
+        "own": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "spike_days": 0,
+          "mae": null,
+          "spike_mae": null
+        },
+        "scarce": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "spike_days": 0,
+          "mae": null,
+          "spike_mae": null
+        },
+        "scarce_q20": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "spike_days": 0,
+          "mae": null,
+          "spike_mae": null
+        }
+      },
+      "low_wind_days": 0,
+      "wind_review_sample_available": false,
+      "price_review_sample_available": false
+    },
+    "2": {
+      "wind": {
+        "own_mw": {
+          "n": 0
+        },
+        "low_weight_1p5": {
+          "n": 0
+        },
+        "low_weight_3": {
+          "n": 0
+        }
+      },
+      "lower_quantile": {
+        "n": 0
+      },
+      "price": {
+        "own": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "spike_days": 0,
+          "mae": null,
+          "spike_mae": null
+        },
+        "scarce": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "spike_days": 0,
+          "mae": null,
+          "spike_mae": null
+        },
+        "scarce_q20": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "spike_days": 0,
+          "mae": null,
+          "spike_mae": null
+        }
+      },
+      "low_wind_days": 0,
+      "wind_review_sample_available": false,
+      "price_review_sample_available": false
+    },
+    "3": {
+      "wind": {
+        "own_mw": {
+          "n": 0
+        },
+        "low_weight_1p5": {
+          "n": 0
+        },
+        "low_weight_3": {
+          "n": 0
+        }
+      },
+      "lower_quantile": {
+        "n": 0
+      },
+      "price": {
+        "own": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "spike_days": 0,
+          "mae": null,
+          "spike_mae": null
+        },
+        "scarce": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "spike_days": 0,
+          "mae": null,
+          "spike_mae": null
+        },
+        "scarce_q20": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "spike_days": 0,
+          "mae": null,
+          "spike_mae": null
+        }
+      },
+      "low_wind_days": 0,
+      "wind_review_sample_available": false,
+      "price_review_sample_available": false
+    },
+    "4": {
+      "wind": {
+        "own_mw": {
+          "n": 0
+        },
+        "low_weight_1p5": {
+          "n": 0
+        },
+        "low_weight_3": {
+          "n": 0
+        }
+      },
+      "lower_quantile": {
+        "n": 0
+      },
+      "price": {
+        "own": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "spike_days": 0,
+          "mae": null,
+          "spike_mae": null
+        },
+        "scarce": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "spike_days": 0,
+          "mae": null,
+          "spike_mae": null
+        },
+        "scarce_q20": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "spike_days": 0,
+          "mae": null,
+          "spike_mae": null
+        }
+      },
+      "low_wind_days": 0,
+      "wind_review_sample_available": false,
+      "price_review_sample_available": false
+    },
+    "5": {
+      "wind": {
+        "own_mw": {
+          "n": 0
+        },
+        "low_weight_1p5": {
+          "n": 0
+        },
+        "low_weight_3": {
+          "n": 0
+        }
+      },
+      "lower_quantile": {
+        "n": 0
+      },
+      "price": {
+        "own": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "spike_days": 0,
+          "mae": null,
+          "spike_mae": null
+        },
+        "scarce": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "spike_days": 0,
+          "mae": null,
+          "spike_mae": null
+        },
+        "scarce_q20": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "spike_days": 0,
+          "mae": null,
+          "spike_mae": null
+        }
+      },
+      "low_wind_days": 0,
+      "wind_review_sample_available": false,
+      "price_review_sample_available": false
+    }
+  },
+  "note": "Real creation times, matched first issue forecasts only. 20th quantile is an estimated lower production value, no guaranteed coverage. Price scores at fixed 0.5 are uncalibrated. Separate public-input price models, no UMM or capacity data, no production change."
+}
