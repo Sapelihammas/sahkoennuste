@@ -1,0 +1,117 @@
+{
+  "updated": "2026-12-28T13:46:03.671237+00:00",
+  "status": "collecting",
+  "by_lead": {
+    "1": {
+      "all_eligible_n": 0,
+      "paired_operator_day": {
+        "own": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "spike_days": 0,
+          "mae": null,
+          "spike_mae": null
+        },
+        "hybrid": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "spike_days": 0,
+          "mae": null,
+          "spike_mae": null
+        }
+      },
+      "review_sample_available": false
+    },
+    "2": {
+      "all_eligible_n": 0,
+      "paired_operator_day": {
+        "own": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "spike_days": 0,
+          "mae": null,
+          "spike_mae": null
+        },
+        "hybrid": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "spike_days": 0,
+          "mae": null,
+          "spike_mae": null
+        }
+      },
+      "review_sample_available": false
+    },
+    "3": {
+      "all_eligible_n": 0,
+      "paired_operator_day": {
+        "own": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "spike_days": 0,
+          "mae": null,
+          "spike_mae": null
+        },
+        "hybrid": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "spike_days": 0,
+          "mae": null,
+          "spike_mae": null
+        }
+      },
+      "review_sample_available": false
+    },
+    "4": {
+      "all_eligible_n": 0,
+      "paired_operator_day": {
+        "own": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "spike_days": 0,
+          "mae": null,
+          "spike_mae": null
+        },
+        "hybrid": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "spike_days": 0,
+          "mae": null,
+          "spike_mae": null
+        }
+      },
+      "review_sample_available": false
+    },
+    "5": {
+      "all_eligible_n": 0,
+      "paired_operator_day": {
+        "own": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "spike_days": 0,
+          "mae": null,
+          "spike_mae": null
+        },
+        "hybrid": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "spike_days": 0,
+          "mae": null,
+          "spike_mae": null
+        }
+      },
+      "review_sample_available": false
+    }
+  },
+  "note": "Paired scores on genuinely pre-publication, settled hourly prices. Same public-input price model; only the forecast wind and its derived shape change. Scores at fixed 0.5 are uncalibrated. No production change."
+}
