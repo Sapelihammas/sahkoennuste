@@ -871,5 +871,110 @@
   },
   "same_training_row_counts_as_previous": true,
   "as_of": "2026-12-27T08:00:00Z",
-  "note": "Earlier test period already inspected. This is the new own weather-only wind estimator substituted into the private price experiment, not historical Fingrid hybrid performance. No restricted derived forecasts published."
+  "note": "Earlier test period already inspected. This is the new own weather-only wind estimator substituted into the private price experiment, not historical Fingrid hybrid performance. No restricted derived forecasts published.",
+  "wind_error_on_price_pairs": {
+    "original": {
+      "all": {
+        "n": 5295,
+        "distinct_hours": 1107,
+        "days": 47,
+        "mae_mw": 1212.9993514606215,
+        "bias_mw": -656.1395863846744,
+        "rmse_mw": 1470.8646538384755
+      },
+      "price_under20": {
+        "n": 4565,
+        "distinct_hours": 961,
+        "days": 47,
+        "mae_mw": 1210.7089723468957,
+        "bias_mw": -845.8884283231367,
+        "rmse_mw": 1474.7963972938112
+      },
+      "price_at_least20": {
+        "n": 730,
+        "distinct_hours": 146,
+        "days": 14,
+        "mae_mw": 1227.3220646854936,
+        "bias_mw": 530.4405005318745,
+        "rmse_mw": 1446.0353625370185
+      },
+      "actual_wind_at_most2000": {
+        "n": 803,
+        "distinct_hours": 165,
+        "days": 19,
+        "mae_mw": 1271.9161263849637,
+        "bias_mw": 1238.2887318826522,
+        "rmse_mw": 1501.4784844761598
+      }
+    },
+    "previous_regional": {
+      "all": {
+        "n": 5295,
+        "distinct_hours": 1107,
+        "days": 47,
+        "mae_mw": 1121.0526731459504,
+        "bias_mw": -624.053453412174,
+        "rmse_mw": 1438.7314119228806
+      },
+      "price_under20": {
+        "n": 4565,
+        "distinct_hours": 961,
+        "days": 47,
+        "mae_mw": 1104.1563711371177,
+        "bias_mw": -762.9668153636776,
+        "rmse_mw": 1423.067280486887
+      },
+      "price_at_least20": {
+        "n": 730,
+        "distinct_hours": 146,
+        "days": 14,
+        "mae_mw": 1226.7124247491292,
+        "bias_mw": 244.6307894763384,
+        "rmse_mw": 1533.0603503069508
+      },
+      "actual_wind_at_most2000": {
+        "n": 803,
+        "distinct_hours": 165,
+        "days": 19,
+        "mae_mw": 1058.511313495341,
+        "bias_mw": 942.437621202914,
+        "rmse_mw": 1387.2013729209352
+      }
+    },
+    "new_own": {
+      "all": {
+        "n": 5295,
+        "distinct_hours": 1107,
+        "days": 47,
+        "mae_mw": 1017.3339225776997,
+        "bias_mw": -242.10899571314766,
+        "rmse_mw": 1339.5010189594966
+      },
+      "price_under20": {
+        "n": 4565,
+        "distinct_hours": 961,
+        "days": 47,
+        "mae_mw": 974.4868229395262,
+        "bias_mw": -356.01922080612115,
+        "rmse_mw": 1288.2671275255234
+      },
+      "price_at_least20": {
+        "n": 730,
+        "distinct_hours": 146,
+        "days": 14,
+        "mae_mw": 1285.2750319588802,
+        "bias_mw": 470.2200146285291,
+        "rmse_mw": 1623.627564653429
+      },
+      "actual_wind_at_most2000": {
+        "n": 803,
+        "distinct_hours": 165,
+        "days": 19,
+        "mae_mw": 1231.6286193701449,
+        "bias_mw": 1150.446222917009,
+        "rmse_mw": 1627.1999554969925
+      }
+    }
+  },
+  "wind_error_diagnostics_note": "Matching the price test, evaluated only on hours with actual wind and all wind predictions. Outcome-conditioned grouping is descriptive; not a prediction-time feature or evidence of causality."
 }

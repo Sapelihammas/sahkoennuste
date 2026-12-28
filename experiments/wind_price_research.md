@@ -22,3 +22,16 @@ Point errors: snt/kWh. High-price MAE rose 3.50% against the previous regional m
 The first actual paired snapshot was created 2026-12-28 at 13:46 UTC. It includes 120 hourly pairs and 96 pre-cutoff pairs; only lead 2 (24 hours) has both operator input and is price-eligible. Lead 1 was late; leads 3–5 have no operator input. Long-range GFS/ECMWF wind accuracy is monitored separately; this experiment does not yet test price effects for 6–14 days.
 
 Weather forecast data: Open-Meteo / NOAA GFS (CC BY 4.0, attribution required, non-commercial API use). Fingrid wind production and forecast via existing open-data collection; price history through existing Sahkotin collection. Commercial usage rights to be resolved before commercial deployment.
+
+## Matched wind-error follow-up
+
+`wind_price_diagnostics.py` reproduces the previous regional MW candidate and the newer own MW model on all 5,295 matched price forecast pairs. All pairs have corresponding actual wind. Descriptive outcome-conditioned groups (not prediction-time features):
+
+| Group | Prior regional wind MAE (MW) | New own wind MAE (MW) | Prior bias (MW) | New own bias (MW) |
+|---|---:|---:|---:|---:|
+| All 5,295 pairs | 1121 | 1017 | -624 | -242 |
+| Price below 20 (4,565 pairs) | 1104 | 974 | -763 | -356 |
+| Price at least 20 (730 pairs) | 1227 | 1285 | +245 | +470 |
+| Actual wind at most 2,000 MW (803 pairs) | 1059 | 1232 | +942 | +1150 |
+
+The new wind model is more accurate on average yet worse when wind production is scarce or prices are high. On the high-price group it overpredicts average wind by 470 MW instead of 245 MW; this is a plausible contributor to missed price spikes, not proof of causation. The next controlled hypothesis should specifically penalize wind overprediction in low-production regimes and validate low-wind lower-percentile estimates, then test price risk at comparable precision/recall. No outcome-dependent feature or automatic promotion.
