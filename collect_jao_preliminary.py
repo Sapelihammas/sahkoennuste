@@ -91,6 +91,8 @@ def chunk(start,stop,root=PRIVATE,endpoint='preliminaryDomain'):
                  'retrieved_at':retrieved,'sha256':hashlib.sha256(cache.read_bytes()).hexdigest()}
 
 def collect(start,stop,root=PRIVATE,days=2,workers=2):
+    if os.environ.get('JAO_AUTOMATED_ACCESS_AUTHORIZED')!='1':
+        raise PermissionError('Confirm automated API collection with JAO before enabling access')
     start=pd.Timestamp(start);stop=pd.Timestamp(stop)
     if days not in (1,2) or not 1<=workers<=3:raise ValueError('JAO API maximum 2-day ranges; limit concurrent requests to 3')
     edges=list(pd.date_range(start,stop,freq=f'{days}D',inclusive='left'))+[stop]

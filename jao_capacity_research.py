@@ -115,7 +115,34 @@ def evaluate(quarters):
     print('Control',c['test']['mae'],c['test']['spike_mae'],c['risk_test'],flush=True)
     print('Capacity',m['test']['mae'],m['test']['spike_mae'],m['risk_test'],'gates',report['price_gate_passed'],report['risk_gate_passed'],flush=True)
 
+def specialist_risk(quarters):
+    """Secondary offline risk-only diagnostic on capacity-eligible lead 1."""
+    from spike_price_research import risk_fit
+    d,bv,bt,ev,et,rule,th=pd.read_pickle(PREP)
+    h,_=hour_features(quarters)
+    tr,v,tf,t,_,_=split(attach_capacity(d,h),ISSUE)
+    tr,v,tf,t=[q[q[FB[0]].notna()].copy() for q in (tr,v,tf,t)]
+    out={}
+    # Use the earlier pooled-control validation alert budget for both specialist models.
+    n=json.loads(OUT.read_text())['control']['risk_validation']['alerts']
+    for name,fs in [('lead1_control',BASE_FS),('lead1_capacity',BASE_FS+FB)]:
+      scores=[]
+      for a,b,ref in [(tr,v,bv),(tf,t,bt)]:
+        p=risk_fit(a,fs,20).predict_proba(b[fs])[:,1]
+        q=b[['origin','target','date','actual']].assign(risk20=p)
+        q=q.merge(ref[['origin','target']],on=['origin','target'],validate='one_to_one')
+        scores.append(q)
+      q,r=scores
+      threshold=budget_threshold(q.risk20,n)
+      out[name]={'threshold':threshold,'training_rows':[len(tr),len(tf)],'validation':risk(q,threshold),'test':risk(r,threshold)}
+      print(name,out[name],flush=True)
+    x=json.loads(OUT.read_text());x['lead1_specialist_diagnostic']={'models':out,'note':'Secondary exploratory diagnostic after pooled-model result; both models trained on identical capacity-available lead-1 rows only, same earlier pooled-control validation alert budget. No selection on test, no production candidate.'}
+    save(OUT,x)
+
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--prepare-only',action='store_true');p.add_argument('--quarters',default=str(PRIVATE/ROWS));a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--prepare-only',action='store_true');p.add_argument('--specialist-risk',action='store_true');p.add_argument('--quarters',default=str(PRIVATE/ROWS));a=p.parse_args()
     if not PREP.exists() or a.prepare_only:prepare()
-    if not a.prepare_only:evaluate(pd.read_csv(a.quarters))
+    if not a.prepare_only:
+        q=pd.read_csv(a.quarters)
+        if a.specialist_risk:specialist_risk(q)
+        else:evaluate(q)
