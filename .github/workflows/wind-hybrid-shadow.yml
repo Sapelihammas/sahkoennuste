@@ -10,6 +10,9 @@ on:
       - publish_wind_hybrid_shadow.py
       - wind_price_shadow.py
       - low_wind_model.py
+      - scarcity_risk_model.py
+      - publish_scarcity_risk_shadow.py
+      - tests/test_scarcity_risk.py
       - publish_low_wind_shadow.py
       - low_wind_gate.py
       - evaluation/low_wind_config.json
@@ -44,9 +47,21 @@ jobs:
         run: python -m unittest discover -s tests -p "test_wind*.py"
       - name: Test low-wind weights, lower estimates and timing
         run: python -m unittest discover -s tests -p test_low_wind.py
+      - name: Test direct scarcity risk and cutoff
+        run: python -m unittest discover -s tests -p test_scarcity_risk.py
+      - name: Check that the daily forecast issue has begun
+        id: issue
+        run: |
+          if [ "$(date -u +%H)" -ge 8 ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Retrain and record first actual shadow forecast of day
+        if: steps.issue.outputs.publish == 'true'
         run: python publish_wind_hybrid_shadow.py
       - name: Archive only wind research forecasts and licensed weather
+        if: steps.issue.outputs.publish == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -60,8 +75,10 @@ jobs:
           exit 1
 
       - name: Record paired price forecast with own versus hybrid wind
+        if: steps.issue.outputs.publish == 'true'
         run: python wind_price_shadow.py
       - name: Archive paired public-input research forecasts
+        if: steps.issue.outputs.publish == 'true'
         run: |
           git add evaluation/wind_price_shadow/snapshots evaluation/wind_price_shadow_evaluation.json
           if git diff --cached --quiet; then exit 0; fi
@@ -73,12 +90,29 @@ jobs:
           exit 1
 
       - name: Record scarce-wind and lower-quantile price shadow
+        if: steps.issue.outputs.publish == 'true'
         run: python publish_low_wind_shadow.py
       - name: Archive scarce-wind research predictions
+        if: steps.issue.outputs.publish == 'true'
         run: |
           git add evaluation/low_wind_shadow/snapshots evaluation/low_wind_shadow_evaluation.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Archive prospective scarce-wind and price comparison [skip ci]"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
+
+      - name: Record direct scarcity probability and price risk shadow
+        if: steps.issue.outputs.publish == 'true'
+        run: python publish_scarcity_risk_shadow.py
+      - name: Archive scarcity probability research forecasts
+        if: steps.issue.outputs.publish == 'true'
+        run: |
+          git add evaluation/scarcity_risk_shadow/snapshots evaluation/scarcity_risk_shadow_evaluation.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Archive prospective scarcity probability and price risk comparison [skip ci]"
           for attempt in 1 2 3; do
             git pull --rebase origin main && git push origin HEAD:main && exit 0
             sleep 5
