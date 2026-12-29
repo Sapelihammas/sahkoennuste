@@ -231,3 +231,6 @@ __marimo__/
 
 # Private JAO datasets, model outputs and research results (no publication)
 /experiments/jao_private/
+
+# Private eSett input data, models and evaluation outputs
+/experiments/esett_private/
