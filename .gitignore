@@ -234,3 +234,7 @@ __marimo__/
 
 # Private eSett input data, models and evaluation outputs
 /experiments/esett_private/
+
+# Private Estonia research and regenerable weather cache
+/experiments/elering_private/
+/estonia_weather_cache/
