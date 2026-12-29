@@ -11,8 +11,8 @@ from sklearn.ensemble import HistGradientBoostingRegressor
 from forecast_extended import VAT,TZ
 from collect_esett_sweden import ROOT,GROUPS
 from swedish_surplus_model import attach_lags,features,PREDICTIONS,SURPLUS,MODELS,DELAY,attach_price
-from collect_gfs_runs import fetch_run,CITIES,VARIABLES,TEMP_WEIGHTS,WIND_WEIGHTS,URL
-from collect_nordic_weather import exact as nordic_exact,POINTS,aggregate as nordic_aggregate
+from collect_gfs_runs import fetch_run,CITIES,VARIABLES,TEMP_WEIGHTS,WIND_WEIGHTS,URL,COLS as FI_WEATHER_COLS
+from collect_nordic_weather import exact as nordic_exact,POINTS,aggregate as nordic_aggregate,FEATURES as NORDIC_WEATHER_COLS
 from train_weather_challenger import frames,prior_prices,load_prices,model_weights,split
 from train_nordic_weather_shadow import attach,FEATURES
 from regional_wind_research import BASE_CACHE
@@ -67,6 +67,22 @@ def exact_fallback_pair(origin):
             if pd.Timestamp(x['hourly']['time'][0],tz='UTC')!=run:raise ValueError('Wrong fallback run')
         return data
     x=get(CITIES,VARIABLES);nx=get(POINTS,['temperature_2m','wind_speed_100m'])
+    f,n=decode_fallback_weather(origin,x,nx,run)
+    # Preserve private original receipts, not today's 00 run cache.
+    p=ROOT/'prospective_weather_receipts';p.mkdir(parents=True,exist_ok=True)
+    name=pd.Timestamp.now(tz='UTC').strftime('%Y%m%dT%H%M%S%fZ')+'.json.gz'
+    (p/name).write_bytes(gzip.compress(json.dumps({'run':run.isoformat(),'received':pd.Timestamp.now(tz='UTC').isoformat(),'fi':x,'nordic':nx},separators=(',',':')).encode()))
+    return f,n,run.isoformat(),name
+
+def decode_fallback_weather(origin,x,nx,run):
+    """Rebuild the same weather features from an original archived receipt."""
+    times=expected(origin)
+    if run!=origin.tz_localize('UTC')-pd.Timedelta(hours=6):raise ValueError('Wrong fallback vintage')
+    for points,data in ((CITIES,x),(POINTS,nx)):
+        if not isinstance(data,list) or len(data)!=len(points):raise ValueError('Wrong fallback location count')
+        for (lat,lon),r in zip(points.values(),data):
+            if abs(r['latitude']-lat)>.75 or abs(r['longitude']-lon)>.75:raise ValueError('Fallback coordinates mismatch')
+            if pd.Timestamp(r['hourly']['time'][0],tz='UTC')!=run:raise ValueError('Wrong fallback run')
     mats={k:[] for k in VARIABLES}
     for v in x:
         d=pd.DataFrame(v['hourly']);d.index=pd.DatetimeIndex(pd.to_datetime(d.pop('time'),utc=True))
@@ -81,11 +97,35 @@ def exact_fallback_pair(origin):
         'wind':w@WIND_WEIGHTS,'wind_proxy':power@WIND_WEIGHTS,'coastal_wind':w[:,2:4].mean(axis=1),'solar':solar@TEMP_WEIGHTS,'wind_spread':w.std(axis=1)})
     n=nordic_aggregate(nx,times)
     if not np.isfinite(n.drop(columns='target')).all().all():raise ValueError('Incomplete fallback Nordic weather')
-    # Preserve private original receipts, not today's 00 run cache.
-    p=ROOT/'prospective_weather_receipts';p.mkdir(parents=True,exist_ok=True)
-    name=pd.Timestamp.now(tz='UTC').strftime('%Y%m%dT%H%M%S%fZ')+'.json.gz'
-    (p/name).write_bytes(gzip.compress(json.dumps({'run':run.isoformat(),'received':pd.Timestamp.now(tz='UTC').isoformat(),'fi':x,'nordic':nx},separators=(',',':')).encode()))
-    return f,n,run.isoformat(),name
+    return f,n
+
+def archive_exact_weather(origin,w,n,root=ROOT):
+    """Store the exact aggregated feature input actually available today.
+    No retrospective receipt-time reconstruction; retain the exact 1–5 day grid.
+    """
+    times=expected(origin)
+    def small(d,cols):
+        x=d.set_index('target').reindex(times).reset_index(names='target')[cols]
+        if not np.isfinite(x.drop(columns='target')).all().all():raise ValueError('Missing exact weather features')
+        return json.loads(x.to_json(orient='records',date_format='iso',double_precision=15))
+    received=pd.Timestamp.now(tz='UTC');run=origin.tz_localize('UTC')
+    if received<run+pd.Timedelta(hours=8) or received.tz_convert(TZ).tz_localize(None).normalize()!=origin:raise ValueError('Receipt does not belong to current issue day')
+    s={'kind':'exact_00utc_feature_receipt','run':run.isoformat(),'received':received.isoformat(),'fi_features':small(w,FI_WEATHER_COLS),'nordic_features':small(n,['target']+NORDIC_WEATHER_COLS)}
+    p=Path(root)/'prospective_weather_receipts';p.mkdir(parents=True,exist_ok=True)
+    name=received.strftime('%Y%m%dT%H%M%S%fZ')+'.json.gz'
+    with (p/name).open('xb') as f:f.write(gzip.compress(json.dumps(s,separators=(',',':'),allow_nan=False).encode()))
+    return name
+
+def decode_exact_weather(origin,s):
+    if s.get('kind')!='exact_00utc_feature_receipt' or pd.Timestamp(s['run'])!=origin.tz_localize('UTC'):raise ValueError('Wrong exact weather issue')
+    times=expected(origin)
+    def grid(rows,cols):
+        d=pd.DataFrame(rows);d.target=pd.to_datetime(d.target,utc=True)
+        if set(d)!=set(cols) or not pd.DatetimeIndex(d.target).equals(times) or not np.isfinite(d.drop(columns='target')).all().all():raise ValueError('Incomplete exact weather receipt')
+        return d[cols]
+    w=grid(s['fi_features'],FI_WEATHER_COLS);n=grid(s['nordic_features'],['target']+NORDIC_WEATHER_COLS)
+    if not (w.lead.to_numpy()==(times.tz_convert(TZ).tz_localize(None).normalize()-origin).days).all():raise ValueError('Invalid exact weather lead')
+    return w,n
 
 def live_sweden(q,origin):
     base=pd.read_pickle(BASE_CACHE)
@@ -179,7 +219,9 @@ def publish(score_only=False,use_fallback=False):
     # Fetch exact original 00 UTC forecast only. After the run is complete,
     # actual generation timestamp—not the nominal issue—governs eligibility.
     if use_fallback:w,n,vintage,receipt=exact_fallback_pair(origin)
-    else:w,n,vintage,receipt=fetch_run(origin),nordic_exact(origin),origin.tz_localize('UTC').isoformat(),None
+    else:
+        w,n,vintage=fetch_run(origin),nordic_exact(origin),origin.tz_localize('UTC').isoformat()
+        receipt=archive_exact_weather(origin,w,n)
     w['origin']=origin;w['exact_run']=1;n['origin']=origin;n['exact_run']=1
     q,long=frames(w,actual,daily);q,_,_=attach(q,long,w,n)
     q=q.sort_values('target')
