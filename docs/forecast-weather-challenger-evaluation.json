@@ -1,14 +1,44 @@
 {
-  "updated": "2026-12-28T19:08:41.707667+00:00",
+  "updated": "2026-12-30T16:12:47.618010+00:00",
   "status": "shadow_only",
   "unit": "snt/kWh",
-  "snapshots": 2,
+  "snapshots": 3,
   "hourly": {
-    "paired_origins": 0,
-    "target_days": 0,
-    "n": 0,
-    "by_lead": [],
-    "status": "collecting"
+    "paired_origins": 1,
+    "target_days": 1,
+    "n": 24,
+    "candidate": {
+      "mae": 4.342,
+      "rmse": 4.51,
+      "bias": 4.342,
+      "n": 24
+    },
+    "baseline": {
+      "mae": 3.422,
+      "rmse": 4.061,
+      "bias": 3.055,
+      "n": 24
+    },
+    "by_lead": [
+      {
+        "lead": 2,
+        "origins": 1,
+        "candidate": {
+          "mae": 4.342,
+          "rmse": 4.51,
+          "bias": 4.342,
+          "n": 24
+        },
+        "baseline": {
+          "mae": 3.422,
+          "rmse": 4.061,
+          "bias": 3.055,
+          "n": 24
+        }
+      }
+    ],
+    "status": "collecting",
+    "mae_improvement_pct": -26.88
   },
   "daily": {
     "paired_origins": 0,
