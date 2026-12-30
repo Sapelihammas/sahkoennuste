@@ -1,6 +1,199 @@
 {
-  "updated": "2026-12-29T06:42:16.090199+00:00",
-  "status": "awaiting_first_actual_snapshot",
-  "by_lead": {},
-  "note": "Daily 08:18 UTC workflow enabled; first actual snapshot not yet issued. Historical dry-run did not archive predictions."
+  "updated": "2026-12-30T16:11:17.431431+00:00",
+  "status": "collecting",
+  "by_lead": {
+    "all": {
+      "wind": {
+        "wind_low_raw": {
+          "n": 0,
+          "event_days": 0,
+          "origins": 0,
+          "days": 0
+        },
+        "wind_low_probability": {
+          "n": 0,
+          "event_days": 0,
+          "origins": 0,
+          "days": 0
+        }
+      },
+      "price": {
+        "control": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "event_days": 0
+        },
+        "scarcity": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "event_days": 0
+        }
+      },
+      "wind_review_sample_available": false,
+      "price_review_sample_available": false
+    },
+    "1": {
+      "wind": {
+        "wind_low_raw": {
+          "n": 0,
+          "event_days": 0,
+          "origins": 0,
+          "days": 0
+        },
+        "wind_low_probability": {
+          "n": 0,
+          "event_days": 0,
+          "origins": 0,
+          "days": 0
+        }
+      },
+      "price": {
+        "control": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "event_days": 0
+        },
+        "scarcity": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "event_days": 0
+        }
+      },
+      "wind_review_sample_available": false,
+      "price_review_sample_available": false
+    },
+    "2": {
+      "wind": {
+        "wind_low_raw": {
+          "n": 0,
+          "event_days": 0,
+          "origins": 0,
+          "days": 0
+        },
+        "wind_low_probability": {
+          "n": 0,
+          "event_days": 0,
+          "origins": 0,
+          "days": 0
+        }
+      },
+      "price": {
+        "control": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "event_days": 0
+        },
+        "scarcity": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "event_days": 0
+        }
+      },
+      "wind_review_sample_available": false,
+      "price_review_sample_available": false
+    },
+    "3": {
+      "wind": {
+        "wind_low_raw": {
+          "n": 0,
+          "event_days": 0,
+          "origins": 0,
+          "days": 0
+        },
+        "wind_low_probability": {
+          "n": 0,
+          "event_days": 0,
+          "origins": 0,
+          "days": 0
+        }
+      },
+      "price": {
+        "control": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "event_days": 0
+        },
+        "scarcity": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "event_days": 0
+        }
+      },
+      "wind_review_sample_available": false,
+      "price_review_sample_available": false
+    },
+    "4": {
+      "wind": {
+        "wind_low_raw": {
+          "n": 0,
+          "event_days": 0,
+          "origins": 0,
+          "days": 0
+        },
+        "wind_low_probability": {
+          "n": 0,
+          "event_days": 0,
+          "origins": 0,
+          "days": 0
+        }
+      },
+      "price": {
+        "control": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "event_days": 0
+        },
+        "scarcity": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "event_days": 0
+        }
+      },
+      "wind_review_sample_available": false,
+      "price_review_sample_available": false
+    },
+    "5": {
+      "wind": {
+        "wind_low_raw": {
+          "n": 0,
+          "event_days": 0,
+          "origins": 0,
+          "days": 0
+        },
+        "wind_low_probability": {
+          "n": 0,
+          "event_days": 0,
+          "origins": 0,
+          "days": 0
+        }
+      },
+      "price": {
+        "control": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "event_days": 0
+        },
+        "scarcity": {
+          "n": 0,
+          "origins": 0,
+          "days": 0,
+          "event_days": 0
+        }
+      },
+      "wind_review_sample_available": false,
+      "price_review_sample_available": false
+    }
+  },
+  "note": "Actual timestamps only. Public forecast load/wind/price context, no outage or full import-capacity information. Calibrated low-wind estimate and uncalibrated price risk score."
 }
