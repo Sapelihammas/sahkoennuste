@@ -1,66 +1,188 @@
 {
-  "updated": "2026-12-28T14:02:22.807581+00:00",
+  "updated": "2026-12-30T16:09:01.513635+00:00",
   "status": "collecting",
   "by_lead": {
     "all": {
       "wind": {
         "own_mw": {
-          "n": 0
+          "n": 26,
+          "origins": 1,
+          "days": 2,
+          "mae": 460.66134581305846,
+          "rmse": 504.9061505802865,
+          "bias": -328.00226232839054,
+          "low_mae": 300.13205044176016,
+          "low_n": 13,
+          "low_bias_mw": -34.813883472424045,
+          "low_overestimate_mw": 132.65908348466803,
+          "low_underestimate_mw": 167.47296695709207
         },
         "low_weight_1p5": {
-          "n": 0
+          "n": 26,
+          "origins": 1,
+          "days": 2,
+          "mae": 610.4219282491592,
+          "rmse": 681.9863423273939,
+          "bias": -424.3508836553723,
+          "low_mae": 359.4577124550138,
+          "low_n": 13,
+          "low_bias_mw": 12.684376732560526,
+          "low_overestimate_mw": 186.0710445937871,
+          "low_underestimate_mw": 173.3866678612266
         },
         "low_weight_3": {
-          "n": 0
+          "n": 26,
+          "origins": 1,
+          "days": 2,
+          "mae": 796.4546446200765,
+          "rmse": 923.0480657735354,
+          "bias": -614.6206238706231,
+          "low_mae": 379.0046156570757,
+          "low_n": 13,
+          "low_bias_mw": -15.336574158169425,
+          "low_overestimate_mw": 181.83402074945312,
+          "low_underestimate_mw": 197.17059490762256
         }
       },
       "lower_quantile": {
-        "n": 0
+        "n": 26,
+        "days": 2,
+        "below_fraction": 0.11538461538461539,
+        "pinball_mw": 199.5633868806814,
+        "mean_estimate_mw": 1201.6048835765341
       },
       "price": {
         "own": {
-          "n": 0,
-          "origins": 0,
-          "days": 0,
+          "n": 17,
+          "days": 1,
+          "origins": 1,
           "spike_days": 0,
-          "mae": null,
-          "spike_mae": null
+          "mae": 2.1937357501319994,
+          "rmse": 2.6377553619744667,
+          "bias": 1.1071691635087666,
+          "spike_n": 0,
+          "spike_mae": null,
+          "normal_mae": 2.1937357501319994,
+          "risk": {
+            "n": 17,
+            "events": 0,
+            "event_rate_pct": 0.0,
+            "alerts": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": null,
+            "recall": null,
+            "brier": 0.000316,
+            "average_precision": null,
+            "roc_auc": null
+          }
         },
         "scarce": {
-          "n": 0,
-          "origins": 0,
-          "days": 0,
+          "n": 17,
+          "days": 1,
+          "origins": 1,
           "spike_days": 0,
-          "mae": null,
-          "spike_mae": null
+          "mae": 2.655284930720037,
+          "rmse": 3.1140855696535263,
+          "bias": 1.7852914329335527,
+          "spike_n": 0,
+          "spike_mae": null,
+          "normal_mae": 2.655284930720037,
+          "risk": {
+            "n": 17,
+            "events": 0,
+            "event_rate_pct": 0.0,
+            "alerts": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": null,
+            "recall": null,
+            "brier": 0.00037,
+            "average_precision": null,
+            "roc_auc": null
+          }
         },
         "scarce_q20": {
-          "n": 0,
-          "origins": 0,
-          "days": 0,
+          "n": 17,
+          "days": 1,
+          "origins": 1,
           "spike_days": 0,
-          "mae": null,
-          "spike_mae": null
+          "mae": 2.711333836968499,
+          "rmse": 3.14213657876976,
+          "bias": 1.9506188116346332,
+          "spike_n": 0,
+          "spike_mae": null,
+          "normal_mae": 2.711333836968499,
+          "risk": {
+            "n": 17,
+            "events": 0,
+            "event_rate_pct": 0.0,
+            "alerts": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": null,
+            "recall": null,
+            "brier": 0.000411,
+            "average_precision": null,
+            "roc_auc": null
+          }
         }
       },
-      "low_wind_days": 0,
+      "low_wind_days": 2,
       "wind_review_sample_available": false,
       "price_review_sample_available": false
     },
     "1": {
       "wind": {
         "own_mw": {
-          "n": 0
+          "n": 24,
+          "origins": 1,
+          "days": 1,
+          "mae": 460.0946973179375,
+          "rmse": 505.57624785487684,
+          "bias": -394.2908781686322,
+          "low_mae": 269.7085818394419,
+          "low_n": 11,
+          "low_bias_mw": -126.13661278641216,
+          "low_overestimate_mw": 71.78598452651487,
+          "low_underestimate_mw": 197.922597312927
         },
         "low_weight_1p5": {
-          "n": 0
+          "n": 24,
+          "origins": 1,
+          "days": 1,
+          "mae": 618.699475192809,
+          "rmse": 693.7743850294098,
+          "bias": -502.30440437043353,
+          "low_mae": 331.8879574604048,
+          "low_n": 11,
+          "low_bias_mw": -77.93507566613086,
+          "low_overestimate_mw": 126.97644089713694,
+          "low_underestimate_mw": 204.9115165632678
         },
         "low_weight_3": {
-          "n": 0
+          "n": 24,
+          "origins": 1,
+          "days": 1,
+          "mae": 817.5508628890002,
+          "rmse": 947.095699610818,
+          "bias": -711.1140113092578,
+          "low_mae": 349.13272297781845,
+          "low_n": 11,
+          "low_bias_mw": -116.90686498565306,
+          "low_overestimate_mw": 116.1129289960827,
+          "low_underestimate_mw": 233.01979398173577
         }
       },
       "lower_quantile": {
-        "n": 0
+        "n": 24,
+        "days": 1,
+        "below_fraction": 0.041666666666666664,
+        "pinball_mw": 195.99499383880513,
+        "mean_estimate_mw": 1236.039758938829
       },
       "price": {
         "own": {
@@ -88,52 +210,140 @@
           "spike_mae": null
         }
       },
-      "low_wind_days": 0,
+      "low_wind_days": 1,
       "wind_review_sample_available": false,
       "price_review_sample_available": false
     },
     "2": {
       "wind": {
         "own_mw": {
-          "n": 0
+          "n": 2,
+          "origins": 1,
+          "days": 1,
+          "mae": 467.4611277545106,
+          "rmse": 496.7944875693048,
+          "bias": 467.4611277545106,
+          "low_mae": 467.4611277545106,
+          "low_n": 2,
+          "low_bias_mw": 467.4611277545106,
+          "low_overestimate_mw": 467.4611277545106,
+          "low_underestimate_mw": 0.0
         },
         "low_weight_1p5": {
-          "n": 0
+          "n": 2,
+          "origins": 1,
+          "days": 1,
+          "mae": 511.09136492536317,
+          "rmse": 520.0913926407889,
+          "bias": 511.09136492536317,
+          "low_mae": 511.09136492536317,
+          "low_n": 2,
+          "low_bias_mw": 511.09136492536317,
+          "low_overestimate_mw": 511.09136492536317,
+          "low_underestimate_mw": 0.0
         },
         "low_weight_3": {
-          "n": 0
+          "n": 2,
+          "origins": 1,
+          "days": 1,
+          "mae": 543.3000253929906,
+          "rmse": 558.88043606105,
+          "bias": 543.3000253929906,
+          "low_mae": 543.3000253929906,
+          "low_n": 2,
+          "low_bias_mw": 543.3000253929906,
+          "low_overestimate_mw": 543.3000253929906,
+          "low_underestimate_mw": 0.0
         }
       },
       "lower_quantile": {
-        "n": 0
+        "n": 2,
+        "days": 1,
+        "below_fraction": 1.0,
+        "pinball_mw": 242.38410338319676,
+        "mean_estimate_mw": 788.386379228996
       },
       "price": {
         "own": {
-          "n": 0,
-          "origins": 0,
-          "days": 0,
+          "n": 17,
+          "days": 1,
+          "origins": 1,
           "spike_days": 0,
-          "mae": null,
-          "spike_mae": null
+          "mae": 2.1937357501319994,
+          "rmse": 2.6377553619744667,
+          "bias": 1.1071691635087666,
+          "spike_n": 0,
+          "spike_mae": null,
+          "normal_mae": 2.1937357501319994,
+          "risk": {
+            "n": 17,
+            "events": 0,
+            "event_rate_pct": 0.0,
+            "alerts": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": null,
+            "recall": null,
+            "brier": 0.000316,
+            "average_precision": null,
+            "roc_auc": null
+          }
         },
         "scarce": {
-          "n": 0,
-          "origins": 0,
-          "days": 0,
+          "n": 17,
+          "days": 1,
+          "origins": 1,
           "spike_days": 0,
-          "mae": null,
-          "spike_mae": null
+          "mae": 2.655284930720037,
+          "rmse": 3.1140855696535263,
+          "bias": 1.7852914329335527,
+          "spike_n": 0,
+          "spike_mae": null,
+          "normal_mae": 2.655284930720037,
+          "risk": {
+            "n": 17,
+            "events": 0,
+            "event_rate_pct": 0.0,
+            "alerts": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": null,
+            "recall": null,
+            "brier": 0.00037,
+            "average_precision": null,
+            "roc_auc": null
+          }
         },
         "scarce_q20": {
-          "n": 0,
-          "origins": 0,
-          "days": 0,
+          "n": 17,
+          "days": 1,
+          "origins": 1,
           "spike_days": 0,
-          "mae": null,
-          "spike_mae": null
+          "mae": 2.711333836968499,
+          "rmse": 3.14213657876976,
+          "bias": 1.9506188116346332,
+          "spike_n": 0,
+          "spike_mae": null,
+          "normal_mae": 2.711333836968499,
+          "risk": {
+            "n": 17,
+            "events": 0,
+            "event_rate_pct": 0.0,
+            "alerts": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": null,
+            "recall": null,
+            "brier": 0.000411,
+            "average_precision": null,
+            "roc_auc": null
+          }
         }
       },
-      "low_wind_days": 0,
+      "low_wind_days": 1,
       "wind_review_sample_available": false,
       "price_review_sample_available": false
     },
