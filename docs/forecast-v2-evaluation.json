@@ -1,31 +1,38 @@
 {
-  "updated": "2026-12-31T06:16:05.959572+00:00",
+  "updated": "2026-12-31T19:51:10.343365+00:00",
   "model": "price_v2_experimental",
   "unit": "snt/kWh",
   "snapshot_count": 5,
-  "evaluated_hours": 54,
-  "target_days": 2,
+  "evaluated_hours": 128,
+  "target_days": 3,
   "by_day": [
     {
       "day": 1,
-      "n": 26,
-      "mae": 2.829,
-      "bias": 2.422,
-      "rmse": 3.392
+      "n": 50,
+      "mae": 3.242,
+      "bias": 1.009,
+      "rmse": 3.787
     },
     {
       "day": 2,
-      "n": 26,
-      "mae": 3.376,
-      "bias": 2.603,
-      "rmse": 3.98
+      "n": 50,
+      "mae": 3.155,
+      "bias": -0.035,
+      "rmse": 3.83
     },
     {
       "day": 3,
+      "n": 26,
+      "mae": 3.997,
+      "bias": -3.899,
+      "rmse": 4.846
+    },
+    {
+      "day": 4,
       "n": 2,
-      "mae": 1.771,
-      "bias": -1.771,
-      "rmse": 1.787
+      "mae": 7.166,
+      "bias": -7.166,
+      "rmse": 7.246
     }
   ],
   "window_days": 90,
