@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-30T19:30:25.071609+00:00",
+  "updated": "2026-12-31T06:16:05.959572+00:00",
   "model": "price_v2_experimental",
   "unit": "snt/kWh",
-  "snapshot_count": 4,
+  "snapshot_count": 5,
   "evaluated_hours": 54,
   "target_days": 2,
   "by_day": [
