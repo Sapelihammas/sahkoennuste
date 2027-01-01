@@ -1,23 +1,23 @@
 {
-  "updated": "2026-12-31T16:31:00.190370+00:00",
+  "updated": "2027-01-01T16:47:38.545557+00:00",
   "status": "shadow_only",
   "unit": "snt/kWh",
-  "snapshots": 4,
+  "snapshots": 5,
   "hourly": {
     "paired_origins": 2,
-    "target_days": 2,
-    "n": 72,
+    "target_days": 3,
+    "n": 120,
     "candidate": {
-      "mae": 3.359,
-      "rmse": 3.717,
-      "bias": 1.352,
-      "n": 72
+      "mae": 3.664,
+      "rmse": 4.036,
+      "bias": -0.83,
+      "n": 120
     },
     "baseline": {
-      "mae": 3.143,
-      "rmse": 3.858,
-      "bias": -0.938,
-      "n": 72
+      "mae": 5.01,
+      "rmse": 5.853,
+      "bias": -3.687,
+      "n": 120
     },
     "by_lead": [
       {
@@ -38,23 +38,39 @@
       },
       {
         "lead": 3,
+        "origins": 2,
+        "candidate": {
+          "mae": 3.23,
+          "rmse": 3.608,
+          "bias": -1.768,
+          "n": 48
+        },
+        "baseline": {
+          "mae": 5.947,
+          "rmse": 6.721,
+          "bias": -5.894,
+          "n": 48
+        }
+      },
+      {
+        "lead": 4,
         "origins": 1,
         "candidate": {
-          "mae": 3.107,
-          "rmse": 3.521,
-          "bias": -0.226,
+          "mae": 4.893,
+          "rmse": 5.134,
+          "bias": -4.893,
           "n": 24
         },
         "baseline": {
-          "mae": 3.617,
-          "rmse": 4.393,
-          "bias": -3.511,
+          "mae": 7.342,
+          "rmse": 7.455,
+          "bias": -7.342,
           "n": 24
         }
       }
     ],
     "status": "collecting",
-    "mae_improvement_pct": -6.87
+    "mae_improvement_pct": 26.87
   },
   "daily": {
     "paired_origins": 0,
