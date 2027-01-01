@@ -1,28 +1,56 @@
 {
-  "updated": "2026-12-31T16:30:15.151064+00:00",
+  "updated": "2027-01-01T16:50:32.884528+00:00",
   "status": "collecting",
   "by_lead": {
     "all": {
       "wind": {
         "wind_low_raw": {
-          "n": 2,
-          "events": 2,
-          "event_rate_pct": 100.0,
-          "alerts": 2,
-          "true_positive": 2,
-          "false_positive": 0,
-          "false_negative": 0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "brier": 0.138224,
-          "average_precision": null,
-          "roc_auc": null,
-          "log_loss": 0.4637028981149629,
-          "mean_probability": 0.630005082866069,
+          "n": 28,
+          "events": 20,
+          "event_rate_pct": 71.429,
+          "alerts": 9,
+          "true_positive": 7,
+          "false_positive": 2,
+          "false_negative": 13,
+          "precision": 0.7778,
+          "recall": 0.35,
+          "brier": 0.258532,
+          "average_precision": 0.78925,
+          "roc_auc": 0.75625,
+          "log_loss": 0.706115454232734,
+          "mean_probability": 0.4288164010887815,
           "event_days": 1,
-          "days": 1,
-          "origins": 1,
+          "days": 2,
+          "origins": 2,
           "reliability": [
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 2,
+              "mean_probability": 0.18608741608560392,
+              "event_fraction": 0.0
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 5,
+              "mean_probability": 0.21215327515213728,
+              "event_fraction": 0.2
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 8,
+              "mean_probability": 0.35346409172717586,
+              "event_fraction": 1.0
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 4,
+              "mean_probability": 0.44511662838025134,
+              "event_fraction": 1.0
+            },
             {
               "lower": 0.5,
               "upper": 0.6,
@@ -33,60 +61,112 @@
             {
               "lower": 0.6,
               "upper": 0.7,
+              "n": 7,
+              "mean_probability": 0.6672579873348253,
+              "event_fraction": 0.8571428571428571
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
               "n": 1,
-              "mean_probability": 0.6664442450622641,
-              "event_fraction": 1.0
+              "mean_probability": 0.7013669432019257,
+              "event_fraction": 0.0
             }
           ]
         },
         "wind_low_probability": {
-          "n": 2,
-          "events": 2,
-          "event_rate_pct": 100.0,
-          "alerts": 2,
-          "true_positive": 2,
-          "false_positive": 0,
-          "false_negative": 0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "brier": 0.200088,
-          "average_precision": null,
-          "roc_auc": null,
-          "log_loss": 0.5921500407015452,
-          "mean_probability": 0.5549903522345221,
+          "n": 28,
+          "events": 20,
+          "event_rate_pct": 71.429,
+          "alerts": 9,
+          "true_positive": 7,
+          "false_positive": 2,
+          "false_negative": 13,
+          "precision": 0.7778,
+          "recall": 0.35,
+          "brier": 0.326648,
+          "average_precision": 0.78925,
+          "roc_auc": 0.75625,
+          "log_loss": 0.8596331075128465,
+          "mean_probability": 0.3405659485875601,
           "event_days": 1,
-          "days": 1,
-          "origins": 1,
+          "days": 2,
+          "origins": 2,
           "reliability": [
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 7,
+              "mean_probability": 0.11926320891550508,
+              "event_fraction": 0.14285714285714285
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 8,
+              "mean_probability": 0.2473714499815933,
+              "event_fraction": 1.0
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 4,
+              "mean_probability": 0.33981313851729394,
+              "event_fraction": 1.0
+            },
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 1,
-              "mean_probability": 0.5096688426628672,
+              "n": 4,
+              "mean_probability": 0.5518061721920822,
               "event_fraction": 1.0
             },
             {
               "lower": 0.6,
               "upper": 0.7,
-              "n": 1,
-              "mean_probability": 0.6003118618061771,
-              "event_fraction": 1.0
+              "n": 5,
+              "mean_probability": 0.6311110510705793,
+              "event_fraction": 0.6
             }
           ]
         }
       },
       "price": {
         "control": {
-          "n": 0,
-          "origins": 0,
-          "days": 0,
-          "event_days": 0
+          "n": 17,
+          "events": 0,
+          "event_rate_pct": 0.0,
+          "alerts": 0,
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": null,
+          "recall": null,
+          "brier": 1e-05,
+          "average_precision": null,
+          "roc_auc": null,
+          "origins": 1,
+          "days": 1,
+          "event_days": 0,
+          "note": "Alerts use each snapshot threshold chosen on earlier validation. Scores are not calibrated price probabilities."
         },
         "scarcity": {
-          "n": 0,
-          "origins": 0,
-          "days": 0,
-          "event_days": 0
+          "n": 17,
+          "events": 0,
+          "event_rate_pct": 0.0,
+          "alerts": 0,
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": null,
+          "recall": null,
+          "brier": 1e-05,
+          "average_precision": null,
+          "roc_auc": null,
+          "origins": 1,
+          "days": 1,
+          "event_days": 0,
+          "note": "Alerts use each snapshot threshold chosen on earlier validation. Scores are not calibrated price probabilities."
         }
       },
       "wind_review_sample_available": false,
@@ -95,24 +175,52 @@
     "1": {
       "wind": {
         "wind_low_raw": {
-          "n": 2,
-          "events": 2,
-          "event_rate_pct": 100.0,
-          "alerts": 2,
-          "true_positive": 2,
-          "false_positive": 0,
-          "false_negative": 0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "brier": 0.138224,
-          "average_precision": null,
-          "roc_auc": null,
-          "log_loss": 0.4637028981149629,
-          "mean_probability": 0.630005082866069,
+          "n": 26,
+          "events": 20,
+          "event_rate_pct": 76.923,
+          "alerts": 9,
+          "true_positive": 7,
+          "false_positive": 2,
+          "false_negative": 13,
+          "precision": 0.7778,
+          "recall": 0.35,
+          "brier": 0.275393,
+          "average_precision": 0.78925,
+          "roc_auc": 0.675,
+          "log_loss": 0.7434441543146844,
+          "mean_probability": 0.44656457210694595,
           "event_days": 1,
-          "days": 1,
-          "origins": 1,
+          "days": 2,
+          "origins": 2,
           "reliability": [
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 1,
+              "mean_probability": 0.18443069516621008,
+              "event_fraction": 0.0
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 4,
+              "mean_probability": 0.21308253926509937,
+              "event_fraction": 0.25
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 8,
+              "mean_probability": 0.35346409172717586,
+              "event_fraction": 1.0
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 4,
+              "mean_probability": 0.44511662838025134,
+              "event_fraction": 1.0
+            },
             {
               "lower": 0.5,
               "upper": 0.6,
@@ -123,44 +231,72 @@
             {
               "lower": 0.6,
               "upper": 0.7,
+              "n": 7,
+              "mean_probability": 0.6672579873348253,
+              "event_fraction": 0.8571428571428571
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
               "n": 1,
-              "mean_probability": 0.6664442450622641,
-              "event_fraction": 1.0
+              "mean_probability": 0.7013669432019257,
+              "event_fraction": 0.0
             }
           ]
         },
         "wind_low_probability": {
-          "n": 2,
-          "events": 2,
-          "event_rate_pct": 100.0,
-          "alerts": 2,
-          "true_positive": 2,
-          "false_positive": 0,
-          "false_negative": 0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "brier": 0.200088,
-          "average_precision": null,
-          "roc_auc": null,
-          "log_loss": 0.5921500407015452,
-          "mean_probability": 0.5549903522345221,
+          "n": 26,
+          "events": 20,
+          "event_rate_pct": 76.923,
+          "alerts": 9,
+          "true_positive": 7,
+          "false_positive": 2,
+          "false_negative": 13,
+          "precision": 0.7778,
+          "recall": 0.35,
+          "brier": 0.350772,
+          "average_precision": 0.78925,
+          "roc_auc": 0.675,
+          "log_loss": 0.9164537861887194,
+          "mean_probability": 0.3580017287472971,
           "event_days": 1,
-          "days": 1,
-          "origins": 1,
+          "days": 2,
+          "origins": 2,
           "reliability": [
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 5,
+              "mean_probability": 0.12140816987731554,
+              "event_fraction": 0.2
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 8,
+              "mean_probability": 0.2473714499815933,
+              "event_fraction": 1.0
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 4,
+              "mean_probability": 0.33981313851729394,
+              "event_fraction": 1.0
+            },
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 1,
-              "mean_probability": 0.5096688426628672,
+              "n": 4,
+              "mean_probability": 0.5518061721920822,
               "event_fraction": 1.0
             },
             {
               "lower": 0.6,
               "upper": 0.7,
-              "n": 1,
-              "mean_probability": 0.6003118618061771,
-              "event_fraction": 1.0
+              "n": 5,
+              "mean_probability": 0.6311110510705793,
+              "event_fraction": 0.6
             }
           ]
         }
@@ -185,30 +321,105 @@
     "2": {
       "wind": {
         "wind_low_raw": {
-          "n": 0,
+          "n": 2,
+          "events": 0,
+          "event_rate_pct": 0.0,
+          "alerts": 0,
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": null,
+          "recall": null,
+          "brier": 0.039347,
+          "average_precision": null,
+          "roc_auc": null,
+          "log_loss": 0.22084235316738066,
+          "mean_probability": 0.19809017785264338,
           "event_days": 0,
-          "origins": 0,
-          "days": 0
+          "days": 1,
+          "origins": 1,
+          "reliability": [
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 1,
+              "mean_probability": 0.18774413700499779,
+              "event_fraction": 0.0
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 1,
+              "mean_probability": 0.20843621870028894,
+              "event_fraction": 0.0
+            }
+          ]
         },
         "wind_low_probability": {
-          "n": 0,
+          "n": 2,
+          "events": 0,
+          "event_rate_pct": 0.0,
+          "alerts": 0,
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": null,
+          "recall": null,
+          "brier": 0.013033,
+          "average_precision": null,
+          "roc_auc": null,
+          "log_loss": 0.12096428472649896,
+          "mean_probability": 0.11390080651097895,
           "event_days": 0,
-          "origins": 0,
-          "days": 0
+          "days": 1,
+          "origins": 1,
+          "reliability": [
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 2,
+              "mean_probability": 0.11390080651097895,
+              "event_fraction": 0.0
+            }
+          ]
         }
       },
       "price": {
         "control": {
-          "n": 0,
-          "origins": 0,
-          "days": 0,
-          "event_days": 0
+          "n": 17,
+          "events": 0,
+          "event_rate_pct": 0.0,
+          "alerts": 0,
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": null,
+          "recall": null,
+          "brier": 1e-05,
+          "average_precision": null,
+          "roc_auc": null,
+          "origins": 1,
+          "days": 1,
+          "event_days": 0,
+          "note": "Alerts use each snapshot threshold chosen on earlier validation. Scores are not calibrated price probabilities."
         },
         "scarcity": {
-          "n": 0,
-          "origins": 0,
-          "days": 0,
-          "event_days": 0
+          "n": 17,
+          "events": 0,
+          "event_rate_pct": 0.0,
+          "alerts": 0,
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": null,
+          "recall": null,
+          "brier": 1e-05,
+          "average_precision": null,
+          "roc_auc": null,
+          "origins": 1,
+          "days": 1,
+          "event_days": 0,
+          "note": "Alerts use each snapshot threshold chosen on earlier validation. Scores are not calibrated price probabilities."
         }
       },
       "wind_review_sample_available": false,
